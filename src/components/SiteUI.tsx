@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import type { ReactNode } from 'react'
+import type { MouseEventHandler, ReactNode } from 'react'
 import { copy } from '../data/content'
 import type { Language } from '../data/content'
 import { site } from '../data/site'
@@ -11,11 +11,13 @@ export function ContactActions({
   showNumber = false,
   onDark = false,
   className = '',
+  onWhatsAppClick,
 }: {
   lang: Language
   showNumber?: boolean
   onDark?: boolean
   className?: string
+  onWhatsAppClick?: MouseEventHandler<HTMLAnchorElement>
 }) {
   const t = copy[lang]
   return (
@@ -34,6 +36,7 @@ export function ContactActions({
       <a
         className={`button contact-action ${onDark ? 'button-cream' : 'button-primary'}`}
         href={`https://wa.me/${site.whatsappNumber}`}
+        onClick={onWhatsAppClick}
         target="_blank"
         rel="noopener noreferrer"
       >

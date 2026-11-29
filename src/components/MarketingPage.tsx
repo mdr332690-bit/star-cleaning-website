@@ -24,6 +24,7 @@ import { homeHeroImage, imageUrl as cdn, imageSrcSet } from '../data/images'
 import { Icon, Star } from './Icon'
 import { BookingForm } from './BookingForm'
 import { bookingCopy } from '../data/booking'
+import { pushGtmEvent } from '../data/gtm'
 import { GoogleBusinessLinks } from './GoogleBusinessLinks'
 import { ServiceAreas } from './ServiceAreas'
 import { CustomerReviews } from './CustomerReviews'
@@ -741,7 +742,13 @@ export function MarketingPage({ lang }: { lang: Language }) {
                 </h2>
                 <p>{t.contactText}</p>
                 <p>{bookingCopy[lang].serviceBoundary}</p>
-                <ContactActions lang={lang} onDark />
+                <ContactActions
+                  lang={lang}
+                  onDark
+                  onWhatsAppClick={(event) => {
+                    if (event.isTrusted) pushGtmEvent('contact_click')
+                  }}
+                />
                 <button
                   className="button button-cream"
                   onClick={() => openQuote()}

@@ -13,6 +13,7 @@ import {
   validateBooking,
 } from '../data/booking'
 import type { BookingErrors, BookingField } from '../data/booking'
+import { pushGtmEvent } from '../data/gtm'
 import { site } from '../data/site'
 import { Icon } from './Icon'
 
@@ -37,6 +38,7 @@ export function BookingForm({
   const [minDate, setMinDate] = useState('')
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState('')
   const pending = useRef(false)
+  const successEventPending = useRef(false)
   const feedback = useRef<HTMLDivElement>(null)
   const controller = useRef<AbortController | null>(null)
   const headingId = titleId ?? `${id}-heading`
@@ -64,6 +66,10 @@ export function BookingForm({
   }, [])
   useEffect(() => {
     if (state === 'success' || state === 'error') feedback.current?.focus()
+    if (state === 'success' && successEventPending.current) {
+      successEventPending.current = false
+      pushGtmEvent('booking_success')
+    }
   }, [state])
 
   const fieldId = (name: BookingField) => `${id}-${name}`
@@ -144,6 +150,7 @@ export function BookingForm({
         /\bdata-netlify\s*=|name=["']netlify-form-registration["']/i.test(html)
       )
         throw new Error('Form processing unavailable')
+      successEventPending.current = true
       setState('success')
     } catch {
       if (!controller.current?.signal.aborted || pending.current)
