@@ -159,13 +159,7 @@ describe('booking inquiry submission', () => {
         ].join('\n'),
       )
       await screen.findByText(bookingCopy[lang].successTitle)
-      expect(vi.mocked(window.gtag!).mock.calls).toEqual([
-        [
-          'event',
-          'conversion',
-          { send_to: 'AW-18535502279/KBtqCJDU97wdEMejtYZF' },
-        ],
-      ])
+      expect(window.gtag).not.toHaveBeenCalled()
       const [url, request] = fetch.mock.calls[0]
       expect(url).toBe('/__forms.html')
       expect(request.method).toBe('POST')
@@ -200,12 +194,12 @@ describe('booking inquiry submission', () => {
         ).value,
       ).toBe('')
       expect(screen.queryByRole('link', { name: t.openWhatsApp })).toBeNull()
-      expect(window.gtag).toHaveBeenCalledTimes(1)
+      expect(window.gtag).not.toHaveBeenCalled()
       fillForm(lang)
       submit(lang)
       await screen.findByText(t.successTitle)
       expect(fetch).toHaveBeenCalledTimes(2)
-      expect(window.gtag).toHaveBeenCalledTimes(2)
+      expect(window.gtag).not.toHaveBeenCalled()
     },
   )
 
@@ -262,11 +256,7 @@ describe('booking inquiry submission', () => {
       fetch.mockResolvedValue(new Response('Received', { status: 200 }))
       submit()
       await screen.findByText(bookingCopy.en.successTitle)
-      expect(window.gtag).toHaveBeenCalledExactlyOnceWith(
-        'event',
-        'conversion',
-        { send_to: 'AW-18535502279/KBtqCJDU97wdEMejtYZF' },
-      )
+      expect(window.gtag).not.toHaveBeenCalled()
     },
   )
 
@@ -296,7 +286,7 @@ describe('booking inquiry submission', () => {
     expect(window.gtag).not.toHaveBeenCalled()
     resolve(new Response('Received'))
     await screen.findByText(bookingCopy.en.successTitle)
-    expect(window.gtag).toHaveBeenCalledTimes(1)
+    expect(window.gtag).not.toHaveBeenCalled()
   })
 
   it('still saves the inquiry if the browser refuses to open WhatsApp', async () => {
@@ -310,7 +300,7 @@ describe('booking inquiry submission', () => {
     submit()
     await screen.findByText(bookingCopy.en.successTitle)
     expect(fetch).toHaveBeenCalledTimes(1)
-    expect(window.gtag).toHaveBeenCalledTimes(1)
+    expect(window.gtag).not.toHaveBeenCalled()
     expect(
       screen.getByRole('link', { name: bookingCopy.en.openWhatsApp }),
     ).toBeTruthy()
