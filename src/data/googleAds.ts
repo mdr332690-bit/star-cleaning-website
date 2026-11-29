@@ -26,10 +26,6 @@ function sendConversion(parameters: ConversionParameters) {
   }
 }
 
-export function trackBookingSuccess() {
-  sendConversion({ send_to: 'AW-18535502279/KBtqCJDU97wdEMejtYZF' })
-}
-
 export function trackPhoneClick() {
   sendConversion({
     send_to: 'AW-18535502279/jZEvCP7fqLwdEMejtYZF',

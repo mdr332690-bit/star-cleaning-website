@@ -26,11 +26,6 @@ const phoneConversion = [
     currency: 'USD',
   },
 ]
-const bookingConversion = [
-  'event',
-  'conversion',
-  { send_to: 'AW-18535502279/KBtqCJDU97wdEMejtYZF' },
-]
 const sitemap = readFileSync(
   resolve(process.cwd(), 'public/sitemap.xml'),
   'utf8',
@@ -215,7 +210,7 @@ describe('Google Ads lead conversions with mocked browser services', () => {
   )
 
   it.each(cases)(
-    'tracks telephone links and confirmed forms once on $path at $width px',
+    'tracks telephone links but not booking submissions on $path at $width px',
     async ({ path, width }) => {
       vi.stubGlobal('innerWidth', width)
       const lang = path.startsWith('/ar') ? 'ar' : 'en'
@@ -279,8 +274,7 @@ describe('Google Ads lead conversions with mocked browser services', () => {
 
         fillAndSubmit(inline)
         await screen.findByText(bookingCopy[lang].successTitle)
-        expect(vi.mocked(window.gtag!).mock.calls).toEqual([bookingConversion])
-        vi.mocked(window.gtag!).mockClear()
+        expect(window.gtag).not.toHaveBeenCalled()
       }
 
       fireEvent.click(bookingTrigger)
@@ -289,15 +283,15 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       expect(window.gtag).not.toHaveBeenCalled()
       fillAndSubmit(form)
       await within(dialog).findByText(bookingCopy[lang].successTitle)
-      expect(vi.mocked(window.gtag!).mock.calls).toEqual([bookingConversion])
+      expect(window.gtag).not.toHaveBeenCalled()
 
-      // Explicit follow-up links and UI rerenders must not create another lead.
+      // Explicit follow-up links and UI rerenders must not create a lead.
       const followUp = dialog.querySelector('a[href^="https://wa.me/"]')!
       clickWithoutNavigation(followUp)
       fireEvent.click(
         within(dialog).getByRole('button', { name: bookingCopy[lang].another }),
       )
-      expect(vi.mocked(window.gtag!).mock.calls).toEqual([bookingConversion])
+      expect(window.gtag).not.toHaveBeenCalled()
     },
   )
 
