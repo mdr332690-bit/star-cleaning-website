@@ -39,6 +39,7 @@ const cases = paths.flatMap((path) =>
 
 beforeEach(() => {
   vi.stubGlobal('gtag', vi.fn())
+  vi.stubGlobal('dataLayer', [])
   vi.stubGlobal('open', vi.fn().mockReturnValue(null))
   vi.stubGlobal(
     'fetch',
@@ -239,6 +240,7 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       expect(whatsAppLinks.length).toBeGreaterThan(0)
       for (const link of whatsAppLinks) clickWithoutNavigation(link)
       expect(window.gtag).not.toHaveBeenCalled()
+      expect(window.dataLayer).toEqual([])
 
       // Homepages have an inline form as well as the shared booking dialog.
       let bookingTrigger = container.querySelector('.header-book')!

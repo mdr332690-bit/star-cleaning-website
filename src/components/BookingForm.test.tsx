@@ -24,6 +24,7 @@ import {
 beforeEach(() => {
   vi.stubGlobal('open', vi.fn().mockReturnValue(null))
   vi.stubGlobal('gtag', vi.fn())
+  vi.stubGlobal('dataLayer', [])
 })
 
 afterEach(() => {
@@ -105,6 +106,7 @@ describe('booking inquiry submission', () => {
       expect(fetch).not.toHaveBeenCalled()
       expect(window.open).not.toHaveBeenCalled()
       expect(window.gtag).not.toHaveBeenCalled()
+      expect(window.dataLayer).toEqual([])
       expect(
         screen.getByText(bookingCopy[lang].validation.fullName),
       ).toBeTruthy()
@@ -233,6 +235,7 @@ describe('booking inquiry submission', () => {
       await screen.findByRole('alert')
       expect(screen.queryByText(bookingCopy.en.successTitle)).toBeNull()
       expect(window.gtag).not.toHaveBeenCalled()
+      expect(window.dataLayer).toEqual([])
       const whatsapp = screen.getByRole('link', {
         name: bookingCopy.en.openWhatsApp,
       })
@@ -261,6 +264,10 @@ describe('booking inquiry submission', () => {
   )
 
   it('disables fields and prevents duplicate requests while pending', async () => {
+    const push = vi.fn(() =>
+      Boolean(screen.queryByText(bookingCopy.en.successTitle)),
+    )
+    vi.stubGlobal('dataLayer', { push })
     let resolve!: (response: Response) => void
     const fetch = vi.fn().mockReturnValue(
       new Promise<Response>((done) => {
@@ -268,7 +275,7 @@ describe('booking inquiry submission', () => {
       }),
     )
     vi.stubGlobal('fetch', fetch)
-    render(<BookingForm lang="en" />)
+    const { rerender } = render(<BookingForm lang="en" />)
     fillForm()
     submit()
     expect(window.open).toHaveBeenCalledTimes(1)
@@ -284,8 +291,12 @@ describe('booking inquiry submission', () => {
     expect(fetch).toHaveBeenCalledTimes(1)
     expect(window.open).toHaveBeenCalledTimes(1)
     expect(window.gtag).not.toHaveBeenCalled()
+    expect(push).not.toHaveBeenCalled()
     resolve(new Response('Received'))
     await screen.findByText(bookingCopy.en.successTitle)
+    rerender(<BookingForm lang="ar" />)
+    expect(push).toHaveBeenCalledExactlyOnceWith({ event: 'booking_success' })
+    expect(push).toHaveReturnedWith(true)
     expect(window.gtag).not.toHaveBeenCalled()
   })
 
@@ -393,5 +404,6 @@ describe('booking inquiry submission', () => {
     expect(signal.aborted).toBe(true)
     await act(async () => resolve(new Response('Received')))
     expect(window.gtag).not.toHaveBeenCalled()
+    expect(window.dataLayer).toEqual([])
   })
 })
