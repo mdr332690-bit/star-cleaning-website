@@ -1,5 +1,6 @@
 import type { Language } from './content'
-import { homePath, servicePath, catalogServicePages } from './servicePages'
+import { homePath, servicePath, serviceImageFile, catalogServicePages } from './servicePages'
+import { diwaniyaService } from './diwaniyaCleaning'
 import type { ServicePageData } from './servicePages'
 import { site } from './site'
 import { fontPreloads } from './fonts'
@@ -87,7 +88,7 @@ const businessStructuredData = (lang: Language, includeCatalog: boolean) => ({
             lang === 'ar'
               ? 'خدمات التنظيف في الكويت'
               : 'Cleaning services in Kuwait',
-          itemListElement: catalogServicePages.map((service) => ({
+          itemListElement: [...catalogServicePages, diwaniyaService].map((service) => ({
             '@type': 'Offer',
             itemOffered: serviceStructuredData(lang, service),
           })),
@@ -106,7 +107,7 @@ const businessStructuredData = (lang: Language, includeCatalog: boolean) => ({
 })
 
 export function pageSeo(lang: Language, service?: ServicePageData) {
-  const preview = service && serviceSocialImage(service.image)
+  const preview = service && serviceSocialImage(serviceImageFile(service, lang))
   return {
     ...seo[lang],
     ...(service && {
@@ -132,7 +133,7 @@ export function pageStructuredData(lang: Language, service?: ServicePageData) {
     ? {
         '@type': 'ImageObject',
         '@id': `${url}#primaryimage`,
-        url: new URL(imageUrl(service.image, 1000), site.url).href,
+        url: new URL(imageUrl(serviceImageFile(service, lang), 1000), site.url).href,
         caption: service.imageAlt[lang],
       }
     : {

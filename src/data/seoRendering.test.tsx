@@ -9,7 +9,7 @@ import { getRouter } from '../router'
 import { site } from './site'
 import { copy } from './content'
 import { localEnquiryCopy, localServiceAdvice } from './localSeo'
-import { findServicePage } from './servicePages'
+import { findServicePage, serviceImageFile } from './servicePages'
 import { homeHeroImage, serviceHeroImage } from './images'
 import { apartmentCopy, apartmentService } from './apartmentCleaning'
 import { notFoundCopy } from '../components/NotFoundPage'
@@ -187,7 +187,10 @@ describe('search-engine-visible route output', () => {
   it.each(paths)('renders a matching responsive hero preload on %s', (path) => {
     const html = pages.get(path)!
     const service = findServicePage(path.split('/').at(-1)!)
-    const hero = service ? serviceHeroImage(service.image) : homeHeroImage
+    const lang = path.startsWith('/ar') ? 'ar' : 'en'
+    const hero = service
+      ? serviceHeroImage(serviceImageFile(service, lang), service.id === 'diwaniya' ? 88 : undefined)
+      : homeHeroImage
     const preload = html.match(/<link\b[^>]*as="image"[^>]*>/g) ?? []
     expect(preload).toHaveLength(1)
     const escaped = (value: string) => value.replace(/&/g, '&amp;')
@@ -330,8 +333,8 @@ describe('search-engine-visible route output', () => {
       expect(hero).toContain(clarification)
       expect(contact).toContain(clarification)
       const staffingLanguage =
-        /female cleaning staff|male cleaning staff only|عاملات تنظيف|الرجال فقط/i
-      expect(staffingLanguage.test(html)).toBe(false)
+        /female cleaning staff|male cleaning staff only|عاملات تنظيف|الرجال فقط|فريق تنظيف رجالي محترف فقط/i
+      expect(staffingLanguage.test(html)).toBe(path.endsWith('/diwaniya-cleaning'))
       if (path === '/' || path === '/ar') {
         const booking = html.match(
           /<section\b[^>]*id="booking"[^>]*>([\s\S]*?)<\/section>/,
@@ -457,7 +460,7 @@ describe('search-engine-visible route output', () => {
   })
 
   it.each(['/', '/ar'])(
-    'exposes all six service-page links near the cards on %s',
+    'exposes all seven service-page links near the cards on %s',
     (path) => {
       const html = pages.get(path)!
       const directory = html.match(
@@ -467,7 +470,8 @@ describe('search-engine-visible route output', () => {
         (match) => match[1],
       )
       const prefix = path === '/ar' ? '/ar' : ''
-      expect(links).toHaveLength(6)
+      expect(links).toHaveLength(7)
+      expect(links).toContain(prefix + '/diwaniya-cleaning')
       expect(links.slice(0, 2)).toEqual([
         `${prefix}/services/house-cleaning`,
         `${prefix}/services/apartment-cleaning`,
@@ -492,11 +496,31 @@ describe('search-engine-visible route output', () => {
       'villa',
       'sofa',
       'deep',
+      'diwaniya',
     ])
     expect(cards[1][2]).toContain(
       `href="${path === '/ar' ? '/ar' : ''}/services/apartment-cleaning"`,
     )
   })
+
+  it.each(['en', 'ar'] as const)(
+    'uses only the matching Diwaniya image and links on %s pages',
+    (lang) => {
+      const prefix = lang === 'ar' ? '/ar' : ''
+      const alternate = lang === 'ar' ? '/diwaniya-cleaning' : '/ar/diwaniya-cleaning'
+      const home = pages.get(prefix || '/')!
+      const service = pages.get(prefix + '/diwaniya-cleaning')!
+      for (const html of [home, service]) {
+        expect(html).toContain('diwaniya-cleaning-' + lang + '.webp')
+        expect(html).not.toContain('diwaniya-cleaning-' + (lang === 'ar' ? 'en' : 'ar') + '.webp')
+      }
+      expect(service).toContain('href="' + alternate + '"')
+      expect(service).toContain(lang === 'ar'
+        ? 'فريق تنظيف رجالي محترف فقط.'
+        : 'Professional male cleaning staff only.')
+      expect(service).toContain('wa.me/')
+    },
+  )
 
   it.each(['en', 'ar'] as const)(
     'renders localized apartment scope, search links and related links in %s',

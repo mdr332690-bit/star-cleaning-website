@@ -8,6 +8,8 @@ const nativeWidths: Record<string, number> = {
   'villa.jpg': 1000,
   'star-cleaning-kuwait.jpg': 1200,
   'star-cleaning-gold-logo.png': 712,
+  'diwaniya-cleaning-en.webp': 1672,
+  'diwaniya-cleaning-ar.webp': 1672,
 }
 
 const imageWidth = (file: string, width: number) =>
@@ -45,9 +47,9 @@ export const homeHeroImage = {
     '(max-width: 760px) calc(100vw - 48px), (max-width: 1352px) 46vw, 585px',
 }
 
-export const serviceHeroImage = (file: string) => ({
-  src: imageUrl(file, 1000),
-  srcSet: imageSrcSet(file, [320, 400, 480, 640, 800, 1000, 1200]),
+export const serviceHeroImage = (file: string, quality = 78) => ({
+  src: imageUrl(file, 1000, quality),
+  srcSet: imageSrcSet(file, [320, 400, 480, 640, 800, 1000, 1200], quality),
   sizes:
     '(max-width: 380px) calc(100vw - 34px), (max-width: 760px) calc(100vw - 42px), (max-width: 1352px) 43vw, 570px',
 })

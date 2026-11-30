@@ -41,3 +41,7 @@ Downloaded from Unsplash for local delivery. Use is subject to the [Unsplash Lic
 Download source: https://assets.mixkit.co/videos/10340/10340-720.mp4
 
 The film has no spoken content and is presented as illustrative carpet-care footage with native playback controls.
+
+## Diwaniya promotional artwork
+
+The approved English and Arabic PNG illustrations were converted to full-resolution WebP for the website. The English source “Luxury Diwaniya Cleaning Service.png” is used as `public/img/diwaniya-cleaning-en.webp`. The Arabic source “Professional Diwaniya Cleaning Service in Kuwait.png” is used as `public/img/diwaniya-cleaning-ar.webp`. The site serves each illustration only on its matching language pages.

@@ -25,7 +25,17 @@ export function LanguageLink({
       <span lang={next}>{next === 'ar' ? 'العربية' : 'English'}</span>
     </>
   )
-  return slug ? (
+  return slug === 'diwaniya-cleaning' ? (
+    <Link
+      className="language-button"
+      to={next === 'ar' ? '/ar/diwaniya-cleaning' : '/diwaniya-cleaning'}
+      hrefLang={next}
+      aria-label={accessibleLabel}
+      onClick={rememberLanguage}
+    >
+      {label}
+    </Link>
+  ) : slug ? (
     <Link
       className="language-button"
       to={next === 'ar' ? '/ar/services/$service' : '/services/$service'}

@@ -3773,3 +3773,34 @@ em {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
 }
+
+.desktop-nav .diwaniya-nav-link {
+  white-space: normal;
+  max-inline-size: 14ch;
+  line-height: 1.4;
+}
+
+.diwaniya-page .service-intro figure img,
+.service-image-button.diwaniya-card-image img {
+  aspect-ratio: 1672 / 941;
+  object-fit: contain;
+}
+
+.service-image-button.diwaniya-card-image img {
+  block-size: auto;
+}
+
+@media (max-width: 760px) {
+  .service-image-button.diwaniya-card-image {
+    grid-column: 1 / -1;
+    min-block-size: 0;
+  }
+
+  .service-image-button.diwaniya-card-image img {
+    position: static;
+  }
+
+  .service-card:has(.diwaniya-card-image) .service-copy {
+    grid-column: 1 / -1;
+  }
+}

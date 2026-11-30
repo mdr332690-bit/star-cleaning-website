@@ -1,6 +1,7 @@
 import { services } from './content'
 import type { Language } from './content'
 import { apartmentService } from './apartmentCleaning'
+import { diwaniyaService } from './diwaniyaCleaning'
 
 export const servicePageCopy = {
   home: {
@@ -241,7 +242,7 @@ export const catalogServicePages = services.map((service) => ({
   page: servicePageCopy[service.id],
 }))
 
-export const servicePages = [...catalogServicePages, apartmentService]
+export const servicePages = [...catalogServicePages, apartmentService, diwaniyaService]
 
 export type CatalogServicePageData = (typeof catalogServicePages)[number]
 export type ServicePageData = (typeof servicePages)[number]
@@ -251,8 +252,14 @@ export const homePath = (lang: Language) => (lang === 'ar' ? '/ar' : '/')
 export const languageFromPath = (pathname: string): Language =>
   /^\/ar(?:\/|$)/.test(pathname) ? 'ar' : 'en'
 
-export const servicePath = (lang: Language, slug: string) =>
-  `${lang === 'ar' ? '/ar' : ''}/services/${slug}`
+export const servicePath = (lang: Language, slug: string) => {
+  const prefix = lang === 'ar' ? '/ar' : ''
+  const directory = slug === diwaniyaService.page.slug ? '' : '/services'
+  return [prefix, directory, '/', slug].join('')
+}
+
+export const serviceImageFile = (service: ServicePageData, lang: Language) =>
+  typeof service.image === 'string' ? service.image : service.image[lang]
 
 export const findServicePage = (slug: string) =>
   servicePages.find((service) => service.page.slug === slug)

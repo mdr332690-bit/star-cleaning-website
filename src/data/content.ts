@@ -217,7 +217,7 @@ export const copy = {
     servicesTitle: 'Professional cleaning in Kuwait.',
     servicesEm: 'For your space.',
     servicesDescription:
-      'Explore five cleaning services for homes and workplaces in Kuwait. Find the right starting point, then discuss your space, scope and preferred date.',
+      'Explore cleaning services for homes, workplaces and diwaniyas in Kuwait. Find the right starting point, then discuss your space, scope and preferred date.',
     serviceGuideIntro:
       'A closer look at each service: explore the suggested scope before preparing your enquiry.',
     servicePageLink: 'Read the full service guide',
@@ -433,7 +433,7 @@ export const copy = {
     servicesTitle: 'خدمات تنظيف احترافية في الكويت.',
     servicesEm: 'تناسب مساحتك.',
     servicesDescription:
-      'اكتشف خمس خدمات تنظيف للمنازل وأماكن العمل في الكويت. اختر الخدمة المناسبة ثم ناقش مساحتك ونطاق العمل والموعد المفضل.',
+      'اكتشف خدمات تنظيف المنازل وأماكن العمل والديوانيات في الكويت. اختر الخدمة المناسبة ثم ناقش مساحتك ونطاق العمل والموعد المفضل.',
     serviceGuideIntro:
       'تعرّف على تفاصيل كل خدمة ونطاق العمل المقترح قبل تجهيز استفسارك.',
     servicePageLink: 'اقرأ دليل الخدمة الكامل',
