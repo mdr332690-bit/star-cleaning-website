@@ -1,3 +1,4 @@
+import { pushGtmEvent } from '../data/gtm'
 import { useEffect, useRef } from 'react'
 import type { MouseEventHandler, ReactNode } from 'react'
 import { copy } from '../data/content'
@@ -36,7 +37,7 @@ export function ContactActions({
       <a
         className={`button contact-action ${onDark ? 'button-cream' : 'button-primary'}`}
         href={`https://wa.me/${site.whatsappNumber}`}
-        onClick={onWhatsAppClick}
+        onClick={onWhatsAppClick ?? ((event) => { if (event.isTrusted) pushGtmEvent('contact_click') })}
         target="_blank"
         rel="noopener noreferrer"
       >

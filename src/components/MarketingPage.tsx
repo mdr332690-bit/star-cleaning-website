@@ -196,7 +196,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => { if (event.isTrusted) pushGtmEvent('contact_click'); setMenuOpen(false) }}
               >
                 {t.whatsapp}
                 <Icon name="whatsapp" size={18} />
@@ -242,6 +242,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                  onClick={(event) => { if (event.isTrusted) pushGtmEvent('contact_click') }}
                   >
                     <Icon name="whatsapp" size={18} />
                     {t.whatsapp}
@@ -713,6 +714,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(event) => { if (event.isTrusted) pushGtmEvent('contact_click') }}
                 >
                   <Icon name="whatsapp" size={20} />
                   {bookingCopy[lang].whatsapp}
@@ -889,6 +891,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+                  onClick={(event) => { if (event.isTrusted) pushGtmEvent('contact_click') }}
             aria-label={bookingCopy[lang].whatsapp}
           >
             <Icon name="whatsapp" size={28} />
