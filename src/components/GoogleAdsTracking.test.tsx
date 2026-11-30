@@ -290,7 +290,7 @@ describe('Google Ads lead conversions with mocked browser services', () => {
         const draft = dialog.querySelector('.whatsapp-draft')!
         expect(draft.querySelector('select')?.value).toBe('diwaniya')
         expect(draft.querySelector('textarea')?.value).toContain(
-          lang === 'ar' ? 'تنظيف الديوانيات' : 'Diwaniya Cleaning Specialist',
+          lang === 'ar' ? 'خدمة تنظيف الديوانيات' : 'in Diwaniya Cleaning.',
         )
       }
       expect(window.gtag).not.toHaveBeenCalled()

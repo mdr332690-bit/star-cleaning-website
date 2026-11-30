@@ -2,12 +2,14 @@ import { useRef, useState } from 'react'
 import { copy, services } from '../data/content'
 import type { Language } from '../data/content'
 import { site } from '../data/site'
-import { bookingCopy } from '../data/booking'
+import { bookingCopy, bookingServices } from '../data/booking'
 import { apartmentService } from '../data/apartmentCleaning'
-import { diwaniyaService } from '../data/diwaniyaCleaning'
 import { BookingForm } from './BookingForm'
 import { Icon } from './Icon'
 import { Eyebrow } from './SiteUI'
+
+const diwaniyaBooking = bookingServices.find((service) => service.id === 'diwaniya')!
+const diwaniyaChoice = { id: diwaniyaBooking.id, title: diwaniyaBooking }
 
 export default function Booking({
   lang,
@@ -48,8 +50,8 @@ function WhatsAppEnquiry({
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
   const choices =
     initialService === apartmentService.id
-      ? [...services, apartmentService, diwaniyaService]
-      : [...services, diwaniyaService]
+      ? [...services, apartmentService, diwaniyaChoice]
+      : [...services, diwaniyaChoice]
   const service = choices.find((item) => item.id === serviceId) ?? choices[0]
   const makeMessage = (id: string, selectedDate: string) => {
     const chosen = choices.find((item) => item.id === id) ?? choices[0]
