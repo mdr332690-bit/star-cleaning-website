@@ -239,7 +239,7 @@ export const copy = {
     aboutText:
       'Your home is your haven. Your workplace is your reputation. At STAR CLEANING Kuwait, we understand the care both deserve.',
     aboutText2:
-      'With over 10 years of experience and more than 20 clients served, we bring a considered approach to every space — and pride to the small details that make it feel truly clean.',
+      'With over 10 years of experience and more than 5,000 clients served, we bring a considered approach to every space — and pride to the small details that make it feel truly clean.',
     aboutPoints: [
       'Over a decade of hands-on experience',
       'Cleaning shaped around your needs',
@@ -318,7 +318,7 @@ export const copy = {
       {
         question: 'How do I choose the best cleaning company in Kuwait?',
         answer:
-          'Compare the cleaning scope, relevant experience and clarity of the quote before deciding. Star Cleaning has over 10 years of experience and has served more than 20 clients. Choose a company that explains what is included and confirms availability and pricing before booking.',
+          'Compare the cleaning scope, relevant experience and clarity of the quote before deciding. Star Cleaning has over 10 years of experience and has served more than 5,000 clients. Choose a company that explains what is included and confirms availability and pricing before booking.',
       },
       {
         question: 'Do you provide house and apartment cleaning in Kuwait?',
@@ -455,7 +455,7 @@ export const copy = {
     aboutText:
       'منزلك ملاذك، ومكان عملك عنوانك. في ستار كلينينج الكويت، نعرف مقدار العناية التي يستحقها كلاهما.',
     aboutText2:
-      'بخبرة تزيد عن 10 سنوات وخدمة أكثر من 20 عميلاً، نقدم عناية مدروسة لكل مساحة، ونهتم بالتفاصيل الصغيرة التي تجعل النظافة ملموسة.',
+      'بخبرة تزيد عن 10 سنوات وخدمة أكثر من ٥٬٠٠٠ عميل، نقدم عناية مدروسة لكل مساحة، ونهتم بالتفاصيل الصغيرة التي تجعل النظافة ملموسة.',
     aboutPoints: [
       'أكثر من عقد من الخبرة العملية',
       'تنظيف مصمم وفق احتياجاتك',
@@ -530,7 +530,7 @@ export const copy = {
       {
         question: 'كيف أختار أفضل شركة تنظيف بالكويت؟',
         answer:
-          'قارن نطاق التنظيف والخبرة المناسبة ووضوح عرض السعر قبل الاختيار. تتمتع ستار كلينينج بخبرة تزيد عن 10 سنوات وخدمت أكثر من 20 عميلاً. اختر شركة توضح ما تشمله الخدمة وتؤكد التوافر والسعر قبل الحجز.',
+          'قارن نطاق التنظيف والخبرة المناسبة ووضوح عرض السعر قبل الاختيار. تتمتع ستار كلينينج بخبرة تزيد عن 10 سنوات وخدمت أكثر من ٥٬٠٠٠ عميل. اختر شركة توضح ما تشمله الخدمة وتؤكد التوافر والسعر قبل الحجز.',
       },
       {
         question: 'هل تقدمون تنظيف المنازل والشقق في الكويت؟',
