@@ -8,6 +8,7 @@ export const bookingServices = [
   { id: 'sofa', en: 'Sofa Cleaning', ar: 'تنظيف الكنب' },
   { id: 'villa', en: 'Villa Cleaning', ar: 'تنظيف الفلل' },
   { id: 'carpet', en: 'Carpet Cleaning', ar: 'تنظيف السجاد' },
+  { id: 'diwaniya', en: 'Diwaniya Cleaning', ar: 'تنظيف الديوانيات' },
 ] as const
 
 export const bookingCopy = {

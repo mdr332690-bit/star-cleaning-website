@@ -2,11 +2,12 @@ import { pushGtmEvent } from '../data/gtm'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { apartmentCopy } from '../data/apartmentCleaning'
+import { diwaniyaCopy } from '../data/diwaniyaCleaning'
 import { bookingCopy } from '../data/booking'
 import { copy } from '../data/content'
 import type { Language } from '../data/content'
 import { serviceHeroImage } from '../data/images'
-import { homePath, serviceLabels, servicePages } from '../data/servicePages'
+import { homePath, serviceImageFile, serviceLabels, servicePages, servicePath } from '../data/servicePages'
 import type { ServicePageData } from '../data/servicePages'
 import { site } from '../data/site'
 import {
@@ -40,15 +41,19 @@ export function ServicePage({
   const home = homePath(lang)
   const isApartment = service.id === 'apartment'
   const apartment = apartmentCopy[lang]
+  const diwaniya = service.id === 'diwaniya' ? diwaniyaCopy[lang] : undefined
+  const quoteActions = isApartment || !!diwaniya
+  const imageNote = diwaniya?.imageNote ?? (isApartment ? apartment.imageNote : t.mediaNote)
+  const whatsappMessage = diwaniya?.whatsappMessage ?? apartment.whatsappMessage
   const comparisonId = isApartment ? 'home' : service.page.compareId
   const comparison = servicePages.find((item) => item.id === comparisonId)!
-  const ctaLabel = isApartment ? t.requestQuote : labels.enquiry
-  const ctaIcon = isApartment ? 'calendar-check' : 'whatsapp'
+  const ctaLabel = quoteActions ? t.requestQuote : labels.enquiry
+  const ctaIcon = quoteActions ? 'calendar-check' : 'whatsapp'
   const whatsappHref = site.whatsappNumber
-    ? `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(apartment.whatsappMessage)}`
+    ? `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
     : undefined
   const openBooking = () => setBookingOpen(true)
-  const apartmentActions = (
+  const serviceActions = (
     <div className="apartment-actions">
       <button
         className="button button-primary"
@@ -77,7 +82,11 @@ export function ServicePage({
   return (
     <div
       className={
-        isApartment ? 'site service-page apartment-page' : 'site service-page'
+        isApartment
+          ? 'site service-page apartment-page'
+          : diwaniya
+            ? 'site service-page diwaniya-page'
+            : 'site service-page'
       }
       lang={lang}
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
@@ -101,7 +110,7 @@ export function ServicePage({
             <LanguageLink lang={lang} slug={service.page.slug} />
             <button
               className="button button-primary header-book"
-              aria-haspopup={isApartment ? 'dialog' : undefined}
+              aria-haspopup={quoteActions ? 'dialog' : undefined}
               onClick={openBooking}
             >
               <Icon name={ctaIcon} size={18} />
@@ -134,8 +143,9 @@ export function ServicePage({
               <p className="enquiry-scope">
                 {bookingCopy[lang].serviceBoundary}
               </p>
-              {isApartment ? (
-                apartmentActions
+              {diwaniya && <p className="enquiry-scope">{diwaniya.staff}</p>}
+              {quoteActions ? (
+                serviceActions
               ) : (
                 <button className="button button-primary" onClick={openBooking}>
                   <Icon name="whatsapp" />
@@ -146,15 +156,15 @@ export function ServicePage({
             </div>
             <figure>
               <img
-                {...serviceHeroImage(service.image)}
-                width="1000"
-                height={isApartment ? 750 : 850}
+                {...serviceHeroImage(serviceImageFile(service, lang), diwaniya ? 88 : undefined)}
+                width={diwaniya ? 1672 : 1000}
+                height={diwaniya ? 941 : isApartment ? 750 : 850}
                 alt={service.imageAlt[lang]}
                 fetchPriority="high"
                 decoding="async"
               />
               <figcaption>
-                {isApartment ? apartment.imageNote : t.mediaNote}
+                {imageNote}
               </figcaption>
             </figure>
           </section>
@@ -237,8 +247,8 @@ export function ServicePage({
               <span>{t.phoneLabel}</span>
               <ContactNumber />
             </div>
-            {isApartment ? (
-              apartmentActions
+            {quoteActions ? (
+              serviceActions
             ) : (
               <>
                 <ContactActions lang={lang} />
@@ -268,14 +278,7 @@ export function ServicePage({
                   <article key={item.id}>
                     <Icon name={item.icon} size={25} />
                     <h3>
-                      <Link
-                        to={
-                          lang === 'ar'
-                            ? '/ar/services/$service'
-                            : '/services/$service'
-                        }
-                        params={{ service: item.page.slug }}
-                      >
+                      <Link to={servicePath(lang, item.page.slug)}>
                         {item.page.heading[lang]}
                       </Link>
                     </h3>
@@ -315,7 +318,7 @@ export function ServicePage({
           <span>
             © {new Date().getFullYear()} {t.copyright}
           </span>
-          <span>{isApartment ? apartment.imageNote : t.mediaNote}</span>
+          <span>{imageNote}</span>
         </div>
       </footer>
       {bookingOpen && (

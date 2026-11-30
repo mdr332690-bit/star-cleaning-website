@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArRouteImport } from './routes/ar'
+import { Route as DiwaniyaCleaningRouteImport } from './routes/diwaniya-cleaning'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as AdminReviewsRouteImport } from './routes/admin.reviews'
+import { Route as ArDiwaniyaCleaningRouteImport } from './routes/ar_.diwaniya-cleaning'
 import { Route as ArReviewRouteImport } from './routes/ar_.review'
 import { Route as ServicesServiceRouteImport } from './routes/services.$service'
 import { Route as ApiReviewsSplatRouteImport } from './routes/api.reviews.$'
@@ -28,6 +30,11 @@ const ArRoute = ArRouteImport.update({
   path: '/ar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiwaniyaCleaningRoute = DiwaniyaCleaningRouteImport.update({
+  id: '/diwaniya-cleaning',
+  path: '/diwaniya-cleaning',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReviewRoute = ReviewRouteImport.update({
   id: '/review',
   path: '/review',
@@ -36,6 +43,11 @@ const ReviewRoute = ReviewRouteImport.update({
 const AdminReviewsRoute = AdminReviewsRouteImport.update({
   id: '/admin/reviews',
   path: '/admin/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArDiwaniyaCleaningRoute = ArDiwaniyaCleaningRouteImport.update({
+  id: '/ar_/diwaniya-cleaning',
+  path: '/ar/diwaniya-cleaning',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArReviewRoute = ArReviewRouteImport.update({
@@ -62,8 +74,10 @@ const ArServicesServiceRoute = ArServicesServiceRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ar': typeof ArRoute
+  '/diwaniya-cleaning': typeof DiwaniyaCleaningRoute
   '/review': typeof ReviewRoute
   '/admin/reviews': typeof AdminReviewsRoute
+  '/ar/diwaniya-cleaning': typeof ArDiwaniyaCleaningRoute
   '/ar/review': typeof ArReviewRoute
   '/services/$service': typeof ServicesServiceRoute
   '/api/reviews/$': typeof ApiReviewsSplatRoute
@@ -72,8 +86,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ar': typeof ArRoute
+  '/diwaniya-cleaning': typeof DiwaniyaCleaningRoute
   '/review': typeof ReviewRoute
   '/admin/reviews': typeof AdminReviewsRoute
+  '/ar/diwaniya-cleaning': typeof ArDiwaniyaCleaningRoute
   '/ar/review': typeof ArReviewRoute
   '/services/$service': typeof ServicesServiceRoute
   '/api/reviews/$': typeof ApiReviewsSplatRoute
@@ -83,8 +99,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ar': typeof ArRoute
+  '/diwaniya-cleaning': typeof DiwaniyaCleaningRoute
   '/review': typeof ReviewRoute
   '/admin/reviews': typeof AdminReviewsRoute
+  '/ar_/diwaniya-cleaning': typeof ArDiwaniyaCleaningRoute
   '/ar_/review': typeof ArReviewRoute
   '/services/$service': typeof ServicesServiceRoute
   '/api/reviews/$': typeof ApiReviewsSplatRoute
@@ -95,8 +113,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ar'
+    | '/diwaniya-cleaning'
     | '/review'
     | '/admin/reviews'
+    | '/ar/diwaniya-cleaning'
     | '/ar/review'
     | '/services/$service'
     | '/api/reviews/$'
@@ -105,8 +125,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ar'
+    | '/diwaniya-cleaning'
     | '/review'
     | '/admin/reviews'
+    | '/ar/diwaniya-cleaning'
     | '/ar/review'
     | '/services/$service'
     | '/api/reviews/$'
@@ -115,8 +137,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ar'
+    | '/diwaniya-cleaning'
     | '/review'
     | '/admin/reviews'
+    | '/ar_/diwaniya-cleaning'
     | '/ar_/review'
     | '/services/$service'
     | '/api/reviews/$'
@@ -126,8 +150,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArRoute: typeof ArRoute
+  DiwaniyaCleaningRoute: typeof DiwaniyaCleaningRoute
   ReviewRoute: typeof ReviewRoute
   AdminReviewsRoute: typeof AdminReviewsRoute
+  ArDiwaniyaCleaningRoute: typeof ArDiwaniyaCleaningRoute
   ArReviewRoute: typeof ArReviewRoute
   ServicesServiceRoute: typeof ServicesServiceRoute
   ApiReviewsSplatRoute: typeof ApiReviewsSplatRoute
@@ -150,6 +176,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/diwaniya-cleaning': {
+      id: '/diwaniya-cleaning'
+      path: '/diwaniya-cleaning'
+      fullPath: '/diwaniya-cleaning'
+      preLoaderRoute: typeof DiwaniyaCleaningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/review': {
       id: '/review'
       path: '/review'
@@ -162,6 +195,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/reviews'
       fullPath: '/admin/reviews'
       preLoaderRoute: typeof AdminReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar_/diwaniya-cleaning': {
+      id: '/ar_/diwaniya-cleaning'
+      path: '/ar/diwaniya-cleaning'
+      fullPath: '/ar/diwaniya-cleaning'
+      preLoaderRoute: typeof ArDiwaniyaCleaningRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ar_/review': {
@@ -198,8 +238,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArRoute: ArRoute,
+  DiwaniyaCleaningRoute: DiwaniyaCleaningRoute,
   ReviewRoute: ReviewRoute,
   AdminReviewsRoute: AdminReviewsRoute,
+  ArDiwaniyaCleaningRoute: ArDiwaniyaCleaningRoute,
   ArReviewRoute: ArReviewRoute,
   ServicesServiceRoute: ServicesServiceRoute,
   ApiReviewsSplatRoute: ApiReviewsSplatRoute,

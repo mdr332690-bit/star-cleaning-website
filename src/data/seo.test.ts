@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import robotsParser from 'robots-parser'
 import { describe, expect, it } from 'vitest'
 import { createSeoHead, pageStructuredData } from './seo'
-import { findServicePage, servicePages } from './servicePages'
+import { findServicePage, serviceImageFile, servicePages, servicePath } from './servicePages'
 import type { Language } from './content'
 
 const origin = 'https://starcleaningkw.com'
@@ -12,7 +12,7 @@ const pages = (['en', 'ar'] as const).flatMap((lang) => [
   ...servicePages.map((service) => ({
     lang,
     service,
-    path: `${lang === 'ar' ? '/ar' : ''}/services/${service.page.slug}`,
+    path: servicePath(lang, service.page.slug),
   })),
 ])
 
@@ -94,7 +94,7 @@ describe('bilingual SEO contracts', () => {
         existsSync(new URL(`../../public${source}`, import.meta.url)),
       ).toBe(true)
       if (service) {
-        expect(source).toBe(`/img/${service.image}`)
+        expect(source).toBe(`/img/${serviceImageFile(service, lang)}`)
         expect(image.searchParams.get('fm')).toBe('jpg')
         expect(image.searchParams.get('fit')).toBe('cover')
         expect(social('og:image:width')).toBe(image.searchParams.get('w'))
@@ -189,7 +189,7 @@ describe('bilingual SEO contracts', () => {
       } else {
         expect(serviceNodes).toHaveLength(0)
         expect(webpage.mainEntity).toEqual({ '@id': business['@id'] })
-        expect(business.hasOfferCatalog.itemListElement).toHaveLength(5)
+        expect(business.hasOfferCatalog.itemListElement).toHaveLength(6)
         for (const { itemOffered } of business.hasOfferCatalog
           .itemListElement) {
           expect(itemOffered['@type']).toBe('Service')

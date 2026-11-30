@@ -6,9 +6,11 @@ import { site } from '../data/site'
 import {
   catalogServicePages,
   servicePageCopy,
+  serviceImageFile,
   servicePath,
 } from '../data/servicePages'
 import { apartmentService } from '../data/apartmentCleaning'
+import { diwaniyaService } from '../data/diwaniyaCleaning'
 import { LanguageLink } from './LanguageLink'
 import { PromotionBanner } from './PromotionBanner'
 import {
@@ -31,7 +33,7 @@ import { CustomerReviews } from './CustomerReviews'
 
 const navIds = ['home', 'about', 'services', 'why-us', 'contact']
 const [houseCleaning, ...otherServices] = catalogServicePages
-const homepageServices = [houseCleaning, apartmentService, ...otherServices]
+const homepageServices = [houseCleaning, apartmentService, ...otherServices, diwaniyaService]
 const featuredServiceCount = 3
 const heroStats = [
   { label: 'years', value: 10, minimum: true },
@@ -57,6 +59,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
   const [showAllServices, setShowAllServices] = useState(false)
   const [videoError, setVideoError] = useState(false)
   const t = copy[lang]
+  const diwaniyaPath = servicePath(lang, diwaniyaService.page.slug)
   const visibleServiceCount = showAllServices
     ? homepageServices.length
     : featuredServiceCount
@@ -144,6 +147,9 @@ export function MarketingPage({ lang }: { lang: Language }) {
                 {label}
               </a>
             ))}
+            <Link className="diwaniya-nav-link" to={diwaniyaPath}>
+              {diwaniyaService.title[lang]}
+            </Link>
           </nav>
           <div className="header-actions">
             <LanguageLink lang={lang} />
@@ -190,6 +196,10 @@ export function MarketingPage({ lang }: { lang: Language }) {
                 <Icon name="arrow" size={17} />
               </a>
             ))}
+            <Link to={diwaniyaPath} onClick={() => setMenuOpen(false)}>
+              {diwaniyaService.title[lang]}
+              <Icon name="arrow" size={17} />
+            </Link>
             {whatsappHref && (
               <a
                 className="whatsapp-link"
@@ -328,15 +338,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
             </div>
             <nav className="service-directory" aria-label={t.serviceDirectory}>
               {homepageServices.map((service) => (
-                <Link
-                  key={service.id}
-                  to={
-                    lang === 'ar'
-                      ? '/ar/services/$service'
-                      : '/services/$service'
-                  }
-                  params={{ service: service.page.slug }}
-                >
+                <Link key={service.id} to={servicePath(lang, service.page.slug)}>
                   {service.title[lang]}
                   <Icon name="arrow" size={15} />
                 </Link>
@@ -347,8 +349,10 @@ export function MarketingPage({ lang }: { lang: Language }) {
               id="service-list"
             >
               {homepageServices.map((service, index) => {
+                const isDiwaniya = service.id === diwaniyaService.id
+                const cardImage = serviceImageFile(service, lang)
                 const pageHref =
-                  service.id === apartmentService.id
+                  service.id === apartmentService.id || isDiwaniya
                     ? servicePath(lang, service.page.slug)
                     : undefined
                 const ExploreService = pageHref ? 'a' : 'button'
@@ -366,20 +370,21 @@ export function MarketingPage({ lang }: { lang: Language }) {
                     aria-labelledby={`${service.id}-card-title`}
                   >
                     <ExploreService
-                      className="service-image-button"
+                      className={isDiwaniya ? 'service-image-button diwaniya-card-image' : 'service-image-button'}
                       {...exploreProps}
                       aria-label={`${t.serviceExplore}: 0${index + 1} · ${service.title[lang]}`}
                     >
                       <img
-                        src={cdn(service.image, 650)}
+                        src={cdn(cardImage, 650, isDiwaniya ? 88 : undefined)}
                         srcSet={imageSrcSet(
-                          service.image,
+                          cardImage,
                           [240, 400, 650, 900],
+                          isDiwaniya ? 88 : undefined,
                         )}
                         sizes="(max-width: 380px) calc(100vw - 34px), (max-width: 520px) calc(100vw - 42px), (max-width: 768px) 40vw, (max-width: 1352px) 28vw, 400px"
                         alt={service.imageAlt[lang]}
-                        width="650"
-                        height="470"
+                        width={isDiwaniya ? 1672 : 650}
+                        height={isDiwaniya ? 941 : 470}
                         loading="lazy"
                         decoding="async"
                       />
@@ -832,6 +837,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
                   {servicePageCopy[service.id].heading[lang]}
                 </Link>
               ))}
+              <Link to={diwaniyaPath}>{diwaniyaService.title[lang]}</Link>
             </div>
             <div>
               <h2 className="footer-heading">{t.footerExplore}</h2>

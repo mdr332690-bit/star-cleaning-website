@@ -225,7 +225,9 @@ describe('Google Ads lead conversions with mocked browser services', () => {
 
       const phones = container.querySelectorAll('a[href^="tel:"]')
       const isApartment = path.endsWith('/apartment-cleaning')
-      expect(phones).toHaveLength(inline ? 6 : isApartment ? 2 : 5)
+      const isDiwaniya = path.endsWith('/diwaniya-cleaning')
+      const expectedPhones = isApartment ? 2 : isDiwaniya ? 4 : 5
+      expect(phones).toHaveLength(inline ? 6 : expectedPhones)
       for (const link of phones) {
         expect(link.getAttribute('href')).toBe('tel:+96550258260')
         clickWithoutNavigation(link)
@@ -282,6 +284,15 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       fireEvent.click(bookingTrigger)
       const dialog = await screen.findByRole('dialog')
       const form = (await within(dialog).findByRole('form')) as HTMLFormElement
+      if (isDiwaniya) {
+        expect(form.querySelector<HTMLSelectElement>('select[name="service"]')?.value)
+          .toBe('Diwaniya Cleaning')
+        const draft = dialog.querySelector('.whatsapp-draft')!
+        expect(draft.querySelector('select')?.value).toBe('diwaniya')
+        expect(draft.querySelector('textarea')?.value).toContain(
+          lang === 'ar' ? 'تنظيف الديوانيات' : 'Diwaniya Cleaning Specialist',
+        )
+      }
       expect(window.gtag).not.toHaveBeenCalled()
       fillAndSubmit(form)
       await within(dialog).findByText(bookingCopy[lang].successTitle)
