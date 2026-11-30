@@ -3780,6 +3780,12 @@ em {
   line-height: 1.4;
 }
 
+.diwaniya-page .apartment-actions .button-outline {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
 .diwaniya-page .service-intro figure img,
 .service-image-button.diwaniya-card-image img {
   aspect-ratio: 1672 / 941;

@@ -73,7 +73,7 @@ export function ServicePage({
           rel="noopener noreferrer"
         >
           <Icon name="whatsapp" />
-          {t.whatsapp}
+          {diwaniya?.whatsappLabel ?? t.whatsapp}
         </a>
       )}
     </div>

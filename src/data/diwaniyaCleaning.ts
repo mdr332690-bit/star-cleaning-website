@@ -96,12 +96,14 @@ export const diwaniyaCopy = {
   en: {
     staff: "Professional male cleaning staff only.",
     imageNote: "Illustrative promotional image.",
+    whatsappLabel: "Ask About Diwaniya Cleaning Services",
     whatsappMessage:
       "Hello Star Cleaning Kuwait, I’d like a quote for diwaniya cleaning.",
   },
   ar: {
     staff: "فريق تنظيف رجالي محترف فقط.",
     imageNote: "صورة ترويجية توضيحية.",
+    whatsappLabel: "استفسر عن خدمات تنظيف الديوانيات",
     whatsappMessage:
       "مرحباً ستار كلينينج الكويت، أود الحصول على عرض سعر لتنظيف الديوانية.",
   },

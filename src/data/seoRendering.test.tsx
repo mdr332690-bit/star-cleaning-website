@@ -518,7 +518,19 @@ describe('search-engine-visible route output', () => {
       expect(service).toContain(lang === 'ar'
         ? 'فريق تنظيف رجالي محترف فقط.'
         : 'Professional male cleaning staff only.')
-      expect(service).toContain('wa.me/')
+      const label = lang === 'ar'
+        ? 'استفسر عن خدمات تنظيف الديوانيات'
+        : 'Ask About Diwaniya Cleaning Services'
+      const links = [...service.matchAll(/<a\b[^>]*href="(https:\/\/wa\.me\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+        .filter(([, , content]) => content.includes(label))
+      expect(links).toHaveLength(2)
+      for (const [, href] of links) {
+        const url = new URL(href)
+        expect(url.pathname).toBe('/' + site.whatsappNumber)
+        expect(url.searchParams.get('text')).toBe(lang === 'ar'
+          ? 'مرحباً ستار كلينينج الكويت، أود الحصول على عرض سعر لتنظيف الديوانية.'
+          : 'Hello Star Cleaning Kuwait, I’d like a quote for diwaniya cleaning.')
+      }
     },
   )
 
