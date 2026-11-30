@@ -4,6 +4,7 @@ import {
   createRootRoute,
   useRouterState,
 } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
 import { NotFoundPage, notFoundCopy } from '../components/NotFoundPage'
 import { languageFromPath } from '../data/servicePages'
 import { isPrivateReviewSurface } from '../data/reviews'
@@ -81,6 +82,16 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     ad_user_data: 'denied',
     ad_personalization: 'denied'
   });
+  try {
+    var choice = localStorage.getItem('star-consent-v1');
+    if (choice === 'accepted' || choice === 'rejected') {
+      var state = choice === 'accepted' ? 'granted' : 'denied';
+      gtag('consent', 'update', {
+        ad_storage: state, analytics_storage: state,
+        ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+    }
+  } catch (_) {}
   gtag('policy', 'detect_user_provided_data', function() { return false; });
   gtag('set', {
     allow_enhanced_conversions: false,
@@ -125,8 +136,63 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </noscript>
         )}
         {children}
+        {allowTracking && <CookiePreferences isArabic={isArabic} />}
         <Scripts />
       </body>
     </html>
+  )
+}
+
+function CookiePreferences({ isArabic }: { isArabic: boolean }) {
+  const [ready, setReady] = useState(false)
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    try {
+      const choice = localStorage.getItem('star-consent-v1')
+      setOpen(choice !== 'accepted' && choice !== 'rejected')
+    } catch {
+      setOpen(true)
+    }
+    setReady(true)
+  }, [])
+  function choose(accepted: boolean) {
+    const state = accepted ? 'granted' : 'denied'
+    // Use the existing Google command queue without changing its event-only TS type.
+    function consentCommand(..._args: unknown[]) {
+      ;(window.dataLayer ??= []).push(arguments)
+    }
+    consentCommand('consent', 'update', {
+      ad_storage: state,
+      analytics_storage: state,
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    })
+    try {
+      localStorage.setItem('star-consent-v1', accepted ? 'accepted' : 'rejected')
+    } catch {
+      // Choice still applies for the current document.
+    }
+    setOpen(false)
+  }
+  if (!ready) return null
+  const buttonStyle = { padding: '10px 16px', border: '1px solid #173e32', borderRadius: 8, background: '#fff', color: '#173e32', cursor: 'pointer' }
+  return (
+    <section aria-label={isArabic ? 'تفضيلات ملفات تعريف الارتباط' : 'Cookie preferences'}
+      style={{ padding: '12px 16px 24px', textAlign: 'center', background: '#fff', color: '#173e32' }}>
+      <button type="button" style={buttonStyle} onClick={() => setOpen(true)}>
+        {isArabic ? 'إعدادات ملفات تعريف الارتباط' : 'Cookie settings'}
+      </button>
+      {open && (
+        <div role="region" aria-label={isArabic ? 'خيارات الخصوصية' : 'Privacy choices'}
+          style={{ position: 'fixed', bottom: 90, left: 12, right: 12, maxWidth: 440, margin: '0 auto', zIndex: 10000, padding: 16, border: '1px solid #173e32', borderRadius: 12, background: '#fff', color: '#173e32', boxShadow: '0 4px 24px #0003' }}>
+          <strong>{isArabic ? 'تفضيلات الخصوصية' : 'Privacy preferences'}</strong>
+          <p>{isArabic ? 'نستخدم ملفات تعريف ارتباط اختيارية لقياس أداء الإعلانات. يمكنك قبولها أو رفضها. لا يؤثر اختيارك على الحجز أو الاتصال.' : 'We use optional cookies to measure advertising performance. You can accept or reject them. Your choice does not affect booking or contacting us.'}</p>
+          <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button type="button" style={buttonStyle} onClick={() => choose(false)}>{isArabic ? 'رفض' : 'Reject'}</button>
+            <button type="button" style={buttonStyle} onClick={() => choose(true)}>{isArabic ? 'قبول' : 'Accept'}</button>
+          </div>
+        </div>
+      )}
+    </section>
   )
 }
