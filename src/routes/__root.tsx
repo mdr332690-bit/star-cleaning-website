@@ -70,7 +70,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang={isArabic ? 'ar' : 'en'} dir={isArabic ? 'rtl' : 'ltr'}>
       <head>
-        {/* Apply privacy controls before loading either Google runtime. */}
+        {/* Apply privacy controls before loading Google Tag Manager. */}
         {allowTracking && (
           <script
             dangerouslySetInnerHTML={{
@@ -99,14 +99,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     allow_ad_personalization_signals: false,
     ads_data_redaction: true
   });
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18535502279', { send_page_view: false });
-
-  var googleTag = document.createElement('script');
-  googleTag.async = true;
-  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18535502279';
-  document.head.appendChild(googleTag);`,
+  gtag('js', new Date());`,
             }}
           />
         )}
