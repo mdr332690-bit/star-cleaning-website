@@ -154,7 +154,7 @@ describe('search-engine-visible route output', () => {
       path: '/',
       expected: [
         ['10+', 'Years of experience'],
-        ['20+', 'Clients served'],
+        ['5,000+', 'Clients served'],
         ['6', 'Specialists'],
         ['10,000+', 'Completed cleaning jobs'],
       ],
@@ -163,7 +163,7 @@ describe('search-engine-visible route output', () => {
       path: '/ar',
       expected: [
         ['١٠+', 'سنوات من الخبرة'],
-        ['٢٠+', 'عميلاً خدمناهم'],
+        ['٥٬٠٠٠+', 'عميلاً خدمناهم'],
         ['٦', 'مختصون'],
         ['١٠٬٠٠٠+', 'عمليات تنظيف مكتملة'],
       ],

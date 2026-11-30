@@ -35,7 +35,7 @@ const homepageServices = [houseCleaning, apartmentService, ...otherServices]
 const featuredServiceCount = 3
 const heroStats = [
   { label: 'years', value: 10, minimum: true },
-  { label: 'clients', value: 20, minimum: true },
+  { label: 'clients', value: 5_000, minimum: true },
   { label: 'specialists', value: 6, minimum: false },
   { label: 'completedJobs', value: 10_000, minimum: true },
 ] as const
