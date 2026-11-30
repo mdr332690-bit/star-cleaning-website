@@ -2,6 +2,10 @@
 
 All imagery and film are illustrative. No media is represented as documentary photography of STAR CLEANING Kuwait's employees, clients or completed projects.
 
+## Brand artwork
+
+`public/img/star-cleaning-gold-logo.png` is the original approved 712 × 712 PNG supplied by Star Cleaning Kuwait for the website header and footer. The favicon is a separate, unchanged asset.
+
 ## Kuwait governorate atlas
 
 The atlas uses the [geoBoundaries Kuwait ADM1 gbOpen release](https://www.geoboundaries.org/api/current/gbOpen/KWT/ADM1/) ([pinned TopoJSON source](https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/KWT/ADM1/geoBoundaries-KWT-ADM1.topojson)). The dataset credits OpenStreetMap contributors and lists the [Open Database License 1.0](https://www.openstreetmap.org/copyright). The source and license are available at those links; visible OpenStreetMap attribution accompanies the map.

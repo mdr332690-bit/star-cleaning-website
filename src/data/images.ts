@@ -7,6 +7,7 @@ const nativeWidths: Record<string, number> = {
   'office.jpg': 1000,
   'villa.jpg': 1000,
   'star-cleaning-kuwait.jpg': 1200,
+  'star-cleaning-gold-logo.png': 712,
 }
 
 const imageWidth = (file: string, width: number) =>

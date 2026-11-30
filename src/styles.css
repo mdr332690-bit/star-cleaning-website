@@ -319,20 +319,21 @@ em {
   gap: 25px;
 }
 .header-brand {
+  --brand-mark-size: 76px;
+  --brand-title-size: clamp(0.875rem, 1.4vw, 1.1875rem);
   inline-size: clamp(200px, 20vw, 240px);
   min-inline-size: 0;
 }
-.header-brand > img {
-  inline-size: 100%;
-  block-size: auto;
-}
 .brand {
-  --brand-mark-size: 40px;
+  --brand-mark-size: 48px;
   --brand-title-size: 1.5rem;
+  flex-shrink: 0;
+}
+.header-brand,
+.brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  flex-shrink: 0;
 }
 .brand-mark {
   inline-size: var(--brand-mark-size);
@@ -343,6 +344,9 @@ em {
   display: flex;
   flex-direction: column;
   gap: 3px;
+}
+.header-brand .brand-type {
+  min-inline-size: 0;
 }
 .brand-type strong {
   font-family: var(--serif);
@@ -1660,7 +1664,6 @@ em {
   padding-bottom: 45px;
 }
 .site-footer .brand {
-  --brand-mark-size: 32px;
   --brand-title-size: 1.25rem;
 }
 .footer-brand > p {
@@ -2364,7 +2367,7 @@ em {
     gap: 17px;
   }
   .brand {
-    --brand-mark-size: 34px;
+    --brand-mark-size: 44px;
     --brand-title-size: 1.25rem;
   }
   .header-book {
@@ -2586,7 +2589,6 @@ em {
     grid-template-columns: 1.3fr 1fr 0.8fr 1fr;
   }
   .site-footer .brand {
-    --brand-mark-size: 28px;
     --brand-title-size: 1.125rem;
   }
   .footer-grid > div > .footer-heading {
@@ -2630,6 +2632,18 @@ em {
     min-block-size: 75px;
     padding-block: 10px;
     gap: 8px;
+  }
+  .header-brand {
+    --brand-mark-size: 54px;
+    --brand-title-size: 1.0625rem;
+    gap: 8px;
+  }
+  .header-brand .brand-type strong {
+    white-space: normal;
+  }
+  .header-brand .brand-type[lang='en'] > span {
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
   }
   .header-contact {
     gap: 10px;
@@ -3072,7 +3086,6 @@ em {
     grid-column: 1/-1;
   }
   .site-footer .brand {
-    --brand-mark-size: 34px;
     --brand-title-size: 1.25rem;
   }
   .footer-brand > p {
@@ -3203,7 +3216,7 @@ em {
     padding-inline-start: 17px;
   }
   .brand {
-    --brand-mark-size: 30px;
+    --brand-mark-size: 40px;
     --brand-title-size: clamp(1rem, 5vw, 1.125rem);
   }
   .service-copy {

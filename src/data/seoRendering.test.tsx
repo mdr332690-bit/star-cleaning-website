@@ -24,6 +24,8 @@ const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
 )
 const allPaths = [...paths, '/review', '/ar/review']
 const pages = new Map<string, string>()
+const goldLogoSrc =
+  '/.netlify/images?url=/img/star-cleaning-gold-logo.png&amp;w=160&amp;fm=webp&amp;q=90'
 
 async function render(path: string) {
   const router = getRouter()
@@ -113,7 +115,11 @@ describe('search-engine-visible route output', () => {
             name === 'class' && value.split(/\s+/).includes('film-card'),
         )
 
-      if (isFilmBackdrop || src === '/star-cleaning-mark.svg') {
+      const isBrandMark = image.attrs.some(
+        ({ name, value }) => name === 'class' && value === 'brand-mark',
+      )
+
+      if (isFilmBackdrop || isBrandMark) {
         expect(alt, src).toBe('')
         continue
       }
@@ -244,7 +250,7 @@ describe('search-engine-visible route output', () => {
   )
 
   it.each(paths)(
-    'renders the PNG once in the localized header on %s',
+    'renders the approved square logo in the localized header on %s',
     (path) => {
       const isArabic = path === '/ar' || path.startsWith('/ar/')
       const home = isArabic ? '/ar' : '/'
@@ -256,26 +262,31 @@ describe('search-engine-visible route output', () => {
         /<a class="header-brand"[^>]*>[\s\S]*?<\/a>/,
       )?.[0]
       expect(logo).toContain(`href="${path === home ? '#home' : home}"`)
-      expect(logo).toContain('src="/star-cleaning-logo.png"')
-      expect(logo).toContain('width="1200" height="360"')
+      expect(logo).toContain(`src="${goldLogoSrc}"`)
+      expect(logo).toContain('width="712" height="712"')
+      expect(logo).toContain('sizes="(max-width: 768px) 54px, 76px"')
+      expect(logo).toContain('alt=""')
+      expect(logo).toContain(`lang="${isArabic ? 'ar' : 'en'}"`)
       expect(logo).toContain(
         isArabic
-          ? 'alt="ستار كلينينج لخدمات التنظيف في الكويت"'
-          : 'alt="Star Cleaning Service Kuwait"',
+          ? '<strong>ستار كلينينج</strong><span>خدمات التنظيف · الكويت</span>'
+          : '<strong>STAR CLEANING</strong><span>SERVICE KUWAIT</span>',
       )
-      expect(html.match(/src="\/star-cleaning-logo\.png"/g)).toHaveLength(1)
-      expect(header).not.toContain('/star-cleaning-mark.svg')
+      expect(header).not.toContain('/star-cleaning-logo.png')
     },
   )
 
   it.each(allPaths)(
-    'keeps the localized footer or review brand on %s',
+    'uses the same approved logo in the localized footer or review masthead on %s',
     (path) => {
       const isArabic = path === '/ar' || path.startsWith('/ar/')
       const logo = pages
         .get(path)!
         .match(/<a class="brand"[^>]*>[\s\S]*?<\/a>/)?.[0]
-      expect(logo).toContain('src="/star-cleaning-mark.svg" alt=""')
+      expect(logo).toContain(`src="${goldLogoSrc}"`)
+      expect(logo).toContain('width="712" height="712"')
+      expect(logo).toContain('alt=""')
+      expect(logo).not.toContain('/star-cleaning-mark.svg')
       expect(logo).toContain(`lang="${isArabic ? 'ar' : 'en'}"`)
       expect(logo).toContain(
         isArabic

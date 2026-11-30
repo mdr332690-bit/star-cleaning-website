@@ -5,6 +5,7 @@ import { copy } from '../data/content'
 import type { Language } from '../data/content'
 import { site } from '../data/site'
 import { trackPhoneClick } from '../data/googleAds'
+import { imageSrcSet, imageUrl } from '../data/images'
 import { Icon } from './Icon'
 
 export function ContactActions({
@@ -60,6 +61,49 @@ export function ContactNumber() {
   )
 }
 
+const brandLogoFile = 'star-cleaning-gold-logo.png'
+const brandLogoSrc = imageUrl(brandLogoFile, 160, 90)
+const brandLogoSrcSet = imageSrcSet(brandLogoFile, [56, 80, 112, 160, 240], 90)
+
+function BrandLogo({ sizes }: { sizes: string }) {
+  return (
+    <img
+      className="brand-mark"
+      src={brandLogoSrc}
+      srcSet={brandLogoSrcSet}
+      sizes={sizes}
+      alt=""
+      width={712}
+      height={712}
+      fetchPriority="low"
+    />
+  )
+}
+
+function BrandType({
+  lang,
+  showTagline = false,
+}: {
+  lang: Language
+  showTagline?: boolean
+}) {
+  return (
+    <span className="brand-type" lang={lang}>
+      <strong>{lang === 'ar' ? 'ستار كلينينج' : 'STAR CLEANING'}</strong>
+      <span>
+        {lang === 'ar' ? 'خدمات التنظيف · الكويت' : 'SERVICE KUWAIT'}
+      </span>
+      {showTagline && (
+        <span className="brand-tagline">
+          {lang === 'ar'
+            ? 'الكويت · عناية في كل تفصيلة'
+            : 'KUWAIT · CARE IN EVERY DETAIL'}
+        </span>
+      )}
+    </span>
+  )
+}
+
 export function HeaderBrand({
   lang,
   href = '#home',
@@ -69,17 +113,8 @@ export function HeaderBrand({
 }) {
   return (
     <a className="header-brand" href={href}>
-      <img
-        src="/star-cleaning-logo.png"
-        alt={
-          lang === 'ar'
-            ? 'ستار كلينينج لخدمات التنظيف في الكويت'
-            : 'Star Cleaning Service Kuwait'
-        }
-        width={1200}
-        height={360}
-        fetchPriority="low"
-      />
+      <BrandLogo sizes="(max-width: 768px) 54px, 76px" />
+      <BrandType lang={lang} />
     </a>
   )
 }
@@ -95,27 +130,8 @@ export function Brand({
 }) {
   return (
     <a className="brand" href={href}>
-      <img
-        className="brand-mark"
-        src="/star-cleaning-mark.svg"
-        alt=""
-        width={64}
-        height={64}
-        fetchPriority="low"
-      />
-      <span className="brand-type" lang={lang}>
-        <strong>{lang === 'ar' ? 'ستار كلينينج' : 'STAR CLEANING'}</strong>
-        <span>
-          {lang === 'ar' ? 'خدمات التنظيف · الكويت' : 'SERVICE KUWAIT'}
-        </span>
-        {showTagline && (
-          <span className="brand-tagline">
-            {lang === 'ar'
-              ? 'الكويت · عناية في كل تفصيلة'
-              : 'KUWAIT · CARE IN EVERY DETAIL'}
-          </span>
-        )}
-      </span>
+      <BrandLogo sizes="(max-width: 380px) 40px, (max-width: 1200px) 44px, 48px" />
+      <BrandType lang={lang} showTagline={showTagline} />
     </a>
   )
 }
