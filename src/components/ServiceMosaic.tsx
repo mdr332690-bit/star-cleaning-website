@@ -9,7 +9,10 @@ const cards = [
   {
     area: 'surface',
     label: { en: 'Surface Cleaning', ar: 'تنظيف الأسطح' },
-    alt: { en: 'A cleaner using a compact floor polisher on pale stone tiles', ar: 'عامل يستخدم آلة صغيرة لتلميع أرضية من بلاط حجري فاتح' },
+    alt: {
+      en: 'A cleaner in a Star Cleaning polo using a blue rotary floor polisher',
+      ar: 'عامل يرتدي قميص ستار كلينينج ويستخدم آلة زرقاء دوارة لتلميع الأرضيات',
+    },
   },
   {
     area: 'residential',
