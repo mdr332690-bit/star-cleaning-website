@@ -1102,6 +1102,9 @@ em {
 .service-mosaic-house img {
   object-position: center 57%;
 }
+.service-mosaic-surface img {
+  object-position: center 75%;
+}
 .service-mosaic-card::after {
   content: '';
   background: linear-gradient(180deg, rgb(13 25 42 / 3%) 35%, rgb(13 25 42 / 55%));
