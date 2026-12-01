@@ -22,6 +22,8 @@ Detail prompt: Landscape 4:3 editorial commercial photograph of a male cleaner i
 
 `public/img/star-cleaning-kuwait.jpg` is a 1200 × 630 JPEG crop of `cleaning-detail.png`, prepared for social sharing previews. It remains illustrative and does not depict a verified employee or completed project.
 
+The homepage service mosaic uses four illustrative photos generated with OpenAI image generation and optimized as WebP. `mosaic-house.webp` shows cleaners in a villa living room, `mosaic-surface.webp` shows a cleaner using a floor scrubber, `mosaic-residential.webp` shows apartment sofa cleaning, and `mosaic-windows.webp` shows interior window cleaning. The service labels are rendered separately in English or Arabic.
+
 ## Fonts
 
 Cormorant Garamond, DM Sans and Noto Sans Arabic were downloaded from Google Fonts and self-hosted as WOFF2 subsets in `public/fonts` to remove external font requests. The original typefaces and variable weights were retained. Each family's SIL Open Font License is included alongside the font files.

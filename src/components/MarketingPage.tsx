@@ -29,6 +29,7 @@ import { bookingCopy } from '../data/booking'
 import { pushGtmEvent } from '../data/gtm'
 import { GoogleBusinessLinks } from './GoogleBusinessLinks'
 import { ServiceAreas } from './ServiceAreas'
+import { ServiceMosaic } from './ServiceMosaic'
 import { CustomerReviews } from './CustomerReviews'
 
 const navIds = ['home', 'about', 'services', 'why-us', 'contact']
@@ -336,6 +337,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
               </div>
               <p>{t.servicesDescription}</p>
             </div>
+            <ServiceMosaic lang={lang} />
             <nav className="service-directory" aria-label={t.serviceDirectory}>
               {homepageServices.map((service) => (
                 <Link key={service.id} to={servicePath(lang, service.page.slug)}>
