@@ -9,6 +9,13 @@
   targetPort = 3000
   port = 8889
 
+# Canonicalize the legacy production hostname while leaving Deploy Previews accessible.
+[[redirects]]
+  from = "https://star-cleaning-website.netlify.app/*"
+  to = "https://starcleaningkw.com/:splat"
+  status = 301
+  force = true
+
 # Keep the static form-processing helper out of search results.
 [[headers]]
   for = "/__forms.html"
