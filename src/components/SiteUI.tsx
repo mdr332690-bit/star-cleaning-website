@@ -1,12 +1,46 @@
 import { pushGtmEvent } from '../data/gtm'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { MouseEventHandler, ReactNode } from 'react'
-import { copy } from '../data/content'
+import { copy, promotionCopy } from '../data/content'
 import type { Language } from '../data/content'
 import { site } from '../data/site'
 import { trackPhoneClick } from '../data/googleAds'
 import { imageSrcSet, imageUrl } from '../data/images'
 import { Icon } from './Icon'
+
+
+export function OfferTicker({ lang }: { lang: Language }) {
+  const [paused, setPaused] = useState(false)
+  const offer = promotionCopy[lang]
+  const message = lang === 'ar'
+    ? `${offer.discountWord} ${offer.discount} ${offer.scope}`
+    : `${offer.discount} ${offer.discountWord} · ${offer.scope}`
+  const toggle = lang === 'ar'
+    ? (paused ? 'تشغيل العرض المتحرك' : 'إيقاف العرض المتحرك مؤقتاً')
+    : (paused ? 'Play offer banner' : 'Pause offer banner')
+
+  return (
+    <div className="premium-offer-ticker">
+      <span className="premium-visually-hidden">{message}</span>
+      <div className="premium-offer-window" aria-hidden="true">
+        <div className={`premium-offer-track ${paused ? 'is-paused' : ''}`}>
+          {[0, 1].map((group) => (
+            <div className="premium-offer-group" key={group}>
+              {[0, 1, 2].map((item) => (
+                <span className="premium-offer-item" dir={lang === 'ar' ? 'rtl' : 'ltr'} key={item}>
+                  <span className="premium-offer-star">✦</span> {message}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <button type="button" className="premium-offer-pause" aria-label={toggle} onClick={() => setPaused(!paused)}>
+        <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
+      </button>
+    </div>
+  )
+}
 
 export function ContactActions({
   lang,
