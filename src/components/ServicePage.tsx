@@ -13,6 +13,7 @@ import { site } from '../data/site'
 import {
   Brand,
   HeaderBrand,
+  OfferTicker,
   Eyebrow,
   Modal,
   ContactActions,
@@ -118,6 +119,7 @@ export function ServicePage({
             </button>
           </div>
         </div>
+        <OfferTicker lang={lang} />
         <ContactActions
           lang={lang}
           showNumber

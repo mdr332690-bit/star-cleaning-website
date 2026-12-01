@@ -177,7 +177,7 @@ function CookiePreferences({ isArabic }: { isArabic: boolean }) {
       </button>
       {open && (
         <div role="region" aria-label={isArabic ? 'خيارات الخصوصية' : 'Privacy choices'}
-          style={{ position: 'fixed', bottom: 90, left: 12, right: 12, maxWidth: 440, margin: '0 auto', zIndex: 10000, padding: 16, border: '1px solid #173e32', borderRadius: 12, background: '#fff', color: '#173e32', boxShadow: '0 4px 24px #0003' }}>
+          style={{ position: 'fixed', bottom: 'var(--cookie-panel-offset, 90px)', left: 12, right: 12, maxWidth: 440, margin: '0 auto', zIndex: 10000, padding: 16, border: '1px solid #173e32', borderRadius: 12, background: '#fff', color: '#173e32', boxShadow: '0 4px 24px #0003' }}>
           <strong>{isArabic ? 'تفضيلات الخصوصية' : 'Privacy preferences'}</strong>
           <p>{isArabic ? 'نستخدم ملفات تعريف ارتباط اختيارية لقياس أداء الإعلانات. يمكنك قبولها أو رفضها. لا يؤثر اختيارك على الحجز أو الاتصال.' : 'We use optional cookies to measure advertising performance. You can accept or reject them. Your choice does not affect booking or contacting us.'}</p>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
