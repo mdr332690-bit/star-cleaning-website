@@ -4059,8 +4059,18 @@ html:has(.premium-offer-ticker) {
     scroll-padding-top: 155px;
   }
   body:has(.premium-offer-ticker) {
-    padding-block-end: calc(88px + env(safe-area-inset-bottom, 0px));
-    --cookie-panel-offset: calc(106px + env(safe-area-inset-bottom, 0px));
+    --mobile-contact-lift: 24px;
+    --mobile-contact-bottom: calc(var(--mobile-contact-lift) + env(safe-area-inset-bottom, 0px));
+    --mobile-floating-size: 44px;
+    --cookie-panel-offset: calc(106px + var(--mobile-contact-bottom));
+    padding-block-end: calc(108px + var(--mobile-contact-bottom));
+  }
+  body:has(.premium-offer-ticker):has(.floating-contact) {
+    --cookie-panel-inline-end: calc(clamp(12px, 2vw, 24px) + var(--mobile-floating-size) + 8px + var(--cookie-safe-end));
+    --cookie-safe-end: env(safe-area-inset-right, 0px);
+  }
+  body:dir(rtl):has(.premium-offer-ticker):has(.floating-contact) {
+    --cookie-safe-end: env(safe-area-inset-left, 0px);
   }
   .site:has(.premium-offer-ticker) .site-header {
     backdrop-filter: none;
@@ -4071,7 +4081,7 @@ html:has(.premium-offer-ticker) {
   .site:has(.premium-offer-ticker) .header-contact {
     position: fixed;
     inset-inline: 10px;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(10px + var(--mobile-contact-bottom));
     width: min(540px, calc(100% - 20px));
     margin-inline: auto;
     padding: 7px;
@@ -4107,15 +4117,15 @@ html:has(.premium-offer-ticker) {
     display: none;
   }
   .site:has(.premium-offer-ticker) .floating-contact {
-    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(108px + var(--mobile-contact-bottom));
     gap: 6px;
   }
   .site:has(.premium-offer-ticker) .floating-whatsapp {
     display: none;
   }
   .site:has(.premium-offer-ticker) .floating-contact-action {
-    width: 44px;
-    height: 44px;
+    width: var(--mobile-floating-size);
+    height: var(--mobile-floating-size);
   }
   .site:has(.premium-offer-ticker) .hero-photo {
     border-radius: 24px 24px 52px 24px;
@@ -4147,6 +4157,10 @@ html:has(.premium-offer-ticker) {
 @media (max-width: 360px) {
   .site:has(.premium-offer-ticker) .header-brand {
     --brand-mark-size: 48px;
+  }
+  .site:has(.premium-offer-ticker) .header-contact .contact-action-label bdi {
+    font-size: 0.8125rem;
+    white-space: nowrap;
   }
 }
 @media (prefers-reduced-motion: reduce) {
