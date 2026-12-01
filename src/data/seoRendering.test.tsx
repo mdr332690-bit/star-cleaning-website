@@ -50,6 +50,25 @@ beforeAll(async () => {
 })
 
 describe('search-engine-visible route output', () => {
+  it('redirects the copied House Cleaning URL to its canonical path and preserves tracking parameters', async () => {
+    const router = getRouter()
+    const query = '?utm_source=directory&gclid=example'
+    router.update({
+      history: createMemoryHistory({
+        initialEntries: [`/services/house-cleaning%E2%81%A0${query}`],
+      }),
+    })
+    await router.load()
+
+    const result = router._serverResult
+    expect(result?.type).toBe('redirect')
+    const response = result?.type === 'redirect' ? result.redirect : undefined
+    expect(response?.status).toBe(301)
+    expect(response?.headers.get('location')).toBe(
+      `/services/house-cleaning${query}`,
+    )
+  })
+
   it('renders a single Bing verification tag in the homepage head', () => {
     const html = pages.get('/')!
     const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1] ?? ''
