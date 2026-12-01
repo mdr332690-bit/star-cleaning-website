@@ -30,6 +30,7 @@ import { bookingCopy } from '../data/booking'
 import { pushGtmEvent } from '../data/gtm'
 import { GoogleBusinessLinks } from './GoogleBusinessLinks'
 import { ServiceAreas } from './ServiceAreas'
+import { ServiceMosaic } from './ServiceMosaic'
 import { CustomerReviews } from './CustomerReviews'
 
 const navIds = ['home', 'about', 'services', 'why-us', 'contact']
@@ -338,45 +339,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
               </div>
               <p>{t.servicesDescription}</p>
             </div>
-            {/* Visual-only service mosaic; the existing service directory remains the navigation. */}
-            <div
-              className="mb-9 grid grid-cols-2 auto-rows-[clamp(132px,38vw,210px)] gap-3 md:grid-cols-4 md:auto-rows-[180px] md:gap-4"
-              aria-label={lang === 'ar' ? 'صور توضيحية لخدمات التنظيف' : 'Illustrative cleaning service gallery'}
-              role="group"
-            >
-              {[
-                houseCleaning,
-                ...otherServices.filter((service) => service.id === 'deep'),
-                apartmentService,
-                ...otherServices.filter((service) => service.id === 'sofa'),
-              ].map((service, index) => (
-                <figure
-                  key={service.id}
-                  className={`relative isolate min-w-0 overflow-hidden border border-[#c9a66b] bg-[#142b49] shadow-[0_8px_22px_#142b4926] ${index === 0
-                    ? 'col-span-2 rounded-[28px_12px_28px_12px] md:row-span-2'
-                    : index === 1
-                      ? 'row-span-2 rounded-[14px_32px_14px_32px]'
-                      : 'rounded-[28px_12px_28px_12px]'}`}
-                >
-                  <img
-                    className="absolute inset-0 h-full w-full object-cover"
-                    src={cdn(serviceImageFile(service, lang), index === 0 ? 650 : 400)}
-                    srcSet={imageSrcSet(serviceImageFile(service, lang), [240, 400, 650, 900])}
-                    sizes={index === 0 ? '(max-width: 768px) calc(100vw - 42px), 50vw' : '(max-width: 768px) 45vw, 25vw'}
-                    alt={service.imageAlt[lang]}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081b34]/95 via-[#081b34]/25 to-transparent" />
-                  <figcaption className="absolute inset-x-0 bottom-0 p-2.5 sm:p-4">
-                    <span className="inline-flex max-w-full items-center gap-1.5 rounded-[14px] border border-[#eed9a6] bg-gradient-to-br from-[#fff4d9] to-[#d6ad62] px-2.5 py-2 text-[clamp(13px,3.4vw,20px)] leading-snug font-bold text-[#142b49] shadow-md">
-                      <span aria-hidden="true" className="shrink-0 text-[#805817]">✦</span>
-                      <span className="min-w-0 break-words">{service.title[lang]}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <ServiceMosaic lang={lang} />
             <nav className="service-directory" aria-label={t.serviceDirectory}>
               {homepageServices.map((service) => (
                 <Link key={service.id} to={servicePath(lang, service.page.slug)}>
