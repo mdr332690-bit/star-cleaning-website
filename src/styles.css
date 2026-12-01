@@ -1128,6 +1128,9 @@ em {
 .service-mosaic-house .service-mosaic-label {
   font-size: clamp(1.05rem, 2.35vw, 1.65rem);
 }
+.service-mosaic-surface .service-mosaic-label {
+  align-self: flex-start;
+}
 @media (min-width: 760px) {
   .service-mosaic {
     grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
