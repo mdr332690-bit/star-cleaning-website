@@ -16,6 +16,7 @@ import { PromotionBanner } from './PromotionBanner'
 import {
   Brand,
   HeaderBrand,
+  OfferTicker,
   Eyebrow,
   Modal,
   ContactActions,
@@ -172,6 +173,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
             </button>
           </div>
         </div>
+        <OfferTicker lang={lang} />
         <ContactActions
           lang={lang}
           showNumber
