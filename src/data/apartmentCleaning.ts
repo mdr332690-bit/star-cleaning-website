@@ -27,8 +27,8 @@ export const apartmentService = {
       ar: 'خطط لتنظيف شقتك في الكويت مع ستار كلينينج. حدّد الغرف والحمامات والمطبخ والأماكن التي تحتاج إلى عناية، واطلب عرض سعر يناسب نطاق العمل.',
     },
     intro: {
-      en: 'Give the rooms you use every day the attention they need. Tell us about your flat, from the bedroom and kitchen to the spots you want us to focus on, and we’ll discuss a cleaning plan around your priorities.',
-      ar: 'امنح الغرف التي تستخدمها كل يوم العناية التي تحتاج إليها. أخبرنا عن شقتك والغرف التي تريد تنظيفها والأماكن التي تحتاج إلى اهتمام خاص، لنناقش معك خطة تنظيف تراعي أولوياتك.',
+      en: 'Star Cleaning provides professional apartment cleaning services in Kuwait. Tell us about the rooms in your flat, including bedrooms, bathrooms and the kitchen, and we’ll agree a cleaning plan and quote around your priorities.',
+      ar: 'إذا كنت تبحث عن شركة تنظيف شقق في الكويت، تقدّم ستار كلينينج خدمة تنظيف احترافية في موقعك. أخبرنا بعدد الغرف والحمامات وحالة المطبخ والأرضيات لنناقش خطة التنظيف ونطاق العمل قبل الحجز.',
     },
   },
 } as const
@@ -150,8 +150,8 @@ export const apartmentCopy = {
         'اذكر النوافذ عند الاستفسار. يمكننا مناقشة تنظيف الزجاج الداخلي الذي يسهل الوصول إليه بأمان وتأكيد إدراجه في عرض السعر. لا تشمل هذه القائمة الزجاج الخارجي أو النوافذ التي يتطلب الوصول إليها العمل على ارتفاع.',
       ],
       [
-        'ما الذي يحدد سعر تنظيف شقتي؟',
-        'يعتمد السعر على مساحة الشقة وحالتها والأماكن التي ترغب في تنظيفها والمهام المتفق عليها. أرسل لنا هذه التفاصيل لنناقش السعر معك.',
+        'كم سعر تنظيف أو غسيل شقق في الكويت؟',
+        'يعتمد السعر على مساحة الشقة وعدد الغرف وحالتها والمهام المتفق عليها. أرسل تفاصيل الشقة والمنطقة عبر واتساب لطلب عرض سعر قبل الحجز.',
       ],
     ],
     contactTitle: 'اطلب عرض سعر لتنظيف شقتك',

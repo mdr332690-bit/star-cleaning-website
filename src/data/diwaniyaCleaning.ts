@@ -58,7 +58,7 @@ export const diwaniyaService = {
     },
     intro: {
       en: "Star Cleaning helps you get your diwaniya ready for guests. Tell us which seating, carpets and reception areas need cleaning so we can agree the scope and quote before the visit.",
-      ar: "تساعدك ستار كلينينج على تجهيز ديوانيتك لاستقبال الضيوف. أخبرنا بالكنب والسجاد وأماكن الاستقبال التي تحتاج إلى تنظيف لنتفق على نطاق العمل وعرض السعر قبل الزيارة.",
+      ar: "تقدّم ستار كلينينج خدمة تنظيف الديوانيات في الكويت وتجهيزها لاستقبال الضيوف. سواء كنت تحتاج إلى غسيل كنب الديوانية والسجاد أو تنظيف المجلس والأرضيات، أخبرنا بالمساحات المطلوبة لنتفق على نطاق العمل وعرض السعر قبل الزيارة.",
     },
     planningTitle: {
       en: "Plan your diwaniya cleaning visit",
@@ -107,4 +107,15 @@ export const diwaniyaCopy = {
     whatsappMessage:
       "مرحباً ستار كلينينج الكويت، أود الحصول على عرض سعر لتنظيف الديوانية.",
   },
+} as const;
+
+export const diwaniyaAdditionalFaqs = {
+  en: [
+    ['How much does diwaniya cleaning cost in Kuwait?', 'Pricing depends on the size of the diwaniya, the seating, carpets, condition and agreed tasks. Send photos and your area via WhatsApp to request a quote before booking.'],
+    ['Can I request diwaniya cleaning before a gathering?', 'Share your preferred date and when your guests are expected. We discuss availability, the cleaning scope and expected drying time before confirming the visit.'],
+  ],
+  ar: [
+    ['كم سعر تنظيف الديوانيات في الكويت؟', 'يعتمد السعر على مساحة الديوانية وعدد قطع الكنب والسجاد وحالتها والمهام المتفق عليها. أرسل الصور واسم منطقتك عبر واتساب لطلب عرض سعر قبل الحجز.'],
+    ['هل يمكن طلب تنظيف الديوانية قبل مناسبة؟', 'أخبرنا بالموعد المفضل ووقت استقبال الضيوف. نناقش توافر الموعد ونطاق التنظيف ووقت الجفاف المتوقع قبل تأكيد الزيارة.'],
+  ],
 } as const;

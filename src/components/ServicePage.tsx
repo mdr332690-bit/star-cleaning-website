@@ -2,7 +2,7 @@ import { pushGtmEvent } from '../data/gtm'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { apartmentCopy } from '../data/apartmentCleaning'
-import { diwaniyaCopy } from '../data/diwaniyaCleaning'
+import { diwaniyaCopy, diwaniyaAdditionalFaqs } from '../data/diwaniyaCleaning'
 import { bookingCopy } from '../data/booking'
 import { copy } from '../data/content'
 import type { Language } from '../data/content'
@@ -226,7 +226,9 @@ export function ServicePage({
                 ? apartment.faqs
                 : service.id === 'sofa'
                   ? [[service.page.question[lang], service.page.answer[lang]], ...sofaAdditionalFaqs[lang]]
-                  : [[service.page.question[lang], service.page.answer[lang]]]
+                  : service.id === 'diwaniya'
+                    ? [[service.page.question[lang], service.page.answer[lang]], ...diwaniyaAdditionalFaqs[lang]]
+                    : [[service.page.question[lang], service.page.answer[lang]]]
               ).map(([question, answer]) => (
                 <details className="faq-item" key={question}>
                   <summary>
