@@ -7,7 +7,7 @@ import { bookingCopy } from '../data/booking'
 import { copy } from '../data/content'
 import type { Language } from '../data/content'
 import { serviceHeroImage } from '../data/images'
-import { homePath, serviceImageFile, serviceLabels, servicePages, servicePath } from '../data/servicePages'
+import { homePath, serviceImageFile, serviceLabels, servicePages, servicePath, sofaAdditionalFaqs } from '../data/servicePages'
 import type { ServicePageData } from '../data/servicePages'
 import { site } from '../data/site'
 import {
@@ -224,7 +224,9 @@ export function ServicePage({
             <div className="faq-list">
               {(isApartment
                 ? apartment.faqs
-                : [[service.page.question[lang], service.page.answer[lang]]]
+                : service.id === 'sofa'
+                  ? [[service.page.question[lang], service.page.answer[lang]], ...sofaAdditionalFaqs[lang]]
+                  : [[service.page.question[lang], service.page.answer[lang]]]
               ).map(([question, answer]) => (
                 <details className="faq-item" key={question}>
                   <summary>

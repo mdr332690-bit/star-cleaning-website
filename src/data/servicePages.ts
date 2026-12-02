@@ -158,7 +158,7 @@ export const servicePageCopy = {
     },
     intro: {
       en: 'Sofa cleaning in Kuwait starts with understanding the fabric and its condition. The same care matters for carpets and rugs. Tell Star Cleaning about the seating or flooring you want cleaned so the approach can be discussed for the material, rather than assuming every fabric needs the same treatment.',
-      ar: 'يبدأ تنظيف الكنب في الكويت بفهم نوع القماش وحالته، وتنطبق العناية نفسها على السجاد والموكيت. أخبر ستار كلينينج بالمقاعد أو المفروشات التي ترغب في تنظيفها لمناقشة طريقة تناسب الخامة، فالأقمشة لا تحتاج جميعها إلى المعاملة نفسها.',
+      ar: 'تقدم ستار كلينينج خدمة تنظيف الكنب والسجاد في الكويت في موقعك. قبل غسيل الكنبات، نناقش نوع القماش وحالته والبقع الموجودة لاختيار طريقة تنظيف مناسبة للخامة. تشمل استفسارات الخدمة الكنب والمقاعد المنجدة والوسائد والسجاد والموكيت، ويتم الاتفاق على نطاق العمل قبل الحجز.',
     },
     planningTitle: {
       en: 'Fabric details to share before the visit',
@@ -236,6 +236,17 @@ export const servicePageCopy = {
     },
   },
 }
+
+export const sofaAdditionalFaqs = {
+  en: [
+    ['How much does sofa and carpet cleaning cost in Kuwait?', 'The quote depends on the number and size of sofas or carpets, fabric type, condition and cleaning scope. Share photos and your area via WhatsApp to request a quote before booking.'],
+    ['How do you choose a sofa cleaning method?', 'We discuss the upholstery material, care instructions, existing stains and condition before agreeing on a suitable cleaning approach. Expected drying time depends on the fabric and the chosen method.'],
+  ],
+  ar: [
+    ['كم سعر غسيل الكنبات وتنظيف السجاد في الكويت؟', 'يعتمد عرض السعر على عدد القطع وحجمها ونوع القماش وحالته ونطاق التنظيف. أرسل صور الكنب أو السجاد واسم منطقتك عبر واتساب لطلب عرض سعر قبل الحجز.'],
+    ['كيف يتم اختيار طريقة تنظيف الكنب؟', 'نناقش نوع القماش وتعليمات العناية به والبقع الموجودة وحالته قبل الاتفاق على طريقة تنظيف مناسبة. يعتمد وقت الجفاف المتوقع على الخامة والطريقة المتفق عليها.'],
+  ],
+} satisfies Record<Language, [string, string][]>
 
 export const catalogServicePages = services.map((service) => ({
   ...service,
