@@ -23,12 +23,12 @@ export const apartmentService = {
       ar: 'تنظيف الشقق في الكويت | ستار كلينينج',
     },
     description: {
-      en: 'Plan apartment cleaning in Kuwait with Star Cleaning. Discuss bedrooms, bathrooms, kitchen and living areas, then request a quote for your flat.',
-      ar: 'خطط لتنظيف شقتك في الكويت مع ستار كلينينج. حدّد الغرف والحمامات والمطبخ والأماكن التي تحتاج إلى عناية، واطلب عرض سعر يناسب نطاق العمل.',
+      en: 'Professional apartment cleaning in Kuwait for bedrooms, kitchens, bathrooms and living areas. Request a WhatsApp quote from our mobile cleaning team.',
+      ar: 'خدمة تنظيف وغسيل الشقق في الكويت تشمل الغرف والمطبخ والحمامات والأرضيات حسب الاتفاق. تواصل مع ستار كلينينج عبر واتساب لطلب عرض سعر.',
     },
     intro: {
-      en: 'Star Cleaning provides professional apartment cleaning services in Kuwait. Tell us about the rooms in your flat, including bedrooms, bathrooms and the kitchen, and we’ll agree a cleaning plan and quote around your priorities.',
-      ar: 'إذا كنت تبحث عن شركة تنظيف شقق في الكويت، تقدّم ستار كلينينج خدمة تنظيف احترافية في موقعك. أخبرنا بعدد الغرف والحمامات وحالة المطبخ والأرضيات لنناقش خطة التنظيف ونطاق العمل قبل الحجز.',
+      en: 'Star Cleaning offers on-site apartment cleaning across Kuwait with a professional male cleaning team. Whether your flat is furnished or empty, tell us which bedrooms, bathrooms, kitchen surfaces, living areas and floors need attention. Ask about a regular clean or extra attention for specific areas, and agree the cleaning scope and quote before booking.',
+      ar: 'إذا كنت تبحث عن شركة تنظيف شقق بالكويت، تقدّم ستار كلينينج خدمة تنظيف وغسيل الشقق في موقعك بفريق تنظيف رجالي محترف. سواء كانت الشقة مفروشة أو فارغة، حدّد غرف النوم والحمامات والمطبخ وغرف المعيشة والأرضيات التي تحتاج إلى تنظيف. يمكنك الاستفسار عن تنظيف الشقة أو تنظيف عميق لمناطق محددة، ويتم الاتفاق على نطاق العمل والسعر قبل الحجز.',
     },
   },
 } as const
@@ -65,7 +65,7 @@ export const apartmentCopy = {
     steps: [
       [
         'Tell us about your flat',
-        'Share your area in Kuwait, room count, approximate size and any building access arrangements.',
+        'Share your area, room count, approximate size, photos and building access arrangements. We accept enquiries in Salmiya, Hawally, Farwaniya, Kuwait City and other areas across Kuwait.',
       ],
       [
         'Agree the scope and quote',
@@ -87,8 +87,8 @@ export const apartmentCopy = {
         'Please mention windows when you enquire. We can discuss safely reachable interior glass and confirm whether it’s part of your quote. Exterior or high-access windows aren’t included in this checklist.',
       ],
       [
-        'What affects my quote?',
-        'The quote depends on the size and condition of the flat, the areas you want cleaned and the tasks we agree on. Send those details so we can discuss pricing.',
+        'How much does apartment cleaning cost in Kuwait?',
+        'The quote depends on the size and condition of the flat, the rooms and tasks agreed. Send photos and your area through WhatsApp for a quote before booking.',
       ],
     ],
     contactTitle: 'Request a quote for your apartment',
@@ -128,7 +128,7 @@ export const apartmentCopy = {
     steps: [
       [
         'أخبرنا عن شقتك',
-        'اذكر منطقتك في الكويت وعدد الغرف والمساحة التقريبية وأي ترتيبات لازمة للدخول إلى المبنى.',
+        'أرسل اسم المنطقة وعدد الغرف والمساحة التقريبية والصور وأي ترتيبات لازمة للدخول إلى المبنى. نستقبل طلبات تنظيف الشقق في السالمية وحولي والفروانية ومدينة الكويت وبقية مناطق الكويت.',
       ],
       [
         'اتفق معنا على نطاق العمل والسعر',
