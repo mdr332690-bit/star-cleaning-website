@@ -61,7 +61,7 @@ export const servicePageCopy = {
     },
     description: {
       en: 'Professional office cleaning in Kuwait for desks, meeting rooms, reception areas, pantries and washrooms. Request a quote for your workplace.',
-      ar: 'خدمات تنظيف المكاتب والشركات في الكويت تشمل المكاتب وغرف الاجتماعات والاستقبال والحمامات حسب الاتفاق. اطلب عرض سعر عبر واتساب.',
+      ar: 'تنظيف المكاتب والشركات في الكويت، بما يشمل غرف الاجتماعات والاستقبال والحمامات. شارك ترتيبات الدخول عبر واتساب لطلب عرض سعر.',
     },
     intro: {
       en: 'Star Cleaning provides on-site office and workplace cleaning across Kuwait with a professional male team. Agree a cleaning plan for workstations, meeting rooms, reception areas, shared spaces, pantries and washrooms. Tell us which areas must remain in use and which surfaces need attention, so the visit can be planned around your business routine.',
@@ -106,7 +106,7 @@ export const servicePageCopy = {
     },
     description: {
       en: 'Professional villa cleaning across Kuwait for rooms, staircases, living areas and interior floors. Request a floor-by-floor cleaning quote.',
-      ar: 'شركة تنظيف فلل بالكويت للعناية بالغرف والصالات والسلالم والأرضيات الداخلية حسب الاتفاق. اطلب عرض سعر يناسب مساحة الفيلا عبر واتساب.',
+      ar: 'شركة تنظيف فلل بالكويت للعناية بالغرف والسلالم والأرضيات الداخلية والصالات حسب الاتفاق. اطلب عرض سعر يناسب مساحة الفيلا عبر واتساب.',
     },
     intro: {
       en: 'Star Cleaning offers professional villa cleaning across Kuwait for larger homes, with a mobile male cleaning team. Plan the work floor by floor: bedrooms, family living rooms, guest areas, stairs and accessible interior surfaces. Whether you want to refresh selected rooms or discuss a deep clean, we agree your priorities, access arrangements and quote before booking.',
@@ -199,7 +199,7 @@ export const servicePageCopy = {
     },
     description: {
       en: 'Deep cleaning in Kuwait for homes and workplaces needing extra attention to corners, edges, floors and high-use areas. Request a WhatsApp quote.',
-      ar: 'تنظيف عميق وشامل في الكويت للمنازل والمكاتب، مع عناية إضافية بالزوايا والحواف والأرضيات والأسطح المتاحة حسب الاتفاق. اطلب عرض سعر.',
+      ar: 'تنظيف عميق للمنازل والمكاتب في الكويت، مع عناية إضافية بالحواف والزوايا والأسطح كثيرة الاستخدام والأرضيات حسب الاتفاق. اطلب عرض سعر.',
     },
     intro: {
       en: 'Star Cleaning provides professional deep cleaning across Kuwait with a mobile male cleaning team. This service is designed for homes and workplaces that need more attention than a routine clean, including accessible edges, corners, floor areas and frequently used surfaces. Tell us which rooms need detailed care and we will discuss a practical cleaning checklist, quote and availability before booking.',
