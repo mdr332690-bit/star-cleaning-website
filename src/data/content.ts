@@ -196,7 +196,7 @@ export const copy = {
     heroLine2: 'in',
     heroEm: 'Kuwait.',
     heroDescription:
-      'Home, office, villa, sofa and carpet cleaning, plus deep cleaning in Kuwait. Tell Star Cleaning about your space and the care it needs.',
+      'Professional cleaning for homes, apartments, villas, offices, sofas, carpets and diwaniyas across Kuwait. Request a quote from our mobile cleaning team.',
     explore: 'Explore our services',
     heroTrust: 'Experienced hands. A personal touch.',
     years: 'Years of experience',
@@ -217,7 +217,7 @@ export const copy = {
     servicesTitle: 'Professional cleaning in Kuwait.',
     servicesEm: 'For your space.',
     servicesDescription:
-      'Explore cleaning services for homes, workplaces and diwaniyas in Kuwait. Find the right starting point, then discuss your space, scope and preferred date.',
+      'Choose from house, apartment, villa, office, sofa and carpet, deep or diwaniya cleaning. Our professional male team visits your location; we agree the tasks and price before booking.',
     serviceGuideIntro:
       'A closer look at each service: explore the suggested scope before preparing your enquiry.',
     servicePageLink: 'Read the full service guide',
@@ -328,22 +328,22 @@ export const copy = {
       {
         question: "What's included in a professional cleaning visit?",
         answer:
-          'Book a professional cleaning visit for your house, apartment, villa, office, sofas or carpets. We agree the scope and quote before booking. We don’t provide hourly maids, domestic workers, babysitters or household staffing.',
+          'Book a professional male cleaning team for your house, apartment, villa, office, sofas, carpets or diwaniya. We agree the scope and quote before booking. We don’t provide hourly maids, domestic workers, babysitters or household staffing.',
       },
       {
         question: 'Do you offer cleaning services across Kuwait?',
         answer:
-          'Yes. Our team visits homes and businesses throughout Kuwait. Share your location, property type and preferred service so we can confirm availability and the scope of your visit before you book.',
+          'Yes. We accept enquiries across all six Kuwait governorates, including Kuwait City, Hawally, Salmiya, Farwaniya, Jahra, Ahmadi and Mubarak Al-Kabeer. Share your area and preferred service so we can confirm availability and scope.',
       },
       {
         question: 'Which cleaning services do you offer?',
         answer:
-          'We offer home cleaning, office cleaning, villa cleaning, sofa and carpet cleaning, and deep cleaning in Kuwait. Explore a service to see a suggested scope, then discuss the details with us.',
+          'We offer seven services: house cleaning, apartment cleaning, office cleaning, villa cleaning, sofa and carpet cleaning, deep cleaning and diwaniya cleaning. Explore the relevant service guide to learn what can be included.',
       },
       {
-        question: 'How can I get a quote?',
+        question: 'How much does professional cleaning cost in Kuwait?',
         answer:
-          'Choose your service and share a little about your space, its size and your preferred date. You can send your enquiry directly through WhatsApp. Every quote is confirmed before booking.',
+          'The price depends on the service, size, condition and tasks agreed. Send your area, photos, room count or item sizes and preferred date on WhatsApp for a quote. We confirm the scope, availability and price before booking.',
       },
       {
         question: 'Can I arrange a one-time or regular clean?',
@@ -413,7 +413,7 @@ export const copy = {
     heroLine2: 'في',
     heroEm: 'الكويت.',
     heroDescription:
-      'تنظيف المنازل والمكاتب والفلل والكنب والسجاد، بالإضافة إلى التنظيف العميق في الكويت. أخبر ستار كلينينج عن مساحتك والعناية التي تحتاج إليها.',
+      'شركة تنظيف بالكويت للمنازل والشقق والفلل والمكاتب والديوانيات، وغسيل الكنب والسجاد والتنظيف العميق. اطلب عرض سعر من فريقنا المتخصص.',
     explore: 'اكتشف خدماتنا',
     heroTrust: 'أيدٍ خبيرة. ولمسة شخصية.',
     years: 'سنوات من الخبرة',
@@ -433,7 +433,7 @@ export const copy = {
     servicesTitle: 'خدمات تنظيف احترافية في الكويت.',
     servicesEm: 'تناسب مساحتك.',
     servicesDescription:
-      'اكتشف خدمات تنظيف المنازل وأماكن العمل والديوانيات في الكويت. اختر الخدمة المناسبة ثم ناقش مساحتك ونطاق العمل والموعد المفضل.',
+      'اختر تنظيف المنازل أو الشقق أو الفلل أو المكاتب أو غسيل الكنب والسجاد أو التنظيف العميق أو تنظيف الديوانيات. يصل فريقنا الرجالي المحترف إلى موقعك بعد الاتفاق على نطاق العمل والسعر.',
     serviceGuideIntro:
       'تعرّف على تفاصيل كل خدمة ونطاق العمل المقترح قبل تجهيز استفسارك.',
     servicePageLink: 'اقرأ دليل الخدمة الكامل',
@@ -540,22 +540,22 @@ export const copy = {
       {
         question: 'ماذا تشمل زيارة التنظيف الاحترافي؟',
         answer:
-          'نقدّم زيارات تنظيف احترافية للمنازل والشقق والفلل والمكاتب والكنب والسجاد. نتفق معك على نطاق العمل وعرض السعر قبل الحجز. لا نوفر خادمات بالساعة أو عمالة منزلية أو جليسات أطفال، ولا نقدّم خدمات استقدام العمالة المنزلية.',
+          'نقدم زيارات بفريق تنظيف رجالي محترف للمنازل والشقق والفلل والمكاتب والكنب والسجاد والديوانيات. نتفق على نطاق العمل والسعر قبل الحجز. لا نوفر خادمات بالساعة أو عمالة منزلية أو جليسات أطفال، ولا نقدّم خدمات استقدام العمالة المنزلية.',
       },
       {
         question: 'هل تقدمون خدمات التنظيف في أنحاء الكويت؟',
         answer:
-          'نعم. يزور فريقنا المنازل وأماكن العمل في جميع أنحاء الكويت. أخبرنا بموقعك ونوع العقار والخدمة المطلوبة حتى نؤكد التوافر ونطاق الزيارة قبل الحجز.',
+          'نعم، نستقبل طلبات التنظيف في جميع محافظات الكويت الست، ومنها مدينة الكويت وحولي والسالمية والفروانية والجهراء والأحمدي ومبارك الكبير. أخبرنا بمنطقتك والخدمة المطلوبة لتأكيد توافر الموعد ونطاق العمل.',
       },
       {
         question: 'ما خدمات التنظيف التي تقدمونها؟',
         answer:
-          'نقدم تنظيف المنازل والمكاتب والفلل والكنب والسجاد، بالإضافة إلى التنظيف العميق في الكويت. اكتشف الخدمة للاطلاع على نطاق مقترح ثم ناقش التفاصيل معنا.',
+          'نقدم سبع خدمات: تنظيف المنازل والشقق والمكاتب والفلل، وغسيل الكنب والسجاد، والتنظيف العميق، وتنظيف الديوانيات. اطلع على دليل الخدمة المناسبة لمعرفة نطاق العمل المقترح.',
       },
       {
-        question: 'كيف أحصل على عرض سعر؟',
+        question: 'كم سعر خدمات التنظيف في الكويت؟',
         answer:
-          'اختر الخدمة وشاركنا بعض التفاصيل عن مساحتك وحجمها والموعد المفضل. يمكنك إرسال استفسارك مباشرة عبر واتساب. يتم تأكيد السعر قبل الحجز.',
+          'يعتمد السعر على نوع الخدمة والمساحة والحالة والمهام المطلوبة. أرسل اسم المنطقة والصور وعدد الغرف أو مقاسات القطع والموعد المفضل عبر واتساب. نؤكد نطاق العمل والتوافر والسعر قبل الحجز.',
       },
       {
         question: 'هل يمكن طلب تنظيف لمرة واحدة أو بشكل منتظم؟',

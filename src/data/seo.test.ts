@@ -189,14 +189,19 @@ describe('bilingual SEO contracts', () => {
       } else {
         expect(serviceNodes).toHaveLength(0)
         expect(webpage.mainEntity).toEqual({ '@id': business['@id'] })
-        expect(business.hasOfferCatalog.itemListElement).toHaveLength(6)
-        for (const { itemOffered } of business.hasOfferCatalog
-          .itemListElement) {
+        const offers = business.hasOfferCatalog.itemListElement as Array<{
+          itemOffered: { '@type': string; provider: { '@id': string }; url: string }
+        }>
+        expect(offers).toHaveLength(7)
+        expect(offers.map(({ itemOffered }) => itemOffered.url).sort()).toEqual(
+          pages
+            .filter((page) => page.lang === lang && page.service)
+            .map(({ path }) => origin + path)
+            .sort(),
+        )
+        for (const { itemOffered } of offers) {
           expect(itemOffered['@type']).toBe('Service')
           expect(itemOffered.provider).toEqual({ '@id': business['@id'] })
-          expect(
-            pages.some(({ path }) => origin + path === itemOffered.url),
-          ).toBe(true)
         }
       }
       expect(pageStructuredData(lang, service)['@graph']).toEqual(graph)

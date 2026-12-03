@@ -1,6 +1,5 @@
 import type { Language } from './content'
-import { homePath, servicePath, serviceImageFile, catalogServicePages } from './servicePages'
-import { diwaniyaService } from './diwaniyaCleaning'
+import { homePath, servicePath, serviceImageFile, servicePages } from './servicePages'
 import type { ServicePageData } from './servicePages'
 import { site } from './site'
 import { fontPreloads } from './fonts'
@@ -18,18 +17,18 @@ type PageLink = {
 
 export const seo = {
   en: {
-    title: 'Cleaning Services in Kuwait | Star Cleaning',
+    title: 'Cleaning Company in Kuwait | Star Cleaning',
     description:
-      'Explore home, office, villa, sofa and carpet cleaning in Kuwait. Contact Star Cleaning to discuss availability or request a quote for a deep clean.',
+      'House, apartment, villa, office, sofa, carpet, deep and diwaniya cleaning across Kuwait. Book our professional mobile team with a WhatsApp quote.',
     locale: 'en_KW',
     alternateLocale: 'ar_KW',
     imageAlt:
       'Illustrative image of a cleaning professional caring for a cream sofa',
   },
   ar: {
-    title: 'شركة تنظيف في الكويت | ستار كلينينج',
+    title: 'شركة تنظيف بالكويت | ستار كلينينج',
     description:
-      'تعرّف على خدمات ستار كلينينج في الكويت لتنظيف المنازل والشقق والمكاتب والفلل والكنب والسجاد. تواصل معنا للاستفسار عن التنظيف العميق وطلب عرض سعر.',
+      'شركة تنظيف بالكويت للمنازل والشقق والفلل والمكاتب والديوانيات، وغسيل الكنب والسجاد والتنظيف العميق. اطلب عرض سعر من ستار كلينينج عبر واتساب.',
     locale: 'ar_KW',
     alternateLocale: 'en_KW',
     imageAlt: 'صورة توضيحية لعامل تنظيف يعتني بكنبة كريمية',
@@ -88,7 +87,7 @@ const businessStructuredData = (lang: Language, includeCatalog: boolean) => ({
             lang === 'ar'
               ? 'خدمات التنظيف في الكويت'
               : 'Cleaning services in Kuwait',
-          itemListElement: [...catalogServicePages, diwaniyaService].map((service) => ({
+          itemListElement: servicePages.map((service) => ({
             '@type': 'Offer',
             itemOffered: serviceStructuredData(lang, service),
           })),

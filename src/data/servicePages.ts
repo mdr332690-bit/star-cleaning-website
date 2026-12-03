@@ -15,28 +15,28 @@ export const servicePageCopy = {
       ar: 'تنظيف المنازل في الكويت | ستار كلينينج',
     },
     description: {
-      en: 'Plan house cleaning in Kuwait with Star Cleaning. Tell us which rooms, kitchen surfaces, bathrooms and floors need attention, and request a quote.',
-      ar: 'خطّط لتنظيف منزلك في الكويت مع ستار كلينينج. حدّد الغرف وأسطح المطبخ والحمامات والأرضيات التي تحتاج إلى تنظيف، واطلب عرض سعر.',
+      en: 'Professional house cleaning in Kuwait for bedrooms, living rooms, kitchens, bathrooms and floors. Request a tailored quote on WhatsApp.',
+      ar: 'شركة تنظيف منازل بالكويت لتنظيف الغرف والصالات والمطابخ والحمامات والأرضيات حسب الاتفاق. اطلب عرض سعر عبر واتساب.',
     },
     intro: {
-      en: 'Plan your house cleaning around the rooms you use most. Tell us about the size of your home and the living areas, bedrooms, kitchen and bathrooms you want cleaned. We’ll agree which spaces and surfaces to include before you book.',
-      ar: 'خطّط لتنظيف منزلك بدءاً من الغرف التي تستخدمها أكثر. أخبرنا بمساحة المنزل وغرف المعيشة والنوم والمطبخ والحمامات التي تريد تنظيفها، لنتفق على المساحات والأسطح قبل الحجز.',
+      en: 'Star Cleaning provides professional house cleaning across Kuwait with a mobile male cleaning team. Choose the rooms and surfaces you want cleaned: living areas, bedrooms, kitchens, bathrooms and accessible floors. Whether your home needs a refresh or more detailed care, we agree the cleaning scope, availability and price before booking. This is a team cleaning service, not an hourly maid service.',
+      ar: 'تقدم ستار كلينينج خدمة تنظيف المنازل والبيوت في جميع مناطق الكويت بفريق تنظيف رجالي محترف يصل إلى موقعك. تشمل الخدمة حسب الاتفاق تنظيف الصالات وغرف النوم وأسطح المطابخ والحمامات والأرضيات المتاحة، وإزالة الغبار والكنس. سواء كنت تحتاج إلى تنظيف البيت أو عناية إضافية ببعض الغرف، نتفق معك على نطاق العمل والموعد والسعر قبل الحجز. الخدمة بفريق تنظيف متخصص وليست خدمة خادمات بالساعة.',
     },
     planningTitle: {
-      en: 'Planning your home cleaning visit',
-      ar: 'التخطيط لزيارة تنظيف منزلك',
+      en: 'House cleaning prices and booking',
+      ar: 'أسعار تنظيف المنازل وطريقة الحجز',
     },
     planning: {
-      en: 'List your living areas, bedrooms, kitchen and bathrooms, then note any surfaces that need particular care. Tell us about access arrangements and the date you prefer. If specific corners or high-use areas need more detailed attention, compare deep cleaning before choosing the scope.',
-      ar: 'حدد غرف المعيشة والنوم والمطبخ والحمامات، ثم اذكر أي أسطح تحتاج إلى عناية خاصة. أخبرنا بترتيبات الدخول والموعد المفضل. إذا كانت هناك زوايا أو مناطق كثيرة الاستخدام تحتاج إلى اهتمام أدق، فتعرّف على التنظيف العميق قبل اختيار نطاق العمل.',
+      en: 'Send your area, approximate home size, number of rooms and bathrooms, preferred date and photos on WhatsApp. Tell us which surfaces need extra attention and whether you also need sofa or carpet cleaning. Pricing depends on the agreed work, size and condition. We accept enquiries in Kuwait City, Salmiya, Hawally, Farwaniya and throughout Kuwait.',
+      ar: 'أرسل عبر واتساب اسم المنطقة ومساحة المنزل التقريبية وعدد الغرف والحمامات والموعد المفضل والصور. حدد الأسطح التي تحتاج إلى عناية إضافية، واذكر إذا كنت ترغب في تنظيف الكنب أو السجاد أيضاً. يعتمد السعر على المساحة والحالة ونطاق العمل المتفق عليه. نستقبل طلبات تنظيف البيوت في مدينة الكويت والسالمية وحولي والفروانية وبقية مناطق الكويت.',
     },
     careTitle: {
-      en: 'Floor cleaning for homes in Kuwait',
-      ar: 'تنظيف أرضيات المنازل في الكويت',
+      en: 'What can a house cleaning visit include?',
+      ar: 'ماذا تشمل خدمة تنظيف البيت؟',
     },
     care: {
-      en: 'Floor care is part of planning your home cleaning. Tell us whether the rooms have tile, stone, wood or another surface, and share any care instructions. Note the approximate floor area and where furniture limits access. These details help us discuss the approach and agree which rooms and accessible floor areas to include, without assuming every material needs the same treatment.',
-      ar: 'العناية بالأرضيات جزء من التخطيط لتنظيف منزلك. أخبرنا إن كانت الأرضيات من البلاط أو الحجر أو الخشب أو خامة أخرى، وشاركنا تعليمات العناية بها. اذكر المساحة التقريبية والأماكن التي يحد فيها الأثاث من الوصول. تساعدنا هذه التفاصيل في مناقشة الطريقة والاتفاق على الغرف والأرضيات المتاحة المطلوب تضمينها، فليست كل الخامات بحاجة إلى المعاملة نفسها.',
+      en: 'Discuss dusting reachable furniture, vacuuming and cleaning accessible floors in bedrooms and living areas; wiping kitchen worktops and sinks; and cleaning bathroom surfaces. Share instructions for tile, stone or wood floors and mention any furniture that restricts access. Extra work such as detailed corners or heavily used areas can be discussed as deep cleaning. Confirm the checklist before the team arrives.',
+      ar: 'يمكن الاتفاق على إزالة الغبار عن الأثاث المتاح والكنس وتنظيف الأرضيات في غرف النوم والصالات، ومسح أسطح المطبخ والمغاسل وتنظيف أسطح الحمامات. شاركنا تعليمات العناية بالبلاط أو الحجر أو الخشب، وحدد الأماكن التي يعيق الأثاث الوصول إليها. إذا احتاجت الزوايا أو المناطق كثيرة الاستخدام إلى عناية أدق، يمكن مناقشة التنظيف العميق. أكد قائمة المهام قبل وصول الفريق.',
     },
     compareId: 'deep',
     compareIntro: {
@@ -44,12 +44,12 @@ export const servicePageCopy = {
       ar: 'للحواف والزوايا والمناطق كثيرة الاستخدام التي تحتاج إلى عناية إضافية، تعرّف على:',
     },
     question: {
-      en: 'What information helps plan house cleaning?',
-      ar: 'ما المعلومات التي تساعد في التخطيط لتنظيف المنزل؟',
+      en: 'How much does house cleaning cost in Kuwait?',
+      ar: 'كم سعر تنظيف المنازل في الكويت؟',
     },
     answer: {
-      en: 'Share the approximate floor area, number of rooms and bathrooms, floor types and your main priorities. Mention any access arrangements for the house. These details help define the work before availability and pricing are confirmed.',
-      ar: 'شاركنا المساحة التقريبية وعدد الغرف والحمامات وأنواع الأرضيات وأهم أولوياتك. اذكر ترتيبات الدخول إلى المنزل. تساعد هذه التفاصيل في تحديد العمل قبل تأكيد التوافر والسعر.',
+      en: 'The quote depends on your home size, room count, condition and agreed tasks. Send photos and your location on WhatsApp for a tailored price. Ask which tasks are included and confirm availability before booking.',
+      ar: 'يعتمد سعر تنظيف البيت على المساحة وعدد الغرف وحالة المكان والمهام المطلوبة. أرسل الصور واسم المنطقة عبر واتساب للحصول على عرض سعر يناسب احتياجاتك، وتأكد من المهام المشمولة وتوافر الموعد قبل الحجز.',
     },
   },
   office: {
@@ -60,28 +60,28 @@ export const servicePageCopy = {
       ar: 'تنظيف المكاتب في الكويت | ستار كلينينج',
     },
     description: {
-      en: 'Arrange office cleaning in Kuwait for workstations, meeting rooms and shared spaces. Tell Star Cleaning which areas and times suit your workplace.',
-      ar: 'تنظيف المكاتب في الكويت لمحطات العمل وغرف الاجتماعات والمساحات المشتركة. شارك ستار كلينينج تفاصيل الموقع وترتيبات الدخول والموعد المناسب.',
+      en: 'Professional office cleaning in Kuwait for desks, meeting rooms, reception areas, pantries and washrooms. Request a quote for your workplace.',
+      ar: 'تنظيف المكاتب والشركات في الكويت، بما يشمل غرف الاجتماعات والاستقبال والحمامات. شارك ترتيبات الدخول عبر واتساب لطلب عرض سعر.',
     },
     intro: {
-      en: 'Office cleaning in Kuwait needs a plan around the people who use the workplace. Identify the workstations, meeting rooms and shared spaces that need care, then discuss a visit that fits your working routine. Star Cleaning focuses the conversation on the areas you actually need cleaned.',
-      ar: 'يحتاج تنظيف المكاتب في الكويت إلى خطة تراعي مستخدمي مكان العمل. حدد محطات العمل وغرف الاجتماعات والمساحات المشتركة التي تحتاج إلى عناية، ثم ناقش زيارة تناسب روتين العمل. تركز ستار كلينينج على المساحات التي تحتاج فعلاً إلى تنظيفها.',
+      en: 'Star Cleaning provides on-site office and workplace cleaning across Kuwait with a professional male team. Agree a cleaning plan for workstations, meeting rooms, reception areas, shared spaces, pantries and washrooms. Tell us which areas must remain in use and which surfaces need attention, so the visit can be planned around your business routine.',
+      ar: 'تقدم ستار كلينينج خدمات تنظيف المكاتب والشركات في الكويت بفريق تنظيف رجالي محترف يصل إلى مقر عملك. ناقش معنا تنظيف محطات العمل وغرف الاجتماعات والاستقبال والمساحات المشتركة والمطابخ الصغيرة والحمامات. حدد الأماكن التي يجب أن تبقى قيد الاستخدام والأسطح المطلوبة لننسق الزيارة بما يناسب طبيعة عملك.',
     },
     planningTitle: {
-      en: 'Planning around your workplace',
-      ar: 'خطة تناسب مكان عملك',
+      en: 'Office cleaning quotes and visit scheduling',
+      ar: 'أسعار تنظيف المكاتب وتنسيق الزيارة',
     },
     planning: {
-      en: 'Share your office size, working hours and access requirements. Separate the reception, meeting spaces, pantry and washrooms in your list of priorities. Explain which desks or surfaces can be cleaned and flag anything that should be left untouched so the scope is clear before the visit.',
-      ar: 'شاركنا مساحة المكتب وأوقات العمل ومتطلبات الدخول. حدد أولويات الاستقبال وغرف الاجتماعات والمطبخ الصغير والحمامات. وضّح المكاتب والأسطح المتاحة للتنظيف وأي أغراض ينبغي عدم لمسها حتى يكون نطاق العمل واضحاً قبل الزيارة.',
+      en: 'Send your office location, approximate floor area, number of rooms, working hours and preferred visit time via WhatsApp. Identify reception, meeting rooms and washrooms separately, and tell us if you need a one-time visit or want to discuss ongoing care. Pricing and availability depend on the agreed tasks. We accept enquiries across Kuwait, including Kuwait City, Sharq, Hawally and Salmiya.',
+      ar: 'أرسل موقع المكتب ومساحته التقريبية وعدد الغرف وأوقات العمل والموعد المفضل عبر واتساب. حدد الاستقبال وغرف الاجتماعات والحمامات، واذكر إن كنت تحتاج إلى زيارة واحدة أو ترغب في مناقشة تنظيف دوري. يعتمد السعر والتوافر على المهام المتفق عليها. نستقبل طلبات تنظيف الشركات في مدينة الكويت والشرق وحولي والسالمية وبقية المناطق.',
     },
     careTitle: {
-      en: 'Floor care and access around the office',
-      ar: 'العناية بالأرضيات وترتيبات الوصول في المكتب',
+      en: 'Cleaning scope and protecting your workspace',
+      ar: 'نطاق تنظيف المكتب والعناية بمكان العمل',
     },
     care: {
-      en: 'Reception areas, corridors and spaces around desks can have different floor-care needs. Include the floor materials and accessible areas in your enquiry, and explain when shared routes need to stay in use. Identify cables, equipment and documents that should not be moved. Agreeing these details helps separate the cleaning work from the items your staff need to secure before a visit.',
-      ar: 'قد تختلف احتياجات العناية بأرضيات الاستقبال والممرات والمساحات المحيطة بالمكاتب. اذكر خامات الأرضيات والمساحات المتاحة في استفسارك، ووضّح الأوقات التي يلزم فيها إبقاء الممرات قيد الاستخدام. حدد الكابلات والأجهزة والمستندات التي ينبغي عدم تحريكها. يساعد الاتفاق على هذه التفاصيل في فصل أعمال التنظيف عن الأغراض التي يحتاج موظفوك إلى تأمينها قبل الزيارة.',
+      en: 'Discuss dusting and wiping accessible desks and tables, reception and shared surfaces, pantry and washroom care, and accessible floors. Tell us which computers, documents, cables and equipment must not be moved. Arrange access with your staff and identify corridors that must stay clear. Confirm the cleaning checklist before work starts.',
+      ar: 'ناقش معنا إزالة الغبار ومسح المكاتب والطاولات المتاحة وأسطح الاستقبال والمساحات المشتركة والعناية بالمطبخ الصغير والحمامات والأرضيات. حدد أجهزة الكمبيوتر والمستندات والكابلات والمعدات التي لا ينبغي تحريكها. نسق ترتيبات الدخول مع موظفيك وحدد الممرات التي يجب أن تبقى خالية. اتفق على قائمة التنظيف قبل بدء العمل.',
     },
     compareId: 'deep',
     compareIntro: {
@@ -93,8 +93,8 @@ export const servicePageCopy = {
       ar: 'هل يمكن مناقشة التنظيف بما يناسب أوقات عمل المكتب؟',
     },
     answer: {
-      en: 'Yes. Include your working hours and preferred visit time in the enquiry. The cleaning plan and available appointment need to be discussed and agreed before booking; a preferred time is not a confirmed appointment.',
-      ar: 'نعم، اذكر أوقات العمل والموعد المفضل في استفسارك. يجب مناقشة خطة التنظيف والموعد المتاح والاتفاق عليهما قبل الحجز؛ اختيار موعد مفضل لا يعني تأكيده.',
+      en: 'Yes. Share your working hours, access arrangements and preferred visit time. We can discuss a one-time visit or ongoing office care; the schedule, tasks, quote and availability must be agreed before booking.',
+      ar: 'نعم. شاركنا أوقات العمل وترتيبات الدخول والموعد المفضل. يمكن مناقشة زيارة واحدة أو تنظيف دوري للمكتب، ويتم الاتفاق على الجدول والمهام والسعر والتوافر قبل الحجز.',
     },
   },
   villa: {
@@ -105,28 +105,28 @@ export const servicePageCopy = {
       ar: 'تنظيف الفلل في الكويت | ستار كلينينج',
     },
     description: {
-      en: 'Plan villa cleaning in Kuwait with Star Cleaning. Share your layout and the rooms, stairs and interior surfaces you’d like cleaned before booking.',
-      ar: 'تنظيف الفلل في الكويت مع ستار كلينينج. حدّد الغرف والسلالم والأرضيات والأسطح الداخلية التي تحتاج إلى تنظيف، واطلب عرض سعر يناسب نطاق العمل.',
+      en: 'Professional villa cleaning across Kuwait for rooms, staircases, living areas and interior floors. Request a floor-by-floor cleaning quote.',
+      ar: 'شركة تنظيف فلل بالكويت للعناية بالغرف والسلالم والأرضيات الداخلية والصالات حسب الاتفاق. اطلب عرض سعر يناسب مساحة الفيلا عبر واتساب.',
     },
     intro: {
-      en: 'A larger home benefits from a room-by-room plan. For villa cleaning in Kuwait, Star Cleaning discusses the layout, floors and interior areas that matter most to you. A clear list helps distinguish everyday room care from areas that need a more detailed clean.',
-      ar: 'يستفيد المنزل الواسع من خطة تحدد احتياجات كل غرفة. عند مناقشة تنظيف الفلل في الكويت، تتعرف ستار كلينينج على توزيع الغرف والطوابق والمساحات الداخلية الأهم لك. تساعد القائمة الواضحة على التمييز بين العناية المعتادة بالغرف والأماكن التي تحتاج إلى تنظيف أدق.',
+      en: 'Star Cleaning offers professional villa cleaning across Kuwait for larger homes, with a mobile male cleaning team. Plan the work floor by floor: bedrooms, family living rooms, guest areas, stairs and accessible interior surfaces. Whether you want to refresh selected rooms or discuss a deep clean, we agree your priorities, access arrangements and quote before booking.',
+      ar: 'تقدم ستار كلينينج خدمة تنظيف الفلل في الكويت بفريق تنظيف رجالي محترف يصل إلى موقعك. نناقش خطة تنظيف تناسب الفيلا طابقاً بطابق، من غرف النوم وصالات العائلة ومناطق استقبال الضيوف إلى السلالم والأرضيات والأسطح الداخلية المتاحة. سواء كنت ترغب في تنظيف غرف محددة أو تنظيف عميق، نتفق معك على الأولويات وترتيبات الدخول وعرض السعر قبل الحجز.',
     },
     planningTitle: {
-      en: 'A cleaning plan for a larger home',
-      ar: 'خطة تنظيف تناسب المنازل الواسعة',
+      en: 'Villa cleaning prices and floor-by-floor planning',
+      ar: 'أسعار تنظيف الفلل وخطة العمل لكل طابق',
     },
     planning: {
-      en: 'Tell us the number of floors, rooms and staircases, together with the approximate size of the villa. Identify interior surfaces that need attention and any access considerations. Discuss the priorities for each floor so the agreed work reflects the layout of your home.',
-      ar: 'أخبرنا بعدد الطوابق والغرف والسلالم، إلى جانب مساحة الفيلا التقريبية. حدد الأسطح الداخلية التي تحتاج إلى عناية وأي ترتيبات للدخول. ناقش أولويات كل طابق حتى يناسب العمل المتفق عليه توزيع منزلك.',
+      en: 'Send photos, your area, the approximate villa size, number of floors, rooms, bathrooms and staircases on WhatsApp. Tell us which floors are furnished and which spaces are priorities, and mention any separate sofa, carpet or diwaniya cleaning needs. Quotes reflect the property size, condition and agreed scope. We accept enquiries throughout Kuwait, including Salwa, Bayan, Jabriya and Sabah Al Salem.',
+      ar: 'أرسل الصور واسم المنطقة ومساحة الفيلا التقريبية وعدد الطوابق والغرف والحمامات والسلالم عبر واتساب. حدد الطوابق المفروشة والمساحات ذات الأولوية، واذكر إن كنت تحتاج أيضاً إلى غسيل الكنب أو السجاد أو تنظيف الديوانية. يعتمد عرض السعر على المساحة والحالة ونطاق العمل. نستقبل الطلبات في سلوى وبيان والجابرية وصباح السالم وجميع مناطق الكويت.',
     },
     careTitle: {
-      en: 'Room and floor priorities for your villa',
-      ar: 'أولويات الغرف والأرضيات في فيلتك',
+      en: 'Interior cleaning, staircases and floor care',
+      ar: 'تنظيف الفلل من الداخل والسلالم والأرضيات',
     },
     care: {
-      en: 'Separate the areas you use daily from rooms that need occasional attention. Note changes in floor material between levels and any care instructions for stairs or interior surfaces. Share which rooms are furnished and whether any spaces are unavailable during the visit. A floor-by-floor list makes it easier to discuss the work that matters most before agreeing the cleaning scope.',
-      ar: 'ميّز بين المساحات التي تستخدمها يومياً والغرف التي تحتاج إلى عناية من حين لآخر. اذكر اختلاف خامات الأرضيات بين الطوابق وأي تعليمات للعناية بالسلالم أو الأسطح الداخلية. وضّح الغرف المؤثثة والمساحات غير المتاحة أثناء الزيارة. تسهّل قائمة تحدد احتياجات كل طابق مناقشة أولوياتك قبل الاتفاق على نطاق التنظيف.',
+      en: 'Agree a checklist for accessible floors, interior surfaces, living areas and stairs on each level. Note delicate floor finishes, existing wear, furniture restrictions and rooms that should not be entered. Discuss extra care for kitchens or bathrooms as needed. Confirm any additional upholstery or carpet work separately so you understand exactly what the visit includes.',
+      ar: 'اتفق على قائمة تشمل الأرضيات والأسطح الداخلية المتاحة والصالات والسلالم في كل طابق. اذكر التشطيبات الحساسة والتآكل الموجود مسبقاً والأماكن التي يعيق الأثاث الوصول إليها والغرف التي لا تريد دخولها. ناقش العناية الإضافية بالمطابخ أو الحمامات عند الحاجة، وحدد أعمال غسيل المفروشات أو السجاد الإضافية حتى تعرف ما تشمله الزيارة.',
     },
     compareId: 'home',
     compareIntro: {
@@ -134,12 +134,12 @@ export const servicePageCopy = {
       ar: 'للغرف والأسطح المستخدمة يومياً في منزل أصغر أو شقة، تعرّف على:',
     },
     question: {
-      en: 'What should I include in a villa cleaning enquiry?',
-      ar: 'ماذا أذكر في استفسار تنظيف الفيلا؟',
+      en: 'How much does villa cleaning cost in Kuwait?',
+      ar: 'كم سعر تنظيف الفلل في الكويت؟',
     },
     answer: {
-      en: 'Include the villa’s approximate size, number of floors and rooms, staircase details and your cleaning priorities. Describe the interior areas you want included. The service scope, availability and quotation are discussed before booking.',
-      ar: 'اذكر مساحة الفيلا التقريبية وعدد الطوابق والغرف وتفاصيل السلالم وأولويات التنظيف. صف المساحات الداخلية التي ترغب في تضمينها. تتم مناقشة نطاق الخدمة والتوافر وعرض السعر قبل الحجز.',
+      en: 'Villa cleaning prices depend on the number of floors, room count, property condition and agreed work. Share photos and the areas that need attention to receive a tailored quote and confirm availability before booking.',
+      ar: 'يعتمد سعر تنظيف الفيلا على عدد الطوابق والغرف وحالة المكان ونطاق العمل. أرسل الصور وحدد الأماكن المطلوبة للحصول على عرض سعر يناسب الفيلا، وتأكد من توافر الموعد قبل الحجز.',
     },
   },
   sofa: {
@@ -198,28 +198,28 @@ export const servicePageCopy = {
       ar: 'تنظيف عميق في الكويت | ستار كلينينج',
     },
     description: {
-      en: 'Plan a deep clean in Kuwait for your home or workplace. Tell Star Cleaning which corners, edges and high-use surfaces need more attention.',
-      ar: 'تنظيف عميق للمنازل والمكاتب في الكويت. حدّد الحواف والزوايا والأسطح كثيرة الاستخدام التي تحتاج إلى عناية إضافية لنناقش نطاق العمل قبل الحجز.',
+      en: 'Deep cleaning in Kuwait for homes and workplaces needing extra attention to corners, edges, floors and high-use areas. Request a WhatsApp quote.',
+      ar: 'تنظيف عميق للمنازل والمكاتب في الكويت، مع عناية إضافية بالحواف والزوايا والأسطح كثيرة الاستخدام والأرضيات حسب الاتفاق. اطلب عرض سعر.',
     },
     intro: {
-      en: 'Deep cleaning in Kuwait is a way to focus on the details that your everyday routine may miss. Star Cleaning discusses the accessible surfaces, edges, corners and high-use areas that need extra attention in your home or workplace. The plan follows your priorities and an agreed scope.',
-      ar: 'يساعد التنظيف العميق في الكويت على التركيز على التفاصيل التي قد لا يشملها الروتين اليومي. تناقش ستار كلينينج الأسطح المتاحة والحواف والزوايا والمناطق كثيرة الاستخدام التي تحتاج إلى عناية إضافية في منزلك أو مكان عملك. تتبع الخطة أولوياتك ونطاق العمل المتفق عليه.',
+      en: 'Star Cleaning provides professional deep cleaning across Kuwait with a mobile male cleaning team. This service is designed for homes and workplaces that need more attention than a routine clean, including accessible edges, corners, floor areas and frequently used surfaces. Tell us which rooms need detailed care and we will discuss a practical cleaning checklist, quote and availability before booking.',
+      ar: 'تقدم ستار كلينينج خدمة التنظيف العميق في جميع مناطق الكويت بفريق تنظيف رجالي محترف يصل إلى موقعك. تناسب هذه الخدمة المنازل والمكاتب التي تحتاج إلى عناية تتجاوز التنظيف المعتاد، وتشمل حسب الاتفاق الحواف والزوايا والأرضيات والأسطح المتاحة وكثيرة الاستخدام. حدد الغرف والأماكن التي تحتاج إلى تنظيف شامل لنناقش قائمة المهام والسعر والموعد قبل الحجز.',
     },
     planningTitle: {
-      en: 'Deciding where extra attention is needed',
-      ar: 'تحديد الأماكن التي تحتاج إلى عناية إضافية',
+      en: 'Deep cleaning prices and what to include',
+      ar: 'أسعار التنظيف العميق والمهام المطلوبة',
     },
     planning: {
-      en: 'Start with a list of the rooms and surfaces that need more than routine care. Explain the condition, approximate size and any access limits. Compare this detailed scope with home or office cleaning so the service you discuss matches the work you need.',
-      ar: 'ابدأ بقائمة الغرف والأسطح التي تحتاج إلى عناية تتجاوز التنظيف المعتاد. وضّح الحالة والمساحة التقريبية وأي قيود على الوصول. قارن هذا النطاق التفصيلي بتنظيف المنازل أو المكاتب حتى تناقش الخدمة التي تناسب العمل المطلوب.',
+      en: 'Send your location, property size, room count, photos and the surfaces that need extra attention on WhatsApp. Mention whether the space is furnished and any access restrictions. Ask about additional sofa or carpet cleaning if needed. Pricing depends on size, condition and the tasks agreed. We accept enquiries across all six governorates of Kuwait.',
+      ar: 'أرسل عبر واتساب اسم المنطقة ومساحة المكان وعدد الغرف والصور والأسطح التي تحتاج إلى عناية إضافية. اذكر إن كان المكان مفروشاً وأي قيود على الوصول. استفسر عن غسيل الكنب أو السجاد إذا كنت بحاجة إليهما. يعتمد السعر على المساحة والحالة والمهام المتفق عليها. نستقبل الطلبات في جميع محافظات الكويت الست.',
     },
     careTitle: {
-      en: 'Agreeing a detailed cleaning checklist',
-      ar: 'الاتفاق على قائمة تفصيلية للتنظيف',
+      en: 'A practical deep cleaning checklist',
+      ar: 'قائمة عملية للتنظيف العميق',
     },
     care: {
-      en: 'Describe the specific edges, corners and frequently used surfaces you want addressed, rather than relying on the words “deep clean” alone. For floor cleaning, share the material and any care instructions, and identify areas obstructed by furniture. Agree what is accessible and which tasks are included before the visit. This gives you a practical checklist for discussing the completed work.',
-      ar: 'صف الحواف والزوايا والأسطح كثيرة الاستخدام التي تريد الاهتمام بها، بدلاً من الاكتفاء بعبارة «تنظيف عميق». لتنظيف الأرضيات، شاركنا نوع الخامة وتعليمات العناية وحدد الأماكن التي يعيق الأثاث الوصول إليها. اتفق معنا على المساحات المتاحة والمهام المشمولة قبل الزيارة، لتكون لديك قائمة عملية لمناقشة العمل المنجز.',
+      en: 'Identify reachable corners, edges, floor areas around furniture, frequently touched surfaces and kitchen or bathroom areas needing extra care. Share floor and surface materials so suitable care can be discussed. Explain any access limitations and items that should not be moved. Confirm the exact tasks in your quote; deep cleaning does not automatically include every specialist treatment or inaccessible area.',
+      ar: 'حدد الزوايا والحواف المتاحة والأرضيات حول الأثاث والأسطح كثيرة اللمس وأماكن المطبخ أو الحمام التي تحتاج إلى عناية إضافية. شاركنا نوع خامة الأرضيات والأسطح لمناقشة طريقة العناية المناسبة. وضح قيود الوصول والأغراض التي لا ينبغي تحريكها. أكد المهام في عرض السعر؛ التنظيف العميق لا يشمل تلقائياً كل المعالجات المتخصصة أو الأماكن التي يتعذر الوصول إليها.',
     },
     compareId: 'home',
     compareIntro: {
@@ -231,8 +231,8 @@ export const servicePageCopy = {
       ar: 'ما الفرق بين التنظيف العميق وتنظيف المنازل؟',
     },
     answer: {
-      en: 'Home cleaning focuses on the living areas and surfaces you use every day. Deep cleaning gives additional attention to agreed details such as accessible edges, corners and high-use areas. The exact tasks depend on your space and are discussed before booking.',
-      ar: 'يركز تنظيف المنازل على مساحات المعيشة والأسطح التي تستخدمها يومياً. يمنح التنظيف العميق اهتماماً إضافياً بتفاصيل متفق عليها مثل الحواف والزوايا المتاحة والمناطق كثيرة الاستخدام. تعتمد المهام المحددة على مساحتك وتتم مناقشتها قبل الحجز.',
+      en: 'Routine home cleaning focuses on daily-use rooms and surfaces. Deep cleaning adds agreed detail for edges, corners and high-use areas that need extra attention. Compare the two checklists and ask for a quote based on your priorities, rather than assuming that the words deep clean include every task.',
+      ar: 'يركز التنظيف المعتاد على الغرف والأسطح المستخدمة يومياً، بينما يضيف التنظيف العميق عناية متفقاً عليها بالحواف والزوايا والمناطق كثيرة الاستخدام. قارن قائمة المهام واطلب عرض سعر بحسب احتياجاتك، فعبارة تنظيف عميق لا تعني تلقائياً شمول كل الأعمال.',
     },
   },
 }
