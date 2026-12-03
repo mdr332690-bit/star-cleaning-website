@@ -53,20 +53,20 @@ export const diwaniyaService = {
       ar: "تنظيف الديوانيات في الكويت | ستار كلينينج",
     },
     description: {
-      en: "Book professional diwaniya cleaning in Kuwait for sofas, carpets, cushions, floors and guest areas. Male cleaning staff only. Request a quote.",
-      ar: "تنظيف الديوانيات في الكويت مع ستار كلينينج للكنب والسجاد والوسائد والأرضيات ومناطق استقبال الضيوف. فريق تنظيف رجالي محترف فقط. اطلب عرض سعر.",
+      en: "Diwaniya cleaning in Kuwait for sofas, carpets, cushions, floors and guest areas by professional male staff. Request a WhatsApp quote.",
+      ar: "تنظيف الديوانيات والمجالس في الكويت، وغسيل كنب الديوانية والسجاد والوسائد. فريق رجالي محترف فقط. اطلب عرض سعر عبر واتساب.",
     },
     intro: {
-      en: "Star Cleaning helps you get your diwaniya ready for guests. Tell us which seating, carpets and reception areas need cleaning so we can agree the scope and quote before the visit.",
-      ar: "تقدّم ستار كلينينج خدمة تنظيف الديوانيات في الكويت وتجهيزها لاستقبال الضيوف. سواء كنت تحتاج إلى غسيل كنب الديوانية والسجاد أو تنظيف المجلس والأرضيات، أخبرنا بالمساحات المطلوبة لنتفق على نطاق العمل وعرض السعر قبل الزيارة.",
+      en: "Star Cleaning offers on-site diwaniya and majlis cleaning across Kuwait. Prepare your guest reception area for regular gatherings or a special occasion. Request sofa, carpet, cushion and accessible floor cleaning, dust removal or deep cleaning of agreed areas. We discuss the scope and quote before the visit.",
+      ar: "تقدم ستار كلينينج خدمة تنظيف الديوانيات والمجالس في جميع مناطق الكويت. جهّز ديوانيتك لاستقبال الضيوف أو قبل المناسبات. يمكنك طلب غسيل كنب الديوانية وتنظيف السجاد والموكيت والوسائد والأرضيات المتاحة وإزالة الغبار والتنظيف العميق للمساحات المتفق عليها. نتفق على نطاق العمل وعرض السعر قبل الزيارة.",
     },
     planningTitle: {
-      en: "Plan your diwaniya cleaning visit",
-      ar: "خطّط لزيارة تنظيف الديوانية",
+      en: "Diwaniya cleaning prices and booking",
+      ar: "أسعار تنظيف الديوانيات وطريقة الحجز",
     },
     planning: {
-      en: "Send the area in Kuwait, approximate room size, seating layout and preferred date. If you’re preparing for a gathering, tell us when guests will arrive so we can discuss timing and any drying needs.",
-      ar: "أرسل المنطقة في الكويت والمساحة التقريبية وترتيب الجلسة والموعد المفضل. إذا كنت تستعد لمناسبة، اذكر موعد وصول الضيوف لمناقشة وقت الزيارة والجفاف.",
+      en: "Send photos on WhatsApp with your area, room size, seating layout and preferred date. Pricing depends on the agreed scope and a minimum visit fee applies. If guests are expected, share their arrival time so we can discuss availability and drying needs. Enquiries are welcome across Kuwait, including Hawally, Salmiya, Jahra and Ahmadi.",
+      ar: "أرسل الصور عبر واتساب مع اسم المنطقة والمساحة التقريبية وترتيب الجلسة والموعد المفضل. يعتمد السعر على نطاق العمل ويطبق حد أدنى لرسوم الزيارة. إذا كنت تستعد لمناسبة، اذكر موعد وصول الضيوف لمناقشة توافر الموعد ووقت الجفاف. نستقبل الطلبات في حولي والسالمية والجهراء والأحمدي وبقية مناطق الكويت.",
     },
     careTitle: {
       en: "Deep cleaning for guest reception areas",

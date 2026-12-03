@@ -146,40 +146,40 @@ export const servicePageCopy = {
     slug: 'sofa-carpet-cleaning',
     heading: {
       en: 'Sofa & Carpet Cleaning in Kuwait',
-      ar: 'تنظيف الكنب والسجاد في الكويت',
+      ar: 'غسيل وتنظيف الكنب والسجاد في الكويت',
     },
     title: {
-      en: 'Sofa & Carpet Cleaning in Kuwait | Star Cleaning',
-      ar: 'تنظيف الكنب والسجاد في الكويت | ستار كلينينج',
+      en: 'Sofa & Carpet Cleaning Kuwait | Star Cleaning',
+      ar: 'غسيل وتنظيف الكنب والسجاد بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Need sofa or carpet cleaning in Kuwait? Tell Star Cleaning about the fabric, size and condition so we can discuss care and drying time before the visit.',
-      ar: 'تنظيف الكنب والسجاد في الكويت مع ستار كلينينج. شاركنا نوع القماش وحجم القطع وحالتها لمناقشة طريقة التنظيف المناسبة ووقت الجفاف.',
+      en: 'Professional sofa, carpet and upholstery cleaning across Kuwait. Get a quote on WhatsApp and book our mobile cleaning team.',
+      ar: 'خدمات غسيل الكنب والسجاد والموكيت في جميع مناطق الكويت. أرسل نوع القماش وحجم القطع عبر واتساب لطلب عرض سعر والحجز.',
     },
     intro: {
-      en: 'Sofa cleaning in Kuwait starts with understanding the fabric and its condition. The same care matters for carpets and rugs. Tell Star Cleaning about the seating or flooring you want cleaned so the approach can be discussed for the material, rather than assuming every fabric needs the same treatment.',
-      ar: 'تقدم ستار كلينينج خدمة تنظيف الكنب والسجاد في الكويت في موقعك. قبل غسيل الكنبات، نناقش نوع القماش وحالته والبقع الموجودة لاختيار طريقة تنظيف مناسبة للخامة. تشمل استفسارات الخدمة الكنب والمقاعد المنجدة والوسائد والسجاد والموكيت، ويتم الاتفاق على نطاق العمل قبل الحجز.',
+      en: 'Star Cleaning provides on-site sofa, carpet and upholstery cleaning across Kuwait for homes, apartments, villas and diwaniyas. Our professional male cleaning team can discuss cleaning fabric sofas, upholstered seats, cushions, rugs and fitted carpets. Tell us about dust, spills or stains and any delicate materials so we can agree on a suitable cleaning approach before your visit.',
+      ar: 'تقدم ستار كلينينج خدمة غسيل وتنظيف الكنب والسجاد في المنزل وفي موقعك بجميع مناطق الكويت. يمكنك طلب تنظيف الكنبات والمقاعد المنجدة والوسائد والسجاد والموكيت في الشقق والفلل والديوانيات. يعمل فريقنا الرجالي المتخصص على تقديم خدمة تنظيف احترافية وفق نطاق العمل المتفق عليه. أخبرنا بنوع القماش وحالته والبقع الموجودة لنناقش طريقة التنظيف المناسبة للخامة.',
     },
     planningTitle: {
-      en: 'Fabric details to share before the visit',
-      ar: 'تفاصيل الأقمشة المطلوبة قبل الزيارة',
+      en: 'Sofa and carpet cleaning prices and booking',
+      ar: 'أسعار غسيل الكنب والسجاد وطريقة الحجز',
     },
     planning: {
-      en: 'Share the number and approximate size of the sofas, carpets or rugs, any fabric care information and the areas of concern. Photos can help explain the condition. Ask about the proposed cleaning approach and expected drying time, and agree the scope before the visit.',
-      ar: 'شاركنا عدد الكنب أو قطع السجاد وحجمها التقريبي وأي معلومات عن العناية بالقماش والمناطق التي تحتاج إلى اهتمام. قد تساعد الصور في توضيح الحالة. استفسر عن طريقة التنظيف المقترحة ووقت الجفاف المتوقع، واتفق على نطاق العمل قبل الزيارة.',
+      en: 'For a quote, send us photos on WhatsApp with your area, the number of sofa seats or approximate carpet dimensions, and the condition of the fabric. Pricing depends on the size, material and agreed scope, and a minimum visit fee applies. Confirm the quotation and availability before booking. Ask about visits in Salmiya, Hawally, Farwaniya, Kuwait City and other areas across Kuwait.',
+      ar: 'لمعرفة سعر غسيل الكنبات أو تنظيف السجاد، أرسل صور القطع عبر واتساب مع اسم المنطقة وعدد مقاعد الكنب أو المقاسات التقريبية للسجاد وحالة القماش. يعتمد عرض السعر على الحجم والخامة ونطاق العمل، ويطبق حد أدنى لرسوم الزيارة. يتم الاتفاق على السعر والتوافر قبل الحجز. نستقبل طلبات الخدمة في السالمية وحولي والفروانية ومدينة الكويت وبقية مناطق الكويت.',
     },
     careTitle: {
-      en: 'Preparing for upholstery and carpet care',
-      ar: 'الاستعداد للعناية بالمفروشات والسجاد',
+      en: 'Upholstery care, stains and drying time',
+      ar: 'العناية بالكنب والموكيت والبقع ووقت الجفاف',
     },
     care: {
-      en: 'Keep fabric labels or care instructions available and point out any existing wear or discoloration. Explain which sofa sections, cushions or rugs you want included so these can be discussed individually. Before the visit, ask when the treated items can be used again and what access or ventilation arrangements are needed. The answer depends on the material and agreed cleaning approach.',
-      ar: 'جهّز ملصقات الأقمشة أو تعليمات العناية بها، ووضّح أي تآكل أو تغير لون موجود مسبقاً. حدد أجزاء الكنب أو الوسائد أو قطع السجاد التي ترغب في تضمينها لمناقشة كل منها. اسأل قبل الزيارة عن موعد إعادة استخدام القطع وترتيبات الوصول أو التهوية المطلوبة. تعتمد الإجابة على الخامة وطريقة التنظيف المتفق عليها.',
+      en: 'Before the visit, share any fabric care labels and point out existing wear, discoloration or stains. Specify which cushions, sofa sections and carpets should be included. The suitable method and expected drying time depend on the material and its condition. Ask about ventilation and when you can use the sofa or carpet again. The team will discuss the service scope with you before work begins.',
+      ar: 'قبل الزيارة، شاركنا تعليمات العناية بالقماش وأشر إلى أي تآكل أو تغير لون أو بقع موجودة مسبقاً. حدد أجزاء الكنبات والوسائد والسجاد التي تريد تنظيفها. تختلف طريقة التنظيف المناسبة ومدة الجفاف حسب الخامة وحالتها. اسأل عن التهوية وموعد إعادة استخدام الكنب أو الموكيت، واتفق مع الفريق على نطاق الخدمة قبل بدء العمل.',
     },
     compareId: 'home',
     compareIntro: {
-      en: 'For rooms and hard-floor care alongside your upholstery enquiry, explore:',
-      ar: 'للعناية بالغرف والأرضيات الصلبة إلى جانب استفسارك عن المفروشات، تعرّف على:',
+      en: 'Need home or apartment cleaning alongside sofa and carpet care? Explore related cleaning services:',
+      ar: 'هل تحتاج إلى تنظيف المنزل أو الشقة إلى جانب غسيل الكنب والسجاد؟ تعرّف على خدمات التنظيف ذات الصلة:',
     },
     question: {
       en: 'Can every sofa stain be removed?',
