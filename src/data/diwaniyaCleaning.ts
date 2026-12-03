@@ -57,8 +57,8 @@ export const diwaniyaService = {
       ar: "تنظيف الديوانيات والمجالس في الكويت، وغسيل كنب الديوانية والسجاد والوسائد. فريق رجالي محترف فقط. اطلب عرض سعر عبر واتساب.",
     },
     intro: {
-      en: "Star Cleaning offers on-site diwaniya and majlis cleaning across Kuwait with professional male cleaning staff only. Prepare your guest reception area for regular gatherings or a special occasion. Request sofa, carpet, cushion and accessible floor cleaning, dust removal or deep cleaning of agreed areas. We discuss the scope and quote before the visit.",
-      ar: "تقدم ستار كلينينج خدمة تنظيف الديوانيات والمجالس في جميع مناطق الكويت بفريق تنظيف رجالي محترف فقط. جهّز ديوانيتك لاستقبال الضيوف أو قبل المناسبات. يمكنك طلب غسيل كنب الديوانية وتنظيف السجاد والموكيت والوسائد والأرضيات المتاحة وإزالة الغبار والتنظيف العميق للمساحات المتفق عليها. نتفق على نطاق العمل وعرض السعر قبل الزيارة.",
+      en: "Star Cleaning offers on-site diwaniya and majlis cleaning across Kuwait. Prepare your guest reception area for regular gatherings or a special occasion. Request sofa, carpet, cushion and accessible floor cleaning, dust removal or deep cleaning of agreed areas. We discuss the scope and quote before the visit.",
+      ar: "تقدم ستار كلينينج خدمة تنظيف الديوانيات والمجالس في جميع مناطق الكويت. جهّز ديوانيتك لاستقبال الضيوف أو قبل المناسبات. يمكنك طلب غسيل كنب الديوانية وتنظيف السجاد والموكيت والوسائد والأرضيات المتاحة وإزالة الغبار والتنظيف العميق للمساحات المتفق عليها. نتفق على نطاق العمل وعرض السعر قبل الزيارة.",
     },
     planningTitle: {
       en: "Diwaniya cleaning prices and booking",

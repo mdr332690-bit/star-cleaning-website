@@ -299,7 +299,12 @@ describe('search-engine-visible route output', () => {
     },
   )
 
-  it('declares the SVG favicon and square PNG touch icon in every localized document', () => {
+  it('declares the square PNG favicon and touch icon in every localized document', () => {
+    const favicon = readFileSync(new URL('../../public/favicon.png', import.meta.url))
+    expect(favicon.subarray(0, 8)).toEqual(
+      Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    )
+    expect([favicon.readUInt32BE(16), favicon.readUInt32BE(20)]).toEqual([96, 96])
     const icon = readFileSync(
       new URL('../../public/apple-touch-icon.png', import.meta.url),
     )
@@ -309,7 +314,7 @@ describe('search-engine-visible route output', () => {
     expect([icon.readUInt32BE(16), icon.readUInt32BE(20)]).toEqual([180, 180])
     for (const html of pages.values()) {
       expect(html).toContain(
-        '<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"/>',
+        '<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"/>',
       )
       expect(html).toContain(
         '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>',

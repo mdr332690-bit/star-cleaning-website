@@ -154,7 +154,7 @@ export const servicePageCopy = {
     },
     description: {
       en: 'Professional sofa, carpet and upholstery cleaning across Kuwait. Get a quote on WhatsApp and book our mobile cleaning team.',
-      ar: 'خدمات غسيل الكنب والسجاد والموكيت في جميع مناطق الكويت. فريق تنظيف محترف يصل إلى موقعك. تواصل معنا عبر واتساب لمعرفة السعر والحجز.',
+      ar: 'خدمات غسيل الكنب والسجاد والموكيت في جميع مناطق الكويت. أرسل نوع القماش وحجم القطع عبر واتساب لطلب عرض سعر والحجز.',
     },
     intro: {
       en: 'Star Cleaning provides on-site sofa, carpet and upholstery cleaning across Kuwait for homes, apartments, villas and diwaniyas. Our professional male cleaning team can discuss cleaning fabric sofas, upholstered seats, cushions, rugs and fitted carpets. Tell us about dust, spills or stains and any delicate materials so we can agree on a suitable cleaning approach before your visit.',
