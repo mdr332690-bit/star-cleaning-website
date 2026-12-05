@@ -18,6 +18,8 @@ const priorityServiceLinks = [
   ['/services/sofa-carpet-cleaning', '/services/apartment-cleaning'],
   ['/services/apartment-cleaning', '/services/sofa-carpet-cleaning'],
   ['/services/office-cleaning', '/services/sofa-carpet-cleaning'],
+  ['/services/sofa-cleaning', '/services/carpet-cleaning'],
+  ['/services/carpet-cleaning', '/services/sofa-cleaning'],
   ['/diwaniya-cleaning', '/services/deep-cleaning'],
 ]
 
@@ -486,7 +488,7 @@ describe('search-engine-visible route output', () => {
   })
 
   it.each(['/', '/ar'])(
-    'exposes all seven service-page links near the cards on %s',
+    'exposes all nine service-page links near the cards on %s',
     (path) => {
       const html = pages.get(path)!
       const directory = html.match(
@@ -496,7 +498,9 @@ describe('search-engine-visible route output', () => {
         (match) => match[1],
       )
       const prefix = path === '/ar' ? '/ar' : ''
-      expect(links).toHaveLength(7)
+      expect(links).toHaveLength(9)
+      expect(links).toContain(prefix + '/services/sofa-cleaning')
+      expect(links).toContain(prefix + '/services/carpet-cleaning')
       expect(links).toContain(prefix + '/diwaniya-cleaning')
       expect(links.slice(0, 2)).toEqual([
         `${prefix}/services/house-cleaning`,
