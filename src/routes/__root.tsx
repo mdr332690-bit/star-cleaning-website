@@ -68,7 +68,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   const allowTracking = !isPrivateReviewSurface(path)
 
   return (
-    <html lang={isArabic ? 'ar' : 'en'} dir={isArabic ? 'rtl' : 'ltr'}>
+    <html lang={isArabic ? 'ar' : 'en'} dir={isArabic ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
         {/* Apply privacy controls before loading Google Tag Manager. */}
         {allowTracking && (
@@ -85,6 +85,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   try {
     var choice = localStorage.getItem('star-consent-v1');
     if (choice === 'accepted' || choice === 'rejected') {
+      document.documentElement.setAttribute('data-cookie-choice-saved', '');
       var state = choice === 'accepted' ? 'granted' : 'denied';
       gtag('consent', 'update', {
         ad_storage: state, analytics_storage: state,
@@ -114,6 +115,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }}
           />
         )}
+        {allowTracking && (
+          <style>{'html[data-cookie-choice-saved] [data-cookie-initial] { display: none; }'}</style>
+        )}
         <HeadContent />
       </head>
       <body>
@@ -138,7 +142,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 function CookiePreferences({ isArabic }: { isArabic: boolean }) {
   const [ready, setReady] = useState(false)
-  const [open, setOpen] = useState(false)
+  // Render the first-visit notice with the server HTML instead of inserting it
+  // after hydration. The head script hides it early for returning visitors.
+  const [open, setOpen] = useState(true)
   useEffect(() => {
     try {
       const choice = localStorage.getItem('star-consent-v1')
@@ -167,7 +173,6 @@ function CookiePreferences({ isArabic }: { isArabic: boolean }) {
     }
     setOpen(false)
   }
-  if (!ready) return null
   const buttonStyle = { padding: '10px 16px', border: '1px solid #173e32', borderRadius: 8, background: '#fff', color: '#173e32', cursor: 'pointer' }
   return (
     <section aria-label={isArabic ? 'تفضيلات ملفات تعريف الارتباط' : 'Cookie preferences'}
@@ -176,7 +181,7 @@ function CookiePreferences({ isArabic }: { isArabic: boolean }) {
         {isArabic ? 'إعدادات ملفات تعريف الارتباط' : 'Cookie settings'}
       </button>
       {open && (
-        <div role="region" aria-label={isArabic ? 'خيارات الخصوصية' : 'Privacy choices'}
+        <div role="region" data-cookie-initial={!ready ? '' : undefined} aria-label={isArabic ? 'خيارات الخصوصية' : 'Privacy choices'}
           style={{ position: 'fixed', bottom: 'var(--cookie-panel-offset, 90px)', insetInlineStart: 12, insetInlineEnd: 'var(--cookie-panel-inline-end, 12px)', maxWidth: 440, margin: '0 auto', zIndex: 10000, padding: 16, border: '1px solid #173e32', borderRadius: 12, background: '#fff', color: '#173e32', boxShadow: '0 4px 24px #0003' }}>
           <strong>{isArabic ? 'تفضيلات الخصوصية' : 'Privacy preferences'}</strong>
           <p>{isArabic ? 'نستخدم ملفات تعريف ارتباط اختيارية لقياس أداء الإعلانات. يمكنك قبولها أو رفضها. لا يؤثر اختيارك على الحجز أو الاتصال.' : 'We use optional cookies to measure advertising performance. You can accept or reject them. Your choice does not affect booking or contacting us.'}</p>
