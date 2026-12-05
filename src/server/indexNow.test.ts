@@ -137,7 +137,7 @@ describe('IndexNow submissions', () => {
     expect(sitemapUrls).toHaveLength(20)
     expect(
       sitemapUrls.filter((url) => new URL(url).pathname.match(/^\/ar(?:\/|$)/)),
-    ).toHaveLength(8)
+    ).toHaveLength(10)
 
     const request = vi.fn<typeof fetch>(async (url) => {
       if (url === proofUrl) return text(testProof)
