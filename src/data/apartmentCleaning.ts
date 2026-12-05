@@ -87,6 +87,14 @@ export const apartmentCopy = {
         'Please mention windows when you enquire. We can discuss safely reachable interior glass and confirm whether it’s part of your quote. Exterior or high-access windows aren’t included in this checklist.',
       ],
       [
+        'Can I arrange cleaning before moving into an apartment?',
+        'Yes, tell us whether the flat is empty or furnished and share the move-in date, photos, and tasks needed. We confirm availability and the agreed cleaning scope before booking.',
+      ],
+      [
+        'Is sofa or carpet cleaning included in the apartment quote?',
+        'Tell us separately about upholstery or carpet cleaning when requesting a quote. The team will confirm which items are included and the price before your visit.',
+      ],
+      [
         'How much does apartment cleaning cost in Kuwait?',
         'The quote depends on the size and condition of the flat, the rooms and tasks agreed. Send photos and your area through WhatsApp for a quote before booking.',
       ],
@@ -148,6 +156,14 @@ export const apartmentCopy = {
       [
         'هل يشمل التنظيف النوافذ؟',
         'اذكر النوافذ عند الاستفسار. يمكننا مناقشة تنظيف الزجاج الداخلي الذي يسهل الوصول إليه بأمان وتأكيد إدراجه في عرض السعر. لا تشمل هذه القائمة الزجاج الخارجي أو النوافذ التي يتطلب الوصول إليها العمل على ارتفاع.',
+      ],
+      [
+        'هل يمكن طلب تنظيف الشقة قبل الانتقال إليها؟',
+        'نعم، أخبرنا إذا كانت الشقة فارغة أو مفروشة وأرسل موعد الانتقال والصور والمهام المطلوبة. نؤكد التوافر ونطاق التنظيف المتفق عليه قبل الحجز.',
+      ],
+      [
+        'هل يشمل عرض سعر تنظيف الشقة غسيل الكنب والسجاد؟',
+        'اذكر تنظيف الكنب أو السجاد بشكل منفصل عند طلب عرض السعر. يؤكد الفريق القطع المشمولة والسعر قبل الزيارة.',
       ],
       [
         'كم سعر تنظيف أو غسيل شقق في الكويت؟',

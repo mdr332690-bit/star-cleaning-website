@@ -65,6 +65,16 @@ export const serviceGuideLinks: Partial<
     en: 'Need the rest of your flat cleaned as well? See our',
     ar: 'هل تحتاج إلى تنظيف باقي الشقة أيضاً؟ تعرّف على خدمة',
   },
+  'sofa-only': {
+    target: 'carpet-cleaning',
+    en: 'For rugs and fitted carpets, explore our dedicated',
+    ar: 'للعناية بالسجاد والموكيت، تعرّف على خدمتنا المتخصصة في',
+  },
+  carpet: {
+    target: 'sofa-cleaning',
+    en: 'For fabric seating and cushions, explore our dedicated',
+    ar: 'للعناية بالمقاعد القماشية والوسائد، تعرّف على خدمتنا المتخصصة في',
+  },
   apartment: {
     target: 'sofa-carpet-cleaning',
     en: 'For fabric seats, rugs or fitted carpets, ask separately about our',
