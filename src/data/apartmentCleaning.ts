@@ -19,12 +19,12 @@ export const apartmentService = {
       ar: 'تنظيف الشقق في الكويت',
     },
     title: {
-      en: 'Apartment Cleaning in Kuwait | Star Cleaning',
-      ar: 'تنظيف الشقق في الكويت | ستار كلينينج',
+      en: 'Apartment Cleaning Services in Kuwait | Star Cleaning',
+      ar: 'تنظيف الشقق بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Professional apartment cleaning in Kuwait for bedrooms, kitchens, bathrooms and living areas. Request a WhatsApp quote from our mobile cleaning team.',
-      ar: 'خدمة تنظيف وغسيل الشقق في الكويت تشمل الغرف والمطبخ والحمامات والأرضيات حسب الاتفاق. تواصل مع ستار كلينينج عبر واتساب لطلب عرض سعر.',
+      en: 'On-site apartment cleaning in Kuwait for furnished or empty flats. Choose the rooms, kitchen and bathrooms you need cleaned and get a WhatsApp quote.',
+      ar: 'تنظيف الشقق المفروشة والفارغة بالكويت. حدّد الغرف والمطبخ والحمامات والأرضيات التي تحتاج إلى تنظيف واطلب عرض سعر عبر واتساب.',
     },
     intro: {
       en: 'Star Cleaning offers on-site apartment cleaning across Kuwait with a professional male cleaning team. Whether your flat is furnished or empty, tell us which bedrooms, bathrooms, kitchen surfaces, living areas and floors need attention. Ask about a regular clean or extra attention for specific areas, and agree the cleaning scope and quote before booking.',
@@ -38,7 +38,7 @@ export const apartmentCopy = {
     imageNote: 'Illustrative image.',
     scopeTitle: 'A room-by-room cleaning plan',
     scopeIntro:
-      'Use this checklist to tell us what you’d like cleaned. We’ll agree the tasks and accessible areas with you before booking.',
+      'Use this room-by-room checklist to plan your visit. If the flat is furnished, tell us which furniture should stay in place. If it’s empty, identify any areas that need extra attention.',
     rooms: [
       [
         'Bedrooms',
@@ -101,7 +101,7 @@ export const apartmentCopy = {
     imageNote: 'صورة لأغراض توضيحية.',
     scopeTitle: 'خطة تنظيف لكل غرفة في شقتك',
     scopeIntro:
-      'استعن بهذه القائمة لتحديد الأماكن التي تريد تنظيفها. نتفق معك على المهام والمساحات التي يمكن الوصول إليها قبل الحجز.',
+      'استعن بهذه القائمة لتخطيط الزيارة غرفةً غرفة. إذا كانت الشقة مفروشة، حدّد الأثاث الذي تريد إبقاءه في مكانه. وإذا كانت فارغة، اذكر الأماكن التي تحتاج إلى عناية إضافية.',
     rooms: [
       [
         'غرف النوم',
@@ -156,7 +156,7 @@ export const apartmentCopy = {
     ],
     contactTitle: 'اطلب عرض سعر لتنظيف شقتك',
     contactIntro:
-      'أخبرنا بموقع الشقة والغرف التي تحتاج إلى تنظيف. أرسل استفسارك عبر النموذج أو راسلنا مباشرةً على واتساب لمناقشة نطاق العمل والموعد والسعر.',
+      'أخبرنا بالمنطقة والغرف المطلوبة، واذكر إن كانت الشقة مفروشة أو فارغة وأي ترتيبات لدخول المبنى. أرسل استفسارك عبر النموذج أو راسلنا مباشرةً على واتساب لمناقشة نطاق العمل والموعد والسعر.',
     whatsappMessage:
       'مرحباً ستار كلينينج الكويت، أود الحصول على عرض سعر لتنظيف شقتي.',
   },

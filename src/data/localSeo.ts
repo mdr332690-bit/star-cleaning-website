@@ -1,4 +1,5 @@
 import type { Language } from './content'
+import type { ServicePageData } from './servicePages'
 
 export const localEnquiryCopy = {
   en: {
@@ -45,3 +46,30 @@ export const localServiceAdvice = {
     ar: 'عند الاستفسار عن تنظيف عميق، اذكر موقعك ومساحة العقار والغرف والحواف أو المناطق كثيرة الاستخدام التي تحتاج إلى عناية إضافية. تساعد القائمة التفصيلية الفريق على مناقشة العمل ودراسة التوافر في الموعد المفضل.',
   },
 } satisfies Record<string, Record<Language, string>>
+
+export const serviceGuideLinks: Partial<
+  Record<ServicePageData['id'], Record<Language, string> & {
+    target: ServicePageData['page']['slug']
+  }>
+> = {
+  sofa: {
+    target: 'apartment-cleaning',
+    en: 'Need the rest of your flat cleaned as well? See our',
+    ar: 'هل تحتاج إلى تنظيف باقي الشقة أيضاً؟ تعرّف على خدمة',
+  },
+  apartment: {
+    target: 'sofa-carpet-cleaning',
+    en: 'For fabric seats, rugs or fitted carpets, ask separately about our',
+    ar: 'إذا احتجت إلى تنظيف المقاعد القماشية أو السجاد والموكيت، استفسر عن خدمة',
+  },
+  office: {
+    target: 'sofa-carpet-cleaning',
+    en: 'If the reception seating or carpets need extra care, see our',
+    ar: 'إذا احتاج كنب الاستقبال أو السجاد إلى عناية إضافية، تعرّف على خدمة',
+  },
+  diwaniya: {
+    target: 'deep-cleaning',
+    en: 'If other rooms need detailed attention before guests arrive, see our',
+    ar: 'إذا احتاجت غرف أخرى إلى عناية إضافية قبل وصول الضيوف، تعرّف على خدمة',
+  },
+}

@@ -1,6 +1,11 @@
+import { Link } from '@tanstack/react-router'
 import type { Language } from '../data/content'
-import { localEnquiryCopy, localServiceAdvice } from '../data/localSeo'
-import type { ServicePageData } from '../data/servicePages'
+import {
+  localEnquiryCopy,
+  localServiceAdvice,
+  serviceGuideLinks,
+} from '../data/localSeo'
+import { findServicePage, servicePath, type ServicePageData } from '../data/servicePages'
 import { Icon } from './Icon'
 import { Eyebrow } from './SiteUI'
 
@@ -12,6 +17,8 @@ export function LocalEnquiryGuide({
   service: ServicePageData
 }) {
   const t = localEnquiryCopy[lang]
+  const crossLink = serviceGuideLinks[service.id]
+  const linkedService = crossLink && findServicePage(crossLink.target)
   return (
     <section
       className="section location-section"
@@ -31,6 +38,15 @@ export function LocalEnquiryGuide({
           <p>{t.intro}</p>
           {service.id !== 'apartment' && (
             <p>{localServiceAdvice[service.id][lang]}</p>
+          )}
+          {crossLink && linkedService && (
+            <p>
+              {crossLink[lang]}{' '}
+              <Link className="text-link" to={servicePath(lang, crossLink.target)}>
+                {linkedService.title[lang]}
+              </Link>
+              .
+            </p>
           )}
           <p className="scope-note">{t.note}</p>
         </div>

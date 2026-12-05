@@ -14,6 +14,13 @@ import { homeHeroImage, serviceHeroImage } from './images'
 import { apartmentCopy, apartmentService } from './apartmentCleaning'
 import { notFoundCopy } from '../components/NotFoundPage'
 
+const priorityServiceLinks = [
+  ['/services/sofa-carpet-cleaning', '/services/apartment-cleaning'],
+  ['/services/apartment-cleaning', '/services/sofa-carpet-cleaning'],
+  ['/services/office-cleaning', '/services/sofa-carpet-cleaning'],
+  ['/diwaniya-cleaning', '/services/deep-cleaning'],
+]
+
 const origin = 'https://starcleaningkw.com'
 const sitemap = readFileSync(
   new URL('../../public/sitemap.xml', import.meta.url),
@@ -249,6 +256,20 @@ describe('search-engine-visible route output', () => {
       expect(html).toContain(
         `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`,
       )
+    },
+  )
+
+  it.each(priorityServiceLinks)(
+    'renders a same-language contextual service link from %s to %s',
+    (source, target) => {
+      for (const prefix of ['', '/ar']) {
+        const html = pages.get(prefix + source)!
+        const locationGuide = html.match(
+          /<section\b[^>]*id="location-enquiry"[^>]*>([\s\S]*?)<\/section>/,
+        )?.[1]
+        expect(locationGuide).toContain(`href="${prefix + target}"`)
+        expect(paths).toContain(prefix + target)
+      }
     },
   )
 

@@ -56,12 +56,12 @@ export const servicePageCopy = {
     slug: 'office-cleaning',
     heading: { en: 'Office Cleaning in Kuwait', ar: 'تنظيف المكاتب في الكويت' },
     title: {
-      en: 'Office Cleaning in Kuwait | Star Cleaning',
-      ar: 'تنظيف المكاتب في الكويت | ستار كلينينج',
+      en: 'Office Cleaning Services in Kuwait | Star Cleaning',
+      ar: 'تنظيف المكاتب والشركات بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Professional office cleaning in Kuwait for desks, meeting rooms, reception areas, pantries and washrooms. Request a quote for your workplace.',
-      ar: 'تنظيف المكاتب والشركات في الكويت، بما يشمل غرف الاجتماعات والاستقبال والحمامات. شارك ترتيبات الدخول عبر واتساب لطلب عرض سعر.',
+      en: 'Office cleaning across Kuwait for desks, meeting rooms, reception areas, pantries and washrooms. Request a quote and discuss access and timing.',
+      ar: 'تنظيف المكاتب والشركات بالكويت. حدّد غرف الاجتماعات والاستقبال والحمامات المطلوبة وشارك ترتيبات الدخول عبر واتساب لطلب عرض سعر.',
     },
     intro: {
       en: 'Star Cleaning provides on-site office and workplace cleaning across Kuwait with a professional male team. Agree a cleaning plan for workstations, meeting rooms, reception areas, shared spaces, pantries and washrooms. Tell us which areas must remain in use and which surfaces need attention, so the visit can be planned around your business routine.',
@@ -80,8 +80,8 @@ export const servicePageCopy = {
       ar: 'نطاق تنظيف المكتب والعناية بمكان العمل',
     },
     care: {
-      en: 'Discuss dusting and wiping accessible desks and tables, reception and shared surfaces, pantry and washroom care, and accessible floors. Tell us which computers, documents, cables and equipment must not be moved. Arrange access with your staff and identify corridors that must stay clear. Confirm the cleaning checklist before work starts.',
-      ar: 'ناقش معنا إزالة الغبار ومسح المكاتب والطاولات المتاحة وأسطح الاستقبال والمساحات المشتركة والعناية بالمطبخ الصغير والحمامات والأرضيات. حدد أجهزة الكمبيوتر والمستندات والكابلات والمعدات التي لا ينبغي تحريكها. نسق ترتيبات الدخول مع موظفيك وحدد الممرات التي يجب أن تبقى خالية. اتفق على قائمة التنظيف قبل بدء العمل.',
+      en: 'Discuss dusting and wiping accessible desks and tables, reception and shared surfaces, pantry and washroom care, and accessible floors. Tell us which computers, documents, cables and equipment must not be moved. Arrange access with your staff and identify corridors that must stay clear. Confirm the checklist before work starts, including whether reception seating or fitted carpets need a separate clean.',
+      ar: 'ناقش معنا إزالة الغبار ومسح المكاتب والطاولات المتاحة وأسطح الاستقبال والمساحات المشتركة والعناية بالمطبخ الصغير والحمامات والأرضيات. حدد أجهزة الكمبيوتر والمستندات والكابلات والمعدات التي لا ينبغي تحريكها. نسق ترتيبات الدخول مع موظفيك وحدد الممرات التي يجب أن تبقى خالية. اتفق على قائمة المهام قبل بدء العمل وحدد ما إذا كان كنب الاستقبال أو الموكيت يحتاج إلى تنظيف منفصل.',
     },
     compareId: 'deep',
     compareIntro: {
@@ -149,12 +149,12 @@ export const servicePageCopy = {
       ar: 'غسيل وتنظيف الكنب والسجاد في الكويت',
     },
     title: {
-      en: 'Sofa & Carpet Cleaning Kuwait | Star Cleaning',
-      ar: 'غسيل وتنظيف الكنب والسجاد بالكويت | ستار كلينينج',
+      en: 'Sofa & Carpet Cleaning in Kuwait | Star Cleaning',
+      ar: 'غسيل الكنب وتنظيف السجاد بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Professional sofa, carpet and upholstery cleaning across Kuwait. Get a quote on WhatsApp and book our mobile cleaning team.',
-      ar: 'خدمات غسيل الكنب والسجاد والموكيت في جميع مناطق الكويت. أرسل نوع القماش وحجم القطع عبر واتساب لطلب عرض سعر والحجز.',
+      en: 'On-site sofa and carpet cleaning in Kuwait for fabric sofas, cushions, rugs and fitted carpets. Send photos on WhatsApp for a quote.',
+      ar: 'غسيل الكنب وتنظيف السجاد والموكيت في موقعك بالكويت. أرسل نوع القماش وحجم القطع وصورها عبر واتساب لطلب عرض سعر.',
     },
     intro: {
       en: 'Star Cleaning provides on-site sofa, carpet and upholstery cleaning across Kuwait for homes, apartments, villas and diwaniyas. Our professional male cleaning team can discuss cleaning fabric sofas, upholstered seats, cushions, rugs and fitted carpets. Tell us about dust, spills or stains and any delicate materials so we can agree on a suitable cleaning approach before your visit.',

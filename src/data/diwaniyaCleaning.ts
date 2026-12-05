@@ -49,12 +49,12 @@ export const diwaniyaService = {
       ar: "متخصصون في تنظيف الديوانيات في الكويت",
     },
     title: {
-      en: "Diwaniya Cleaning in Kuwait | Star Cleaning Specialist",
-      ar: "تنظيف الديوانيات في الكويت | ستار كلينينج",
+      en: "Diwaniya & Majlis Cleaning in Kuwait | Star Cleaning",
+      ar: "تنظيف الديوانيات والمجالس بالكويت | ستار كلينينج",
     },
     description: {
-      en: "Diwaniya cleaning in Kuwait for sofas, carpets, cushions, floors and guest areas by professional male staff. Request a WhatsApp quote.",
-      ar: "تنظيف الديوانيات والمجالس في الكويت، وغسيل كنب الديوانية والسجاد والوسائد. فريق رجالي محترف فقط. اطلب عرض سعر عبر واتساب.",
+      en: "On-site diwaniya and majlis cleaning in Kuwait for guest seating, carpets, cushions and floors. Male cleaning staff only. Ask for a WhatsApp quote.",
+      ar: "تنظيف الديوانيات والمجالس بالكويت، من الكنب والسجاد والوسائد إلى أرضيات الاستقبال. فريق رجالي محترف فقط. اطلب عرض سعر عبر واتساب.",
     },
     intro: {
       en: "Star Cleaning offers on-site diwaniya and majlis cleaning across Kuwait. Prepare your guest reception area for regular gatherings or a special occasion. Request sofa, carpet, cushion and accessible floor cleaning, dust removal or deep cleaning of agreed areas. We discuss the scope and quote before the visit.",
@@ -73,8 +73,8 @@ export const diwaniyaService = {
       ar: "تنظيف عميق لمناطق استقبال الضيوف",
     },
     care: {
-      en: "For a deeper clean, point out dusty edges, busy walkways and areas under or around seating that are accessible. Share upholstery care labels or photos if delicate fabrics or finishes need special attention.",
-      ar: "للتنظيف العميق، حدّد الحواف المتربة وممرات الحركة والمساحات المتاحة تحت المقاعد وحولها. أرسل تعليمات العناية بالمفروشات أو صورها إذا كانت الأقمشة أو التشطيبات تحتاج إلى عناية خاصة.",
+      en: "For a deeper clean, point out dusty edges, busy walkways and areas under or around seating that are accessible. Share upholstery care labels or photos if delicate fabrics or finishes need special attention. For a gathering, tell us when the seating and floors need to be ready so we can discuss timing.",
+      ar: "للتنظيف العميق، حدّد الحواف المتربة وممرات الحركة والمساحات المتاحة تحت المقاعد وحولها. أرسل تعليمات العناية بالمفروشات أو صورها إذا كانت الأقمشة أو التشطيبات تحتاج إلى عناية خاصة. إذا كانت لديك مناسبة، حدّد متى تحتاج إلى تجهيز الجلسة والأرضيات لنناقش توقيت الزيارة.",
     },
     compareId: "sofa",
     compareIntro: {
