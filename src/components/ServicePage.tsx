@@ -2,6 +2,7 @@ import { pushGtmEvent } from '../data/gtm'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { apartmentCopy } from '../data/apartmentCleaning'
+import { specialistFaqs } from '../data/specialistFaqs'
 import { diwaniyaCopy, diwaniyaAdditionalFaqs } from '../data/diwaniyaCleaning'
 import { bookingCopy } from '../data/booking'
 import { copy } from '../data/content'
@@ -27,7 +28,7 @@ import { GoogleBusinessLinks } from './GoogleBusinessLinks'
 import { LocalEnquiryGuide } from './LocalEnquiryGuide'
 import { ApartmentCleaningDetails } from './ApartmentCleaningDetails'
 
-const apartmentRelatedServices = ['home', 'villa', 'deep']
+const apartmentRelatedServices = ['home', 'villa', 'deep', 'sofa-only', 'carpet']
 
 export function ServicePage({
   lang,
@@ -226,7 +227,9 @@ export function ServicePage({
                 ? apartment.faqs
                 : service.id === 'sofa'
                   ? [[service.page.question[lang], service.page.answer[lang]], ...sofaAdditionalFaqs[lang]]
-                  : service.id === 'diwaniya'
+                  : service.id === 'sofa-only' || service.id === 'carpet'
+                    ? [[service.page.question[lang], service.page.answer[lang]], ...specialistFaqs[service.id][lang]]
+                    : service.id === 'diwaniya'
                     ? [[service.page.question[lang], service.page.answer[lang]], ...diwaniyaAdditionalFaqs[lang]]
                     : [[service.page.question[lang], service.page.answer[lang]]]
               ).map(([question, answer]) => (
