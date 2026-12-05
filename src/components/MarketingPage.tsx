@@ -10,6 +10,7 @@ import {
   servicePath,
 } from '../data/servicePages'
 import { apartmentService } from '../data/apartmentCleaning'
+import { sofaOnlyService, carpetService } from '../data/specialistCleaning'
 import { diwaniyaService } from '../data/diwaniyaCleaning'
 import { LanguageLink } from './LanguageLink'
 import { PromotionBanner } from './PromotionBanner'
@@ -341,7 +342,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
             </div>
             <ServiceMosaic lang={lang} />
             <nav className="service-directory" aria-label={t.serviceDirectory}>
-              {homepageServices.map((service) => (
+              {[...homepageServices, sofaOnlyService, carpetService].map((service) => (
                 <Link key={service.id} to={servicePath(lang, service.page.slug)}>
                   {service.title[lang]}
                   <Icon name="arrow" size={15} />
