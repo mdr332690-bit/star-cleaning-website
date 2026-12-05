@@ -37,6 +37,14 @@ export const localServiceAdvice = {
     en: 'For sofa or carpet cleaning, include your location, the number and size of items, fabric details and any access limits. Discuss the cleaning approach and expected drying time when the team reviews your request.',
     ar: 'عند الاستفسار عن تنظيف الكنب أو السجاد، اذكر موقعك وعدد القطع وأحجامها ونوع القماش وأي قيود على الدخول. ناقش طريقة التنظيف ووقت الجفاف المتوقع عند مراجعة الفريق لطلبك.',
   },
+  'sofa-only': {
+    en: 'For sofa cleaning, share your neighbourhood, seat count, upholstery material and photos of problem areas.',
+    ar: 'لطلب تنظيف الكنب، شارك اسم المنطقة وعدد المقاعد ونوع التنجيد وصور المناطق التي تحتاج إلى تنظيف.',
+  },
+  carpet: {
+    en: 'For carpet cleaning, share the rug dimensions or carpeted floor area, fibre type and access details.',
+    ar: 'لطلب تنظيف السجاد، شارك مقاسات السجاد أو مساحة الموكيت ونوع الألياف وترتيبات الوصول.',
+  },
   diwaniya: {
     en: 'For diwaniya cleaning, share your area, the seating and floor materials, and when you expect guests. Mention any areas that need a deep clean.',
     ar: 'عند طلب تنظيف الديوانية، اذكر المنطقة وخامات الكنب والأرضيات وموعد استقبال الضيوف. حدّد أيضاً الأماكن التي تحتاج إلى تنظيف عميق.',

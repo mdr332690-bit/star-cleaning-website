@@ -329,7 +329,7 @@ export function ServicePage({
       </footer>
       {bookingOpen && (
         <Modal onClose={() => setBookingOpen(false)} closeLabel={t.close}>
-          <LazyBooking lang={lang} initialService={service.id} />
+          <LazyBooking lang={lang} initialService={service.id === 'sofa-only' ? 'sofa' : service.id} />
         </Modal>
       )}
     </div>

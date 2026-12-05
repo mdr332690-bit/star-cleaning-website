@@ -192,7 +192,7 @@ describe('bilingual SEO contracts', () => {
         const offers = business.hasOfferCatalog.itemListElement as Array<{
           itemOffered: { '@type': string; provider: { '@id': string }; url: string }
         }>
-        expect(offers).toHaveLength(7)
+        expect(offers).toHaveLength(9)
         expect(offers.map(({ itemOffered }) => itemOffered.url).sort()).toEqual(
           pages
             .filter((page) => page.lang === lang && page.service)
