@@ -67,12 +67,18 @@ beforeAll(async () => {
 
 describe('search-engine-visible route output', () => {
 
-  it.each(['/', '/ar'])('renders the first-visit cookie notice in initial HTML on %s', (path) => {
+  it.each(['/', '/ar', '/ar/services/jakhour-cleaning'])('renders the first-visit cookie notice in initial HTML on %s', (path) => {
     const html = pages.get(path)!
     const panel = html.match(/<div role="region" data-cookie-initial=""[^>]*>[\s\S]*?<\/div><\/div>/)?.[0]
     expect(panel).toBeDefined()
-    expect(panel).toContain(path === '/ar' ? 'رفض' : 'Reject')
-    expect(panel).toContain(path === '/ar' ? 'قبول' : 'Accept')
+    const isArabic = path.startsWith('/ar')
+    expect(panel).toContain(isArabic ? 'رفض' : 'Reject')
+    expect(panel).toContain(isArabic ? 'قبول' : 'Accept')
+    if (isArabic) {
+      expect(panel).toContain('font-family:Tahoma, Arial, sans-serif')
+      expect(panel).toContain('ملفات الارتباط الاختيارية تقيس أداء الإعلانات.')
+      expect(panel).toContain('والحجز والاتصال في الحالتين.')
+    }
     expect(html).toContain('html[data-cookie-choice-saved] [data-cookie-initial] { display: none; }')
     expect(html).toContain("document.documentElement.setAttribute('data-cookie-choice-saved', '');")
   })
