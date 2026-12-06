@@ -184,9 +184,8 @@ describe('bilingual SEO contracts', () => {
           name: service.page.heading[lang],
           areaServed: service.id === 'jakhour' || service.id === 'farmhouse'
             ? [
-                business.areaServed,
-                { name: lang === 'ar' ? 'الوفرة' : 'Al Wafra' },
-                { name: lang === 'ar' ? 'العبدلي' : 'Al Abdali' },
+                { '@type': 'Place', name: lang === 'ar' ? 'الوفرة' : 'Al Wafra', containedInPlace: business.areaServed },
+                { '@type': 'Place', name: lang === 'ar' ? 'العبدلي' : 'Al Abdali', containedInPlace: business.areaServed },
               ]
             : business.areaServed,
           provider: { '@id': business['@id'] },

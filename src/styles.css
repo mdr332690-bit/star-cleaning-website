@@ -4208,3 +4208,16 @@ html:has(.premium-offer-ticker) {
   margin-block-start: 20px;
   border-radius: 6px;
 }
+
+.property-coverage-area {
+  margin-block-end: 20px;
+}
+
+.property-coverage-area h3 {
+  margin-block-end: 6px;
+  font-size: 1.125rem;
+}
+
+.property-cleaning-page .footer-bottom {
+  color: var(--text);
+}

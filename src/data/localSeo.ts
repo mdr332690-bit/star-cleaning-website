@@ -49,25 +49,17 @@ export const localServiceAdvice = {
     en: 'For diwaniya cleaning, share your area, the seating and floor materials, and when you expect guests. Mention any areas that need a deep clean.',
     ar: 'عند طلب تنظيف الديوانية، اذكر المنطقة وخامات الكنب والأرضيات وموعد استقبال الضيوف. حدّد أيضاً الأماكن التي تحتاج إلى تنظيف عميق.',
   },
-  jakhour: {
-    en: 'In Al Wafra and Al Abdali, share a gate landmark and the time the majlis needs to be ready. Let us know if a contact can meet the team at the entrance.',
-    ar: 'في الوفرة والعبدلي، اذكر معلماً قريباً من البوابة والوقت المطلوب لتجهيز المجلس. أخبرنا إذا كان هناك شخص يمكنه مقابلة الفريق عند المدخل.',
-  },
-  farmhouse: {
-    en: 'When requesting farmhouse cleaning in Al Wafra or Al Abdali, identify the main residence and any separate guest building on the map so the team can plan the visit.',
-    ar: 'عند طلب تنظيف بيت المزرعة في الوفرة أو العبدلي، حدّد البيت الرئيسي وأي مبنى منفصل للضيافة على الخريطة حتى يتمكن الفريق من التخطيط للزيارة.',
-  },
   deep: {
     en: 'For deep cleaning, share your location, property size and the rooms, edges or high-use areas that need extra care. A detailed list helps the team discuss the work and assess availability for your preferred date.',
     ar: 'عند الاستفسار عن تنظيف عميق، اذكر موقعك ومساحة العقار والغرف والحواف أو المناطق كثيرة الاستخدام التي تحتاج إلى عناية إضافية. تساعد القائمة التفصيلية الفريق على مناقشة العمل ودراسة التوافر في الموعد المفضل.',
   },
 } satisfies Record<string, Record<Language, string>>
 
-export const serviceGuideLinks: Partial<
-  Record<ServicePageData['id'], Record<Language, string> & {
-    target: ServicePageData['page']['slug']
-  }>
-> = {
+type ServiceGuideLinks = Partial<Record<ServicePageData['id'], Record<Language, string> & {
+  target: ServicePageData['page']['slug']
+}>>
+
+export const serviceGuideLinks: ServiceGuideLinks = {
   sofa: {
     target: 'apartment-cleaning',
     en: 'Need the rest of your flat cleaned as well? See our',
@@ -107,5 +99,28 @@ export const serviceGuideLinks: Partial<
     target: 'deep-cleaning',
     en: 'If other rooms need detailed attention before guests arrive, see our',
     ar: 'إذا احتاجت غرف أخرى إلى عناية إضافية قبل وصول الضيوف، تعرّف على خدمة',
+  },
+}
+
+export const ruralServiceGuideLinks: ServiceGuideLinks = {
+  diwaniya: {
+    target: 'jakhour-cleaning',
+    en: 'For a majlis inside a jakhour or rural rest house, see',
+    ar: 'إذا الديوانية داخل جاخور أو استراحة، شوف خدمة',
+  },
+  sofa: {
+    target: 'jakhour-cleaning',
+    en: 'Preparing seating, rugs and guest rooms for a gathering at a jakhour? See',
+    ar: 'إذا تبي تجهيز القنفات والزوالي وغرف الضيوف في الجاخور قبل العزيمة، شوف خدمة',
+  },
+  deep: {
+    target: 'farmhouse-cleaning',
+    en: 'Reopening a farmhouse and need to prioritise rooms for a deep clean? See',
+    ar: 'إذا بتفتح بيت المزرعة بعد فترة وتبي تبدأ بالغرف الأهم، شوف خدمة',
+  },
+  villa: {
+    target: 'farmhouse-cleaning',
+    en: 'For the main residence or a guest annex on a farm in Wafra or Abdali, see',
+    ar: 'لتنظيف البيت الرئيسي أو ملحق الضيوف داخل مزرعة في الوفرة أو العبدلي، شوف خدمة',
   },
 }
