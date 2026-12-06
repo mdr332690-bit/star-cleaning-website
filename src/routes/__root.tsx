@@ -187,7 +187,7 @@ function CookiePreferences({ isArabic }: { isArabic: boolean }) {
         <div role="region" data-cookie-initial={!ready ? '' : undefined} aria-label={isArabic ? 'خيارات الخصوصية' : 'Privacy choices'}
           style={{ position: 'fixed', bottom: 'var(--cookie-panel-offset, 90px)', insetInlineStart: 12, insetInlineEnd: 'var(--cookie-panel-inline-end, 12px)', maxWidth: 440, margin: '0 auto', zIndex: 10000, padding: 16, border: '1px solid #173e32', borderRadius: 12, background: '#fff', color: '#173e32', boxShadow: '0 4px 24px #0003', fontFamily: noticeFont }}>
           <strong>{isArabic ? 'تفضيلات الخصوصية' : 'Privacy preferences'}</strong>
-          <p style={isArabic ? { margin: 0, lineHeight: 1.6 } : undefined}>{isArabic ? 'ملفات الارتباط الاختيارية تقيس أداء الإعلانات. يمكنك قبولها أو رفضها والحجز والاتصال في الحالتين.' : 'We use optional cookies to measure advertising performance. You can accept or reject them. Your choice does not affect booking or contacting us.'}</p>
+          <p style={isArabic ? { margin: 0, lineHeight: 1.6 } : undefined}>{isArabic ? 'نستخدم ملفات ارتباط اختيارية لتحليل استخدام الموقع وقياس أداء الإعلانات. يمكنك قبولها أو رفضها والحجز والاتصال في الحالتين.' : 'We use optional cookies to understand how the website is used and measure advertising performance. You can accept or reject them. Your choice does not affect booking or contacting us.'}</p>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button type="button" style={buttonStyle} onClick={() => choose(false)}>{isArabic ? 'رفض' : 'Reject'}</button>
             <button type="button" style={buttonStyle} onClick={() => choose(true)}>{isArabic ? 'قبول' : 'Accept'}</button>
