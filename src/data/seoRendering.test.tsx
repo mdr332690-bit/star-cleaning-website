@@ -24,6 +24,10 @@ const priorityServiceLinks = [
   ['/diwaniya-cleaning', '/services/deep-cleaning'],
   ['/services/jakhour-cleaning', '/diwaniya-cleaning'],
   ['/services/farmhouse-cleaning', '/services/sofa-carpet-cleaning'],
+  ['/diwaniya-cleaning', '/services/jakhour-cleaning'],
+  ['/services/sofa-carpet-cleaning', '/services/jakhour-cleaning'],
+  ['/services/deep-cleaning', '/services/farmhouse-cleaning'],
+  ['/services/villa-cleaning', '/services/farmhouse-cleaning'],
 ]
 
 const origin = 'https://starcleaningkw.com'
@@ -243,8 +247,12 @@ describe('search-engine-visible route output', () => {
       const section = html.match(
         /<section\b[^>]*id="location-enquiry"[^>]*>([\s\S]*?)<\/section>/,
       )?.[1]
-      expect(section).toContain(localEnquiryCopy[lang].title)
-      expect(section).toContain(localEnquiryCopy[lang].intro)
+      const service = findServicePage(path.split('/').at(-1)!)
+      const hasCoverage = service && 'coverage' in service
+      if (!hasCoverage) {
+        expect(section).toContain(localEnquiryCopy[lang].title)
+        expect(section).toContain(localEnquiryCopy[lang].intro)
+      }
       expect(section).toContain(localEnquiryCopy[lang].note)
       const locations =
         lang === 'en'
@@ -266,9 +274,8 @@ describe('search-engine-visible route output', () => {
               'الأحمدي',
               'مبارك الكبير',
             ]
-      for (const location of locations) expect(section).toContain(location)
-      const service = findServicePage(path.split('/').at(-1)!)
-      if (service && service.id !== 'apartment')
+      if (!hasCoverage) for (const location of locations) expect(section).toContain(location)
+      if (service && service.id !== 'apartment' && !hasCoverage)
         expect(section).toContain(localServiceAdvice[service.id][lang])
       expect(section).toContain(`href="${service ? '#contact' : '#booking'}"`)
       const schema = html.match(
@@ -577,7 +584,14 @@ describe('search-engine-visible route output', () => {
     expect(main).toContain(lang === 'ar' ? 'احجز الآن' : 'Book Now')
     expect(main).toContain('tel:+96550258260')
     expect(main).toContain(`href="${prefix}/services/${service.page.compareId}-cleaning"`)
-    expect(main.match(/class="faq-item"/g)).toHaveLength(3)
+    expect(main).toContain(service.coverage.heading[lang])
+    expect(main).toContain(service.coverage.wafra[lang])
+    expect(main).toContain(service.coverage.abdali[lang])
+    expect(main.match(/class="faq-item"/g)).toHaveLength(6)
+    if (service.id === 'jakhour') {
+      expect(main).toContain(lang === 'ar' ? 'تنظيف جواخير كبد' : 'jakhour cleaning in Kabd')
+      expect(main).toContain(lang === 'ar' ? 'نراجع كل طلب في كبد' : 'check Kabd enquiries individually')
+    }
     expect(main).toContain(lang === 'ar' ? 'حسب التوافر' : 'availability')
   })
 

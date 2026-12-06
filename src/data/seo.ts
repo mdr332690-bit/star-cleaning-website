@@ -4,6 +4,7 @@ import type { ServicePageData } from './servicePages'
 import { site } from './site'
 import { fontPreloads } from './fonts'
 import { imageUrl, serviceSocialImage } from './images'
+import { propertyServiceAreas } from './propertyCleaning'
 import { reviewCopy, reviewPath } from './reviews'
 
 type PageLink = {
@@ -51,12 +52,12 @@ function serviceStructuredData(lang: Language, service: ServicePageData) {
     serviceType: service.title[lang],
     description: service.page.intro[lang],
     url,
-    areaServed: service.id === 'jakhour' || service.id === 'farmhouse'
-      ? [
-          areaServed,
-          { '@type': 'Place', name: lang === 'ar' ? 'الوفرة' : 'Al Wafra', containedInPlace: areaServed },
-          { '@type': 'Place', name: lang === 'ar' ? 'العبدلي' : 'Al Abdali', containedInPlace: areaServed },
-        ]
+    areaServed: 'coverage' in service
+      ? propertyServiceAreas.map(({ name }) => ({
+          '@type': 'Place',
+          name: name[lang],
+          containedInPlace: areaServed,
+        }))
       : areaServed,
     provider: { '@id': businessId },
     mainEntityOfPage: { '@id': `${url}#webpage` },
