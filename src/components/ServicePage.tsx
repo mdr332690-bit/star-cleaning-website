@@ -7,7 +7,8 @@ import { diwaniyaCopy, diwaniyaAdditionalFaqs } from '../data/diwaniyaCleaning'
 import { bookingCopy } from '../data/booking'
 import { copy } from '../data/content'
 import type { Language } from '../data/content'
-import { serviceHeroImage } from '../data/images'
+import { propertyBookLabel, propertyImageNote } from '../data/propertyCleaning'
+import { imageSrcSet, imageUrl, serviceHeroImage } from '../data/images'
 import { homePath, serviceImageFile, serviceLabels, servicePages, servicePath, sofaAdditionalFaqs } from '../data/servicePages'
 import type { ServicePageData } from '../data/servicePages'
 import { site } from '../data/site'
@@ -44,12 +45,13 @@ export function ServicePage({
   const isApartment = service.id === 'apartment'
   const apartment = apartmentCopy[lang]
   const diwaniya = service.id === 'diwaniya' ? diwaniyaCopy[lang] : undefined
-  const quoteActions = isApartment || !!diwaniya
-  const imageNote = diwaniya?.imageNote ?? (isApartment ? apartment.imageNote : t.mediaNote)
-  const whatsappMessage = diwaniya?.whatsappMessage ?? apartment.whatsappMessage
+  const property = service.id === 'jakhour' || service.id === 'farmhouse' ? service : undefined
+  const quoteActions = isApartment || !!diwaniya || !!property
+  const imageNote = property ? propertyImageNote[lang] : diwaniya?.imageNote ?? (isApartment ? apartment.imageNote : t.mediaNote)
+  const whatsappMessage = property?.whatsappMessage[lang] ?? diwaniya?.whatsappMessage ?? apartment.whatsappMessage
   const comparisonId = isApartment ? 'home' : service.page.compareId
   const comparison = servicePages.find((item) => item.id === comparisonId)!
-  const ctaLabel = quoteActions ? t.requestQuote : labels.enquiry
+  const ctaLabel = property ? propertyBookLabel[lang] : quoteActions ? t.requestQuote : labels.enquiry
   const ctaIcon = quoteActions ? 'calendar-check' : 'whatsapp'
   const whatsappHref = site.whatsappNumber
     ? `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
@@ -63,10 +65,11 @@ export function ServicePage({
         onClick={openBooking}
       >
         <Icon name="calendar-check" />
-        {t.requestQuote}
+        {ctaLabel}
         <Icon name="arrow" size={17} className="apartment-action-arrow" />
       </button>
-      {whatsappHref && (
+      {property && <ContactActions lang={lang} whatsappHref={whatsappHref} />}
+      {!property && whatsappHref && (
         <a
           className="button button-outline"
           href={whatsappHref}
@@ -86,7 +89,9 @@ export function ServicePage({
       className={
         isApartment
           ? 'site service-page apartment-page'
-          : diwaniya
+          : property
+            ? 'site service-page property-cleaning-page'
+            : diwaniya
             ? 'site service-page diwaniya-page'
             : 'site service-page'
       }
@@ -125,6 +130,7 @@ export function ServicePage({
           lang={lang}
           showNumber
           className="container header-contact"
+          whatsappHref={property ? whatsappHref : undefined}
         />
       </header>
       <main id="main" tabIndex={-1}>
@@ -160,8 +166,8 @@ export function ServicePage({
             <figure>
               <img
                 {...serviceHeroImage(serviceImageFile(service, lang), diwaniya ? 88 : undefined)}
-                width={diwaniya ? 1672 : 1000}
-                height={diwaniya ? 941 : isApartment ? 750 : 850}
+                width={property ? 768 : diwaniya ? 1672 : 1000}
+                height={property ? 512 : diwaniya ? 941 : isApartment ? 750 : 850}
                 alt={service.imageAlt[lang]}
                 fetchPriority="high"
                 decoding="async"
@@ -213,6 +219,19 @@ export function ServicePage({
                   ))}
                 </ul>
                 <p className="scope-note">{t.scopeNote}</p>
+                {property && (
+                  <img
+                    className="property-detail-image"
+                    src={imageUrl(property.detailImage.file, 480)}
+                    srcSet={imageSrcSet(property.detailImage.file, [320, 480, 640, 900])}
+                    sizes="(max-width: 760px) calc(100vw - 88px), (max-width: 1352px) 34vw, 420px"
+                    width={768}
+                    height={512}
+                    loading="lazy"
+                    decoding="async"
+                    alt={property.detailImage.alt[lang]}
+                  />
+                )}
               </aside>
             </div>
           </section>
@@ -229,7 +248,9 @@ export function ServicePage({
                   ? [[service.page.question[lang], service.page.answer[lang]], ...sofaAdditionalFaqs[lang]]
                   : service.id === 'sofa-only' || service.id === 'carpet'
                     ? [[service.page.question[lang], service.page.answer[lang]], ...specialistFaqs[service.id][lang]]
-                    : service.id === 'diwaniya'
+                    : property
+                      ? [[service.page.question[lang], service.page.answer[lang]], ...property.faqs[lang]]
+                      : service.id === 'diwaniya'
                     ? [[service.page.question[lang], service.page.answer[lang]], ...diwaniyaAdditionalFaqs[lang]]
                     : [[service.page.question[lang], service.page.answer[lang]]]
               ).map(([question, answer]) => (

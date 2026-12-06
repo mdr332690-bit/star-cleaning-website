@@ -49,6 +49,14 @@ export const localServiceAdvice = {
     en: 'For diwaniya cleaning, share your area, the seating and floor materials, and when you expect guests. Mention any areas that need a deep clean.',
     ar: 'عند طلب تنظيف الديوانية، اذكر المنطقة وخامات الكنب والأرضيات وموعد استقبال الضيوف. حدّد أيضاً الأماكن التي تحتاج إلى تنظيف عميق.',
   },
+  jakhour: {
+    en: 'In Al Wafra and Al Abdali, share a gate landmark and the time the majlis needs to be ready. Let us know if a contact can meet the team at the entrance.',
+    ar: 'في الوفرة والعبدلي، اذكر معلماً قريباً من البوابة والوقت المطلوب لتجهيز المجلس. أخبرنا إذا كان هناك شخص يمكنه مقابلة الفريق عند المدخل.',
+  },
+  farmhouse: {
+    en: 'When requesting farmhouse cleaning in Al Wafra or Al Abdali, identify the main residence and any separate guest building on the map so the team can plan the visit.',
+    ar: 'عند طلب تنظيف بيت المزرعة في الوفرة أو العبدلي، حدّد البيت الرئيسي وأي مبنى منفصل للضيافة على الخريطة حتى يتمكن الفريق من التخطيط للزيارة.',
+  },
   deep: {
     en: 'For deep cleaning, share your location, property size and the rooms, edges or high-use areas that need extra care. A detailed list helps the team discuss the work and assess availability for your preferred date.',
     ar: 'عند الاستفسار عن تنظيف عميق، اذكر موقعك ومساحة العقار والغرف والحواف أو المناطق كثيرة الاستخدام التي تحتاج إلى عناية إضافية. تساعد القائمة التفصيلية الفريق على مناقشة العمل ودراسة التوافر في الموعد المفضل.',
@@ -84,6 +92,16 @@ export const serviceGuideLinks: Partial<
     target: 'sofa-carpet-cleaning',
     en: 'If the reception seating or carpets need extra care, see our',
     ar: 'إذا احتاج كنب الاستقبال أو السجاد إلى عناية إضافية، تعرّف على خدمة',
+  },
+  jakhour: {
+    target: 'diwaniya-cleaning',
+    en: 'For guest reception areas, see our dedicated',
+    ar: 'للعناية بمساحات استقبال الضيوف، تعرّف على خدمتنا المتخصصة في',
+  },
+  farmhouse: {
+    target: 'sofa-carpet-cleaning',
+    en: 'If upholstered seating or carpets need extra care, see our',
+    ar: 'إذا احتاج الكنب أو السجاد إلى عناية إضافية، تعرّف على خدمة',
   },
   diwaniya: {
     target: 'deep-cleaning',

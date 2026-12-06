@@ -16,6 +16,7 @@ import { copy } from '../data/content'
 import { site } from '../data/site'
 import { ContactActions, ContactNumber } from './SiteUI'
 import { apartmentCopy } from '../data/apartmentCleaning'
+import { propertyBookLabel, propertyCleaningServices } from '../data/propertyCleaning'
 
 const phoneConversion = [
   'event',
@@ -75,12 +76,12 @@ function clickWithoutNavigation(link: Element) {
   fireEvent.click(link.querySelector('svg, bdi') ?? link)
 }
 
-function fillAndSubmit(form: HTMLFormElement) {
+function fillAndSubmit(form: HTMLFormElement, service = 'Office Cleaning') {
   for (const [name, value] of Object.entries({
     fullName: 'Private Test Customer',
     mobile: '00000000',
     whatsappNumber: '11111111',
-    service: 'Office Cleaning',
+    service,
     area: 'Test Area',
     preferredDate: kuwaitNow(new Date(Date.now() + 86400000)).date,
     preferredTime: '14:30',
@@ -210,6 +211,45 @@ describe('Google Ads lead conversions with mocked browser services', () => {
     },
   )
 
+  it.each(propertyCleaningServices.flatMap((service) =>
+    (['en', 'ar'] as const).map((lang) => ({ service, lang })),
+  ))('retains the selected $service.id in $lang booking and WhatsApp', async ({ service, lang }) => {
+    const prefix = lang === 'ar' ? '/ar' : ''
+    const path = `${prefix}/services/${service.page.slug}`
+    const { container } = await renderPage(path)
+    const hero = within(container.querySelector<HTMLElement>('.service-intro')!)
+    const chat = hero.getByRole('link', { name: copy[lang].whatsapp })
+    const chatUrl = new URL(chat.getAttribute('href')!)
+    expect(chatUrl.origin + chatUrl.pathname).toBe('https://wa.me/96550258260')
+    expect(chatUrl.searchParams.get('text')).toBe(service.whatsappMessage[lang])
+    clickWithoutNavigation(chat)
+    expect(screen.queryByRole('dialog')).toBeNull()
+
+    fireEvent.click(hero.getByRole('button', { name: propertyBookLabel[lang] }))
+    const dialog = within(await screen.findByRole('dialog'))
+    const form = (await dialog.findByRole('form')) as HTMLFormElement
+    expect(new FormData(form).get('service')).toBe(service.title.en)
+    const draft = dialog.getByText(bookingCopy[lang].alternate).closest('details')!
+    expect(draft.querySelector('select')?.value).toBe(service.id)
+    expect(draft.querySelector('textarea')?.value).toContain(service.title[lang])
+
+    fillAndSubmit(form, service.title.en)
+    await vi.waitFor(() => {
+      expect(window.dataLayer).toContainEqual({ event: 'booking_success' })
+    })
+    expect(window.fetch).toHaveBeenCalledOnce()
+    const [url, options] = vi.mocked(window.fetch).mock.calls[0]
+    expect(url).toBe('/__forms.html')
+    const body = new URLSearchParams(String(options?.body))
+    expect(body.get('service')).toBe(service.title.en)
+    expect(body.get('language')).toBe(lang)
+    expect(window.gtag).not.toHaveBeenCalled()
+
+    fireEvent.click(dialog.getByRole('button', { name: copy[lang].close }))
+    fireEvent.click(container.querySelector('.language-button')!)
+    await screen.findByRole('heading', { level: 1, name: service.page.heading[lang === 'en' ? 'ar' : 'en'] })
+  })
+
   it.each(cases)(
     'tracks telephone links but not booking submissions on $path at $width px',
     async ({ path, width }) => {
@@ -226,7 +266,8 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       const phones = container.querySelectorAll('a[href^="tel:"]')
       const isApartment = path.endsWith('/apartment-cleaning')
       const isDiwaniya = path.endsWith('/diwaniya-cleaning')
-      const expectedPhones = isApartment ? 2 : isDiwaniya ? 4 : 5
+      const isProperty = /\/(jakhour|farmhouse)-cleaning$/.test(path)
+      const expectedPhones = isApartment ? 2 : isDiwaniya ? 4 : isProperty ? 6 : 5
       expect(phones).toHaveLength(inline ? 6 : expectedPhones)
       for (const link of phones) {
         expect(link.getAttribute('href')).toBe('tel:+96550258260')

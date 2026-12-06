@@ -51,7 +51,13 @@ function serviceStructuredData(lang: Language, service: ServicePageData) {
     serviceType: service.title[lang],
     description: service.page.intro[lang],
     url,
-    areaServed,
+    areaServed: service.id === 'jakhour' || service.id === 'farmhouse'
+      ? [
+          areaServed,
+          { '@type': 'Place', name: lang === 'ar' ? 'الوفرة' : 'Al Wafra', containedInPlace: areaServed },
+          { '@type': 'Place', name: lang === 'ar' ? 'العبدلي' : 'Al Abdali', containedInPlace: areaServed },
+        ]
+      : areaServed,
     provider: { '@id': businessId },
     mainEntityOfPage: { '@id': `${url}#webpage` },
   }

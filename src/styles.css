@@ -4184,3 +4184,27 @@ html:has(.premium-offer-ticker) {
     text-align: center;
   }
 }
+
+.property-nav-links {
+  display: grid;
+  gap: 4px;
+}
+
+.desktop-nav .property-nav-links a {
+  padding-block: 3px;
+}
+
+.property-cleaning-page .service-intro figure img {
+  aspect-ratio: 3 / 2;
+}
+
+.property-cleaning-page .apartment-actions .contact-actions {
+  flex-wrap: wrap;
+}
+
+.property-detail-image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin-block-start: 20px;
+  border-radius: 6px;
+}

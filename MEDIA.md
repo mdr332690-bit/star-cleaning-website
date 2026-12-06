@@ -47,3 +47,17 @@ The film has no spoken content and is presented as illustrative carpet-care foot
 ## Diwaniya promotional artwork
 
 The approved English and Arabic PNG illustrations were converted to full-resolution WebP for the website. The English source “Luxury Diwaniya Cleaning Service.png” is used as `public/img/diwaniya-cleaning-en.webp`. The Arabic source “Professional Diwaniya Cleaning Service in Kuwait.png” is used as `public/img/diwaniya-cleaning-ar.webp`. The site serves each illustration only on its matching language pages.
+
+### Jakhour and farmhouse cleaning
+
+The four 768 × 512 WebP images added for these pages are original generated
+illustrations. They show Kuwaiti-style recreational and farmhouse interiors and
+demonstrate sofa extraction, carpet extraction and machine floor cleaning.
+They do not depict actual Star Cleaning staff, properties or completed work.
+
+| Asset | Scene |
+| --- | --- |
+| `jakhour-cleaning-kuwait.webp` | Sofa extraction in a Kuwaiti-style jakhour majlis |
+| `jakhour-carpet-cleaning.webp` | Rug extraction beside guest seating |
+| `farmhouse-cleaning-kuwait.webp` | Machine floor cleaning in a farmhouse family room |
+| `farmhouse-seating-cleaning.webp` | Upholstery extraction in a farmhouse guest room |

@@ -12,6 +12,7 @@ import {
 import { apartmentService } from '../data/apartmentCleaning'
 import { sofaOnlyService, carpetService } from '../data/specialistCleaning'
 import { diwaniyaService } from '../data/diwaniyaCleaning'
+import { propertyCleaningServices } from '../data/propertyCleaning'
 import { LanguageLink } from './LanguageLink'
 import { PromotionBanner } from './PromotionBanner'
 import {
@@ -36,7 +37,7 @@ import { CustomerReviews } from './CustomerReviews'
 
 const navIds = ['home', 'about', 'services', 'why-us', 'contact']
 const [houseCleaning, ...otherServices] = catalogServicePages
-const homepageServices = [houseCleaning, apartmentService, ...otherServices, diwaniyaService]
+const homepageServices = [houseCleaning, apartmentService, ...otherServices, diwaniyaService, ...propertyCleaningServices]
 const featuredServiceCount = 3
 const heroStats = [
   { label: 'years', value: 10, minimum: true },
@@ -153,6 +154,13 @@ export function MarketingPage({ lang }: { lang: Language }) {
             <Link className="diwaniya-nav-link" to={diwaniyaPath}>
               {diwaniyaService.title[lang]}
             </Link>
+            <span className="property-nav-links">
+              {propertyCleaningServices.map((service) => (
+                <Link key={service.id} to={servicePath(lang, service.page.slug)}>
+                  {service.title[lang]}
+                </Link>
+              ))}
+            </span>
           </nav>
           <div className="header-actions">
             <LanguageLink lang={lang} />
@@ -204,6 +212,12 @@ export function MarketingPage({ lang }: { lang: Language }) {
               {diwaniyaService.title[lang]}
               <Icon name="arrow" size={17} />
             </Link>
+            {propertyCleaningServices.map((service) => (
+              <Link key={service.id} to={servicePath(lang, service.page.slug)} onClick={() => setMenuOpen(false)}>
+                {service.title[lang]}
+                <Icon name="arrow" size={17} />
+              </Link>
+            ))}
             {whatsappHref && (
               <a
                 className="whatsapp-link"
@@ -355,9 +369,10 @@ export function MarketingPage({ lang }: { lang: Language }) {
             >
               {homepageServices.map((service, index) => {
                 const isDiwaniya = service.id === diwaniyaService.id
+                const isProperty = service.id === 'jakhour' || service.id === 'farmhouse'
                 const cardImage = serviceImageFile(service, lang)
                 const pageHref =
-                  service.id === apartmentService.id || isDiwaniya
+                  service.id === apartmentService.id || isDiwaniya || isProperty
                     ? servicePath(lang, service.page.slug)
                     : undefined
                 const ExploreService = pageHref ? 'a' : 'button'
@@ -388,8 +403,8 @@ export function MarketingPage({ lang }: { lang: Language }) {
                         )}
                         sizes="(max-width: 380px) calc(100vw - 34px), (max-width: 520px) calc(100vw - 42px), (max-width: 768px) 40vw, (max-width: 1352px) 28vw, 400px"
                         alt={service.imageAlt[lang]}
-                        width={isDiwaniya ? 1672 : 650}
-                        height={isDiwaniya ? 941 : 470}
+                        width={isProperty ? 768 : isDiwaniya ? 1672 : 650}
+                        height={isProperty ? 512 : isDiwaniya ? 941 : 470}
                         loading="lazy"
                         decoding="async"
                       />
@@ -843,6 +858,11 @@ export function MarketingPage({ lang }: { lang: Language }) {
                 </Link>
               ))}
               <Link to={diwaniyaPath}>{diwaniyaService.title[lang]}</Link>
+              {propertyCleaningServices.map((service) => (
+                <Link key={service.id} to={servicePath(lang, service.page.slug)}>
+                  {service.title[lang]}
+                </Link>
+              ))}
             </div>
             <div>
               <h2 className="footer-heading">{t.footerExplore}</h2>

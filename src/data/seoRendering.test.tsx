@@ -12,6 +12,7 @@ import { localEnquiryCopy, localServiceAdvice } from './localSeo'
 import { findServicePage, serviceImageFile } from './servicePages'
 import { homeHeroImage, serviceHeroImage } from './images'
 import { apartmentCopy, apartmentService } from './apartmentCleaning'
+import { propertyCleaningServices } from './propertyCleaning'
 import { notFoundCopy } from '../components/NotFoundPage'
 
 const priorityServiceLinks = [
@@ -21,6 +22,8 @@ const priorityServiceLinks = [
   ['/services/sofa-cleaning', '/services/carpet-cleaning'],
   ['/services/carpet-cleaning', '/services/sofa-cleaning'],
   ['/diwaniya-cleaning', '/services/deep-cleaning'],
+  ['/services/jakhour-cleaning', '/diwaniya-cleaning'],
+  ['/services/farmhouse-cleaning', '/services/sofa-carpet-cleaning'],
 ]
 
 const origin = 'https://starcleaningkw.com'
@@ -505,7 +508,7 @@ describe('search-engine-visible route output', () => {
   })
 
   it.each(['/', '/ar'])(
-    'exposes all nine service-page links near the cards on %s',
+    'exposes all eleven service-page links near the cards on %s',
     (path) => {
       const html = pages.get(path)!
       const directory = html.match(
@@ -515,10 +518,12 @@ describe('search-engine-visible route output', () => {
         (match) => match[1],
       )
       const prefix = path === '/ar' ? '/ar' : ''
-      expect(links).toHaveLength(9)
+      expect(links).toHaveLength(11)
       expect(links).toContain(prefix + '/services/sofa-cleaning')
       expect(links).toContain(prefix + '/services/carpet-cleaning')
       expect(links).toContain(prefix + '/diwaniya-cleaning')
+      expect(links).toContain(prefix + '/services/jakhour-cleaning')
+      expect(links).toContain(prefix + '/services/farmhouse-cleaning')
       expect(links.slice(0, 2)).toEqual([
         `${prefix}/services/house-cleaning`,
         `${prefix}/services/apartment-cleaning`,
@@ -544,10 +549,36 @@ describe('search-engine-visible route output', () => {
       'sofa',
       'deep',
       'diwaniya',
+      'jakhour',
+      'farmhouse',
     ])
     expect(cards[1][2]).toContain(
       `href="${path === '/ar' ? '/ar' : ''}/services/apartment-cleaning"`,
     )
+  })
+
+  it.each(propertyCleaningServices.flatMap((service) =>
+    (['en', 'ar'] as const).map((lang) => ({ service, lang })),
+  ))('renders localized property content, imagery and booking actions for $service.id in $lang', ({ service, lang }) => {
+    const prefix = lang === 'ar' ? '/ar' : ''
+    const html = pages.get(prefix + '/services/' + service.page.slug)!
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? ''
+    const images = [...renderedImages(parse(main))].map((image) =>
+      Object.fromEntries(image.attrs.map(({ name, value }) => [name, value])),
+    )
+    const hero = images.find((image) => image.alt === service.imageAlt[lang])
+    expect(hero?.src).toContain(service.image)
+    expect(hero?.srcset).toContain('768w')
+    expect(hero?.fetchpriority).toBe('high')
+    const secondary = images.find((image) => image.alt === service.detailImage.alt[lang])
+    expect(secondary?.src).toContain(service.detailImage.file)
+    expect(secondary?.loading).toBe('lazy')
+    expect(main).toContain(encodeURIComponent(service.whatsappMessage[lang]))
+    expect(main).toContain(lang === 'ar' ? 'احجز الآن' : 'Book Now')
+    expect(main).toContain('tel:+96550258260')
+    expect(main).toContain(`href="${prefix}/services/${service.page.compareId}-cleaning"`)
+    expect(main.match(/class="faq-item"/g)).toHaveLength(3)
+    expect(main).toContain(lang === 'ar' ? 'حسب التوافر' : 'availability')
   })
 
   it.each(['en', 'ar'] as const)(

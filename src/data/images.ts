@@ -10,6 +10,10 @@ const nativeWidths: Record<string, number> = {
   'star-cleaning-gold-logo.png': 712,
   'diwaniya-cleaning-en.webp': 1672,
   'diwaniya-cleaning-ar.webp': 1672,
+  'jakhour-cleaning-kuwait.webp': 768,
+  'jakhour-carpet-cleaning.webp': 768,
+  'farmhouse-cleaning-kuwait.webp': 768,
+  'farmhouse-seating-cleaning.webp': 768,
 }
 
 const imageWidth = (file: string, width: number) =>
@@ -19,8 +23,8 @@ export const imageUrl = (file: string, width: number, quality = 78) =>
   `/.netlify/images?url=/img/${file}&w=${imageWidth(file, width)}&fm=webp&q=${quality}`
 
 export const serviceSocialImage = (file: string) => {
-  const width = 900
-  const height = 473
+  const width = imageWidth(file, 900)
+  const height = Math.round(width * 473 / 900)
   return {
     path: `/.netlify/images?url=/img/${file}&w=${width}&h=${height}&fit=cover&fm=jpg&q=80`,
     width,
