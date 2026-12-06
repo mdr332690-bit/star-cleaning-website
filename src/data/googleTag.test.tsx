@@ -83,6 +83,7 @@ describe("global Google Ads installation", () => {
         ...(hasExistingQueue ? { dataLayer } : {}),
         localStorage: { getItem: () => choice },
         document: {
+          documentElement: { setAttribute() {} },
           getElementsByTagName: () => [firstScript],
           createElement: () => ({}),
         },

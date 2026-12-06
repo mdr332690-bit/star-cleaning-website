@@ -182,7 +182,13 @@ describe('bilingual SEO contracts', () => {
           '@id': webpage.about['@id'],
           url: webpage.url,
           name: service.page.heading[lang],
-          areaServed: business.areaServed,
+          areaServed: service.id === 'jakhour' || service.id === 'farmhouse'
+            ? [
+                business.areaServed,
+                { name: lang === 'ar' ? 'الوفرة' : 'Al Wafra' },
+                { name: lang === 'ar' ? 'العبدلي' : 'Al Abdali' },
+              ]
+            : business.areaServed,
           provider: { '@id': business['@id'] },
           mainEntityOfPage: { '@id': webpage['@id'] },
         })
@@ -192,7 +198,7 @@ describe('bilingual SEO contracts', () => {
         const offers = business.hasOfferCatalog.itemListElement as Array<{
           itemOffered: { '@type': string; provider: { '@id': string }; url: string }
         }>
-        expect(offers).toHaveLength(9)
+        expect(offers).toHaveLength(11)
         expect(offers.map(({ itemOffered }) => itemOffered.url).sort()).toEqual(
           pages
             .filter((page) => page.lang === lang && page.service)

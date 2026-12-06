@@ -126,7 +126,7 @@ describe('IndexNow proof', () => {
 })
 
 describe('IndexNow submissions', () => {
-  it('tests all 20 sitemap pages and posts both languages in a single batch', async () => {
+  it('tests all 24 sitemap pages and posts both languages in a single batch', async () => {
     const actualSitemap = readFileSync(
       new URL('../../public/sitemap.xml', import.meta.url),
       'utf8',
@@ -134,10 +134,10 @@ describe('IndexNow submissions', () => {
     const sitemapUrls = [...actualSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       (match) => match[1],
     )
-    expect(sitemapUrls).toHaveLength(20)
+    expect(sitemapUrls).toHaveLength(24)
     expect(
       sitemapUrls.filter((url) => new URL(url).pathname.match(/^\/ar(?:\/|$)/)),
-    ).toHaveLength(10)
+    ).toHaveLength(12)
 
     const request = vi.fn<typeof fetch>(async (url) => {
       if (url === proofUrl) return text(testProof)

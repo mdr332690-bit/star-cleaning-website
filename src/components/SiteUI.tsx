@@ -48,12 +48,14 @@ export function ContactActions({
   onDark = false,
   className = '',
   onWhatsAppClick,
+  whatsappHref = `https://wa.me/${site.whatsappNumber}`,
 }: {
   lang: Language
   showNumber?: boolean
   onDark?: boolean
   className?: string
   onWhatsAppClick?: MouseEventHandler<HTMLAnchorElement>
+  whatsappHref?: string
 }) {
   const t = copy[lang]
   return (
@@ -71,7 +73,7 @@ export function ContactActions({
       </a>
       <a
         className={`button contact-action ${onDark ? 'button-cream' : 'button-primary'}`}
-        href={`https://wa.me/${site.whatsappNumber}`}
+        href={whatsappHref}
         onClick={onWhatsAppClick ?? ((event) => { if (event.isTrusted) pushGtmEvent('contact_click') })}
         target="_blank"
         rel="noopener noreferrer"

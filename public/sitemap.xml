@@ -120,4 +120,28 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://starcleaningkw.com/ar/services/carpet-cleaning" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://starcleaningkw.com/services/carpet-cleaning" />
   </url>
+  <url>
+    <loc>https://starcleaningkw.com/services/jakhour-cleaning</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://starcleaningkw.com/services/jakhour-cleaning" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://starcleaningkw.com/ar/services/jakhour-cleaning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://starcleaningkw.com/services/jakhour-cleaning" />
+  </url>
+  <url>
+    <loc>https://starcleaningkw.com/ar/services/jakhour-cleaning</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://starcleaningkw.com/services/jakhour-cleaning" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://starcleaningkw.com/ar/services/jakhour-cleaning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://starcleaningkw.com/services/jakhour-cleaning" />
+  </url>
+  <url>
+    <loc>https://starcleaningkw.com/services/farmhouse-cleaning</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://starcleaningkw.com/services/farmhouse-cleaning" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://starcleaningkw.com/ar/services/farmhouse-cleaning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://starcleaningkw.com/services/farmhouse-cleaning" />
+  </url>
+  <url>
+    <loc>https://starcleaningkw.com/ar/services/farmhouse-cleaning</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://starcleaningkw.com/services/farmhouse-cleaning" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://starcleaningkw.com/ar/services/farmhouse-cleaning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://starcleaningkw.com/services/farmhouse-cleaning" />
+  </url>
 </urlset>

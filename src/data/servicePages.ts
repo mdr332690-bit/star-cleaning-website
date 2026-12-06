@@ -3,6 +3,7 @@ import type { Language } from './content'
 import { apartmentService } from './apartmentCleaning'
 import { diwaniyaService } from './diwaniyaCleaning'
 import { sofaOnlyService, carpetService } from './specialistCleaning'
+import { propertyCleaningServices } from './propertyCleaning'
 
 export const servicePageCopy = {
   home: {
@@ -254,7 +255,7 @@ export const catalogServicePages = services.map((service) => ({
   page: servicePageCopy[service.id],
 }))
 
-export const servicePages = [...catalogServicePages, apartmentService, diwaniyaService, sofaOnlyService, carpetService]
+export const servicePages = [...catalogServicePages, apartmentService, diwaniyaService, sofaOnlyService, carpetService, ...propertyCleaningServices]
 
 export type CatalogServicePageData = (typeof catalogServicePages)[number]
 export type ServicePageData = (typeof servicePages)[number]
