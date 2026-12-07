@@ -53,6 +53,10 @@ export function CustomerReviews({ lang }: { lang: Language }) {
     if (!visible) return
     const controller = new AbortController()
     setFailed(false)
+    const timeout = setTimeout(() => {
+      controller.abort()
+      setFailed(true)
+    }, 10000)
     fetch('/api/reviews/list', { signal: controller.signal, cache: 'no-store' })
       .then(async (response) => {
         if (!response.ok) throw new Error('Reviews unavailable')
@@ -62,7 +66,11 @@ export function CustomerReviews({ lang }: { lang: Language }) {
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true)
       })
-    return () => controller.abort()
+      .finally(() => clearTimeout(timeout))
+    return () => {
+      clearTimeout(timeout)
+      controller.abort()
+    }
   }, [attempt, visible])
 
   const number = new Intl.NumberFormat(lang === 'ar' ? 'ar-KW' : 'en-KW')
@@ -83,7 +91,10 @@ export function CustomerReviews({ lang }: { lang: Language }) {
           </a>
         </div>
         <div className="review-feed">
-          {!feed && !failed && (
+          {!visible && !feed && (
+            <p className="review-feed-state">{text.emptyHint}</p>
+          )}
+          {visible && !feed && !failed && (
             <p className="review-feed-state" role="status">
               {text.loading}
             </p>
