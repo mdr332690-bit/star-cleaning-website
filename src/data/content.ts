@@ -217,7 +217,7 @@ export const copy = {
     servicesTitle: 'Professional cleaning in Kuwait.',
     servicesEm: 'For your space.',
     servicesDescription:
-      'Choose from house, apartment, villa, office, sofa and carpet, deep or diwaniya cleaning. Our professional male team visits your location; we agree the tasks and price before booking.',
+      'Choose from house, apartment, villa, office, sofa, carpet, combined sofa and carpet, deep, diwaniya, jakhour or farmhouse interior cleaning. Our professional male team visits your location; we agree the tasks and price before booking.',
     serviceGuideIntro:
       'A closer look at each service: explore the suggested scope before preparing your enquiry.',
     servicePageLink: 'Read the full service guide',
@@ -338,7 +338,7 @@ export const copy = {
       {
         question: 'Which cleaning services do you offer?',
         answer:
-          'We offer seven services: house cleaning, apartment cleaning, office cleaning, villa cleaning, sofa and carpet cleaning, deep cleaning and diwaniya cleaning. Explore the relevant service guide to learn what can be included.',
+          'We offer 11 cleaning services: house, apartment, office, villa, combined sofa and carpet, deep cleaning, diwaniya, sofa-only, carpet-only, jakhour and farmhouse interior cleaning. Explore the relevant service guide to learn what can be included.',
       },
       {
         question: 'How much does professional cleaning cost in Kuwait?',
@@ -550,7 +550,7 @@ export const copy = {
       {
         question: 'ما خدمات التنظيف التي تقدمونها؟',
         answer:
-          'نقدم سبع خدمات: تنظيف المنازل والشقق والمكاتب والفلل، وغسيل الكنب والسجاد، والتنظيف العميق، وتنظيف الديوانيات. اطلع على دليل الخدمة المناسبة لمعرفة نطاق العمل المقترح.',
+          'نقدم ١١ خدمة: تنظيف البيوت، والشقق، والمكاتب، والفلل، وغسيل الكنب والسجاد معاً، والتنظيف العميق، وتنظيف الديوانيات، وغسيل الكنب فقط، وتنظيف السجاد فقط، وتنظيف الجواخير، وتنظيف بيوت المزارع من الداخل. اطلع على دليل الخدمة المناسبة لمعرفة نطاق العمل المقترح.',
       },
       {
         question: 'كم سعر خدمات التنظيف في الكويت؟',
