@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useContext, useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Language } from '../data/content'
 import {
@@ -14,7 +14,8 @@ import {
 } from '../data/booking'
 import type { BookingErrors, BookingField } from '../data/booking'
 import { pushGtmEvent } from '../data/gtm'
-import { site } from '../data/site'
+import { whatsAppLink } from '../data/contact'
+import { ContactContext } from './ContactContext'
 import { Icon } from './Icon'
 
 export function BookingForm({
@@ -30,6 +31,7 @@ export function BookingForm({
 }) {
   const Heading = headingLevel === 3 ? 'h3' : 'h2'
   const t = bookingCopy[lang]
+  const contact = useContext(ContactContext)
   const id = useId()
   const [state, setState] = useState<'idle' | 'pending' | 'success' | 'error'>(
     'idle',
@@ -120,10 +122,10 @@ export function BookingForm({
     })
     pending.current = true
     setState('pending')
-    const whatsappUrl = site.whatsappNumber
-      ? `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(bookingWhatsAppMessage(data, lang))}`
-      : ''
-    setSubmittedWhatsAppUrl(whatsappUrl)
+    const whatsappUrl = contact.whatsappNumber
+      ? whatsAppLink(contact, bookingWhatsAppMessage(data, lang))
+      : undefined
+    setSubmittedWhatsAppUrl(whatsappUrl ?? '')
     controller.current = new AbortController()
     const timeout = window.setTimeout(() => controller.current?.abort(), 20000)
     try {
@@ -241,7 +243,7 @@ export function BookingForm({
           </label>
         </p>
         <p className="inquiry-required">{t.required}</p>
-        {site.whatsappNumber && (
+        {contact.whatsappNumber && (
           <p className="inquiry-note">{t.whatsappSubmitHint}</p>
         )}
         <fieldset className="inquiry-fields" disabled={state === 'pending'}>

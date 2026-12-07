@@ -1,16 +1,19 @@
-import { useRef, useState } from 'react'
+import { useContext, useRef, useState } from 'react'
 import { copy, services } from '../data/content'
 import type { Language } from '../data/content'
-import { site } from '../data/site'
+import { whatsAppLink } from '../data/contact'
 import { bookingCopy, bookingServices } from '../data/booking'
 import { apartmentService } from '../data/apartmentCleaning'
 import { propertyCleaningServices } from '../data/propertyCleaning'
 import { BookingForm } from './BookingForm'
 import { Icon } from './Icon'
 import { Eyebrow } from './SiteUI'
+import { ContactContext } from './ContactContext'
 
 const diwaniyaBooking = bookingServices.find((service) => service.id === 'diwaniya')!
 const diwaniyaChoice = { id: diwaniyaBooking.id, title: diwaniyaBooking }
+const carpetBooking = bookingServices.find((service) => service.id === 'carpet')!
+const carpetChoice = { id: carpetBooking.id, title: carpetBooking }
 
 export default function Booking({
   lang,
@@ -46,13 +49,17 @@ function WhatsAppEnquiry({
   initialService: string
 }) {
   const t = copy[lang]
+  const contact = useContext(ContactContext)
   const [serviceId, setServiceId] = useState(initialService)
   const [date, setDate] = useState('')
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
-  const choices =
-    initialService === apartmentService.id
-      ? [...services, apartmentService, diwaniyaChoice, ...propertyCleaningServices]
-      : [...services, diwaniyaChoice, ...propertyCleaningServices]
+  const choices = [
+    ...services,
+    ...(initialService === apartmentService.id ? [apartmentService] : []),
+    ...(initialService === carpetChoice.id ? [carpetChoice] : []),
+    diwaniyaChoice,
+    ...propertyCleaningServices,
+  ]
   const service = choices.find((item) => item.id === serviceId) ?? choices[0]
   const makeMessage = (id: string, selectedDate: string) => {
     const chosen = choices.find((item) => item.id === id) ?? choices[0]
@@ -62,7 +69,7 @@ function WhatsAppEnquiry({
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const today = new Date()
   const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
-  const number = site.whatsappNumber.replace(/\D/g, '')
+  const whatsappHref = whatsAppLink(contact, message)
   async function copyEnquiry() {
     try {
       await navigator.clipboard.writeText(message)
@@ -126,16 +133,16 @@ function WhatsAppEnquiry({
           setStatus('idle')
         }}
       />
-      {!number && (
+      {!whatsappHref && (
         <p className="booking-notice">
           <Icon name="clock" size={18} />
           {t.unavailable}
         </p>
       )}
-      {number ? (
+      {whatsappHref ? (
         <a
           className="button button-primary booking-action"
-          href={`https://wa.me/${number}?text=${encodeURIComponent(message)}`}
+          href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
         >

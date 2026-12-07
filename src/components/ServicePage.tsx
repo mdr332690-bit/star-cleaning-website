@@ -1,17 +1,17 @@
 import { pushGtmEvent } from '../data/gtm'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { apartmentCopy } from '../data/apartmentCleaning'
 import { specialistFaqs } from '../data/specialistFaqs'
 import { diwaniyaCopy, diwaniyaAdditionalFaqs } from '../data/diwaniyaCleaning'
 import { bookingCopy } from '../data/booking'
+import { serviceContact, whatsAppLink } from '../data/contact'
 import { copy } from '../data/content'
 import type { Language } from '../data/content'
 import { propertyBookLabel, propertyImageNote } from '../data/propertyCleaning'
 import { imageSrcSet, imageUrl, serviceHeroImage } from '../data/images'
 import { homePath, serviceImageFile, serviceLabels, servicePages, servicePath, sofaAdditionalFaqs } from '../data/servicePages'
 import type { ServicePageData } from '../data/servicePages'
-import { site } from '../data/site'
 import {
   Brand,
   HeaderBrand,
@@ -28,6 +28,7 @@ import { PromotionBanner } from './PromotionBanner'
 import { GoogleBusinessLinks } from './GoogleBusinessLinks'
 import { LocalEnquiryGuide } from './LocalEnquiryGuide'
 import { ApartmentCleaningDetails } from './ApartmentCleaningDetails'
+import { ContactContext } from './ContactContext'
 
 const apartmentRelatedServices = ['home', 'villa', 'deep', 'sofa-only', 'carpet']
 
@@ -38,7 +39,24 @@ export function ServicePage({
   lang: Language
   service: ServicePageData
 }) {
+  const contact = serviceContact(service.id)
+
+  return (
+    <ContactContext key={`${lang}:${service.id}`} value={contact}>
+      <ServicePageContent lang={lang} service={service} />
+    </ContactContext>
+  )
+}
+
+function ServicePageContent({
+  lang,
+  service,
+}: {
+  lang: Language
+  service: ServicePageData
+}) {
   const [bookingOpen, setBookingOpen] = useState(false)
+  const contact = useContext(ContactContext)
   const t = copy[lang]
   const labels = serviceLabels[lang]
   const home = homePath(lang)
@@ -53,9 +71,7 @@ export function ServicePage({
   const comparison = servicePages.find((item) => item.id === comparisonId)!
   const ctaLabel = property ? propertyBookLabel[lang] : quoteActions ? t.requestQuote : labels.enquiry
   const ctaIcon = quoteActions ? 'calendar-check' : 'whatsapp'
-  const whatsappHref = site.whatsappNumber
-    ? `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
-    : undefined
+  const whatsappHref = whatsAppLink(contact, whatsappMessage)
   const openBooking = () => setBookingOpen(true)
   const serviceActions = (
     <div className="apartment-actions">
@@ -335,7 +351,7 @@ export function ServicePage({
             <Link to={lang === 'ar' ? '/ar' : '/'} hash="about">
               {t.nav[1]}
             </Link>
-            <Link to={lang === 'ar' ? '/ar' : '/'} hash="contact">
+            <Link to={servicePath(lang, service.page.slug)} hash="contact">
               {t.nav[4]}
             </Link>
           </nav>
