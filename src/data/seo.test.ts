@@ -4,7 +4,7 @@ import robotsParser from 'robots-parser'
 import { describe, expect, it } from 'vitest'
 import { createSeoHead, pageStructuredData } from './seo'
 import { findServicePage, serviceImageFile, servicePages, servicePath } from './servicePages'
-import type { Language } from './content'
+import { copy, type Language } from './content'
 
 const origin = 'https://starcleaningkw.com'
 const pages = (['en', 'ar'] as const).flatMap((lang) => [
@@ -17,6 +17,28 @@ const pages = (['en', 'ar'] as const).flatMap((lang) => [
 ])
 
 describe('bilingual SEO contracts', () => {
+  it('lists all eleven services in both homepage FAQs', () => {
+    expect(servicePages).toHaveLength(11)
+    const en = copy.en.faqs.find(
+      (faq) => faq.question === 'Which cleaning services do you offer?',
+    )?.answer
+    const ar = copy.ar.faqs.find(
+      (faq) => faq.question === 'ما خدمات التنظيف التي تقدمونها؟',
+    )?.answer
+    expect(en).toContain('11 cleaning services')
+    expect(ar).toContain('١١ خدمة')
+    for (const term of [
+      'house', 'apartment', 'office', 'villa', 'combined sofa and carpet',
+      'deep cleaning', 'diwaniya', 'sofa-only', 'carpet-only', 'jakhour',
+      'farmhouse interior cleaning',
+    ]) expect(en).toContain(term)
+    for (const term of [
+      'البيوت', 'الشقق', 'المكاتب', 'الفلل', 'الكنب والسجاد معاً',
+      'التنظيف العميق', 'الديوانيات', 'الكنب فقط', 'السجاد فقط',
+      'الجواخير', 'بيوت المزارع من الداخل',
+    ]) expect(ar).toContain(term)
+  })
+
   it.each(pages)(
     'publishes one canonical and reciprocal language links for $path',
     ({ lang, service, path }) => {
