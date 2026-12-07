@@ -1,12 +1,13 @@
 import { pushGtmEvent } from '../data/gtm'
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import type { MouseEventHandler, ReactNode } from 'react'
 import { copy, promotionCopy } from '../data/content'
 import type { Language } from '../data/content'
-import { site } from '../data/site'
+import { whatsAppLink } from '../data/contact'
 import { trackPhoneClick } from '../data/googleAds'
 import { imageSrcSet, imageUrl } from '../data/images'
 import { Icon } from './Icon'
+import { ContactContext } from './ContactContext'
 
 
 export function OfferTicker({ lang }: { lang: Language }) {
@@ -48,7 +49,7 @@ export function ContactActions({
   onDark = false,
   className = '',
   onWhatsAppClick,
-  whatsappHref = `https://wa.me/${site.whatsappNumber}`,
+  whatsappHref,
 }: {
   lang: Language
   showNumber?: boolean
@@ -58,41 +59,46 @@ export function ContactActions({
   whatsappHref?: string
 }) {
   const t = copy[lang]
+  const contact = useContext(ContactContext)
+  const chatHref = whatsappHref ?? whatsAppLink(contact)
   return (
     <div className={`contact-actions ${className}`}>
       <a
         className={`button contact-action ${onDark ? 'button-cream' : 'button-outline'}`}
-        href={`tel:${site.phone}`}
+        href={`tel:${contact.phone}`}
         onClick={trackPhoneClick}
       >
         <Icon name="phone" size={19} />
         <span className="contact-action-label">
           <span>{t.callNow}</span>
-          {showNumber && <bdi dir="ltr">{site.phoneDisplay}</bdi>}
+          {showNumber && <bdi dir="ltr">{contact.phoneDisplay}</bdi>}
         </span>
       </a>
-      <a
-        className={`button contact-action ${onDark ? 'button-cream' : 'button-primary'}`}
-        href={whatsappHref}
-        onClick={onWhatsAppClick ?? ((event) => { if (event.isTrusted) pushGtmEvent('contact_click') })}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Icon name="whatsapp" size={19} />
-        {t.whatsapp}
-      </a>
+      {chatHref && (
+        <a
+          className={`button contact-action ${onDark ? 'button-cream' : 'button-primary'}`}
+          href={chatHref}
+          onClick={onWhatsAppClick ?? ((event) => { if (event.isTrusted) pushGtmEvent('contact_click') })}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="whatsapp" size={19} />
+          {t.whatsapp}
+        </a>
+      )}
     </div>
   )
 }
 
 export function ContactNumber() {
+  const contact = useContext(ContactContext)
   return (
     <a
       className="contact-number"
-      href={`tel:${site.phone}`}
+      href={`tel:${contact.phone}`}
       onClick={trackPhoneClick}
     >
-      <bdi dir="ltr">{site.phoneDisplay}</bdi>
+      <bdi dir="ltr">{contact.phoneDisplay}</bdi>
     </a>
   )
 }

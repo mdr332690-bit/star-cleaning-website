@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { StrictMode } from 'react'
 import { createMemoryHistory, RouterProvider } from '@tanstack/react-router'
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -17,6 +18,7 @@ import { site } from '../data/site'
 import { ContactActions, ContactNumber } from './SiteUI'
 import { apartmentCopy } from '../data/apartmentCleaning'
 import { propertyBookLabel, propertyCleaningServices } from '../data/propertyCleaning'
+import { expectedLandingContact } from '../test/landingContacts'
 
 const phoneConversion = [
   'event',
@@ -107,7 +109,7 @@ async function renderPage(path: string) {
     </StrictMode>,
   )
   await screen.findByRole('heading', { level: 1 })
-  return view
+  return { ...view, router }
 }
 
 describe('Homepage contact actions', () => {
@@ -186,7 +188,7 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       const chat = hero.getByRole('link', { name: labels.whatsapp })
       const url = new URL(chat.getAttribute('href')!)
       expect(url.origin).toBe('https://wa.me')
-      expect(url.pathname).toBe(`/${site.whatsappNumber}`)
+      expect(url.pathname).toBe('/96551465600')
       expect(url.searchParams.get('text')).toBe(
         apartmentCopy[lang].whatsappMessage,
       )
@@ -255,6 +257,7 @@ describe('Google Ads lead conversions with mocked browser services', () => {
     async ({ path, width }) => {
       vi.stubGlobal('innerWidth', width)
       const lang = path.startsWith('/ar') ? 'ar' : 'en'
+      const expected = expectedLandingContact(path)
       const { container } = await renderPage(path)
       const inline = container.querySelector<HTMLFormElement>('form')
       expect(window.gtag).not.toHaveBeenCalled()
@@ -270,7 +273,7 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       const expectedPhones = isApartment ? 2 : isDiwaniya ? 4 : isProperty ? 6 : 5
       expect(phones).toHaveLength(inline ? 6 : expectedPhones)
       for (const link of phones) {
-        expect(link.getAttribute('href')).toBe('tel:+96550258260')
+        expect(link.getAttribute('href')).toBe(`tel:${expected.phone}`)
         clickWithoutNavigation(link)
       }
       expect(vi.mocked(window.gtag!).mock.calls).toEqual(
@@ -281,7 +284,11 @@ describe('Google Ads lead conversions with mocked browser services', () => {
         'a[href^="https://wa.me/"]',
       )
       expect(whatsAppLinks.length).toBeGreaterThan(0)
-      for (const link of whatsAppLinks) clickWithoutNavigation(link)
+      for (const link of whatsAppLinks) {
+        expect(new URL(link.getAttribute('href')!).pathname).toBe(expected.whatsappPath)
+        clickWithoutNavigation(link)
+      }
+      expect(container.querySelector('.header-contact bdi')?.textContent).toBe(expected.display)
       expect(window.gtag).not.toHaveBeenCalled()
       expect(window.dataLayer).toEqual([])
 
@@ -319,16 +326,28 @@ describe('Google Ads lead conversions with mocked browser services', () => {
 
         fillAndSubmit(inline)
         await screen.findByText(bookingCopy[lang].successTitle)
+        expect(new URL(vi.mocked(window.open).mock.lastCall![0]!).pathname).toBe(expected.whatsappPath)
         expect(window.gtag).not.toHaveBeenCalled()
+      } else {
+        expect(container.querySelector(`footer a[href="${path}#contact"]`)).not.toBeNull()
       }
 
       fireEvent.click(bookingTrigger)
       const dialog = await screen.findByRole('dialog')
       const form = (await within(dialog).findByRole('form')) as HTMLFormElement
+      const draft = dialog.querySelector('.whatsapp-draft')!
+      const draftMessage = draft.querySelector('textarea')!
+      const draftLink = draft.querySelector('a.booking-action')!
+      const draftUrl = new URL(draftLink.getAttribute('href')!)
+      expect(draftUrl.pathname).toBe(expected.whatsappPath)
+      expect(draftUrl.searchParams.get('text')).toBe(draftMessage.value)
+      if (path.endsWith('/carpet-cleaning')) {
+        expect(draft.querySelector('select')?.value).toBe('carpet')
+        expect(draftMessage.value).toContain(lang === 'ar' ? 'تنظيف السجاد' : 'Carpet Cleaning')
+      }
       if (isDiwaniya) {
         expect(form.querySelector<HTMLSelectElement>('select[name="service"]')?.value)
           .toBe('Diwaniya Cleaning')
-        const draft = dialog.querySelector('.whatsapp-draft')!
         expect(draft.querySelector('select')?.value).toBe('diwaniya')
         expect(draft.querySelector('textarea')?.value).toContain(
           lang === 'ar' ? 'خدمة تنظيف الديوانيات' : 'in Diwaniya Cleaning.',
@@ -337,10 +356,13 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       expect(window.gtag).not.toHaveBeenCalled()
       fillAndSubmit(form)
       await within(dialog).findByText(bookingCopy[lang].successTitle)
+      const openedUrl = vi.mocked(window.open).mock.lastCall![0]!
+      expect(new URL(openedUrl).pathname).toBe(expected.whatsappPath)
       expect(window.gtag).not.toHaveBeenCalled()
 
       // Explicit follow-up links and UI rerenders must not create a lead.
-      const followUp = dialog.querySelector('a[href^="https://wa.me/"]')!
+      const followUp = dialog.querySelector('.inquiry-success a[href^="https://wa.me/"]')!
+      expect(followUp.getAttribute('href')).toBe(openedUrl)
       clickWithoutNavigation(followUp)
       fireEvent.click(
         within(dialog).getByRole('button', { name: bookingCopy[lang].another }),
@@ -348,6 +370,31 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       expect(window.gtag).not.toHaveBeenCalled()
     },
   )
+
+  it.each(['en', 'ar'] as const)('switches recipients across client navigation in %s', async (lang) => {
+    const prefix = lang === 'ar' ? '/ar' : ''
+    const route = `${prefix}/services/$service` as const
+    const start = `${prefix}/services/sofa-cleaning`
+    const { router, container } = await renderPage(start)
+    fireEvent.click(container.querySelector('.header-book')!)
+    await within(await screen.findByRole('dialog')).findByRole('form')
+
+    for (const service of ['house-cleaning', 'farmhouse-cleaning', 'sofa-cleaning']) {
+      await act(() => router.navigate({ to: route, params: { service } }))
+      const expected = expectedLandingContact(`${prefix}/services/${service}`)
+      expect(container.querySelector('.header-contact a[href^="tel:"]')?.getAttribute('href')).toBe(`tel:${expected.phone}`)
+      expect(screen.queryByRole('dialog')).toBeNull()
+      fireEvent.click(container.querySelector('.header-book')!)
+      const dialog = await screen.findByRole('dialog')
+      await within(dialog).findByRole('form')
+      const link = dialog.querySelector('.whatsapp-draft a.booking-action')!
+      expect(new URL(link.getAttribute('href')!).pathname).toBe(expected.whatsappPath)
+    }
+
+    await act(() => router.navigate({ to: lang === 'ar' ? '/ar' : '/' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(container.querySelector('.header-contact a[href^="tel:"]')?.getAttribute('href')).toBe('tel:+96550258260')
+  })
 
   it.each(['missing', 'throwing'])(
     'keeps telephone links usable when the Google tag is %s',

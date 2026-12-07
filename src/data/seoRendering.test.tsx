@@ -14,6 +14,7 @@ import { homeHeroImage, serviceHeroImage } from './images'
 import { apartmentCopy, apartmentService } from './apartmentCleaning'
 import { propertyCleaningServices } from './propertyCleaning'
 import { notFoundCopy } from '../components/NotFoundPage'
+import { expectedLandingContact } from '../test/landingContacts'
 
 const priorityServiceLinks = [
   ['/services/sofa-carpet-cleaning', '/services/apartment-cleaning'],
@@ -128,14 +129,22 @@ describe('search-engine-visible route output', () => {
     expect(head).toContain(`property="og:url" content="${origin}${path}"`)
     expect(head).toContain('name="twitter:card" content="summary_large_image"')
     expect([...html.matchAll(/<h1\b/g)]).toHaveLength(1)
-    expect(html).toContain('href="tel:+96550258260"')
-    expect(html).toContain('href="https://wa.me/96550258260"')
+    const expected = expectedLandingContact(path)
+    const calls = [...html.matchAll(/href="tel:([^"\s]+)"/g)].map(([, phone]) => phone)
+    const chats = [...html.matchAll(/href="(https:\/\/wa\.me\/[^"\s]+)"/g)]
+      .map(([, url]) => new URL(url).pathname)
+    expect([...new Set(calls)]).toEqual([expected.phone])
+    expect([...new Set(chats)]).toEqual([expected.whatsappPath])
     expect(html).not.toContain('<video')
     const schema = head.match(
       /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
     )?.[1]
     expect(schema).toBeTruthy()
-    expect(() => JSON.parse(schema!)).not.toThrow()
+    const organization = JSON.parse(schema!)['@graph'].find(
+      (node: { '@type': string }) => node['@type'] === 'Organization',
+    )
+    expect(organization.telephone).toBe('+96550258260')
+    expect(organization.contactPoint.telephone).toBe('+96550258260')
   })
 
   it.each(paths)('renders localized alt text on %s', (path) => {
@@ -492,8 +501,9 @@ describe('search-engine-visible route output', () => {
             'name="form-name" value="star-cleaning-booking"',
           )
         }
-        expect(html).toContain('href="tel:+96550258260"')
-        expect(html).toContain('href="https://wa.me/96550258260"')
+        const expected = expectedLandingContact(path)
+        expect(html).toContain(`href="tel:${expected.phone}"`)
+        expect(html).toContain(`href="https://wa.me${expected.whatsappPath}"`)
         expect(html).not.toContain('"aggregateRating"')
         expect(html).not.toContain('3nkpHdm3U7cpacnU8')
       } finally {
@@ -627,7 +637,7 @@ describe('search-engine-visible route output', () => {
       expect(links).toHaveLength(2)
       for (const [, href] of links) {
         const url = new URL(href)
-        expect(url.pathname).toBe('/' + site.whatsappNumber)
+        expect(url.pathname).toBe('/96555305700')
         expect(url.searchParams.get('text')).toBe(lang === 'ar'
           ? 'مرحباً ستار كلينينج الكويت، أود الحصول على عرض سعر لتنظيف الديوانية.'
           : 'Hello Star Cleaning Kuwait, I’d like a quote for diwaniya cleaning.')
