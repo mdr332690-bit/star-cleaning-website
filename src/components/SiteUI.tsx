@@ -10,6 +10,20 @@ import { Icon } from './Icon'
 import { ContactContext } from './ContactContext'
 
 
+export function CopyrightYear() {
+  const year = String(new Date().getFullYear())
+  const yearElement = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    // A prerendered footer can outlive the year in which it was built.
+    if (yearElement.current && yearElement.current.textContent !== year) {
+      yearElement.current.textContent = year
+    }
+  }, [year])
+
+  return <span ref={yearElement} suppressHydrationWarning>{year}</span>
+}
+
 export function OfferTicker({ lang }: { lang: Language }) {
   const [paused, setPaused] = useState(false)
   const offer = promotionCopy[lang]
