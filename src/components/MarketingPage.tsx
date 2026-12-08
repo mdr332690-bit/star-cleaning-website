@@ -23,6 +23,7 @@ import {
   Modal,
   ContactActions,
   ContactNumber,
+  CopyrightYear,
 } from './SiteUI'
 import { LazyBooking } from './LazyBooking'
 import { homeHeroImage, imageUrl as cdn, imageSrcSet } from '../data/images'
@@ -896,7 +897,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
           </div>
           <div className="footer-bottom">
             <span>
-              © {new Date().getFullYear()} {t.copyright}
+              © <CopyrightYear /> {t.copyright}
             </span>
             <span>{t.mediaNote}</span>
             <a href="#home">

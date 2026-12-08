@@ -4,7 +4,7 @@ import {
   createRootRoute,
   useRouterState,
 } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NotFoundPage, notFoundCopy } from '../components/NotFoundPage'
 import { languageFromPath } from '../data/servicePages'
 import { isPrivateReviewSurface } from '../data/reviews'
@@ -109,7 +109,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             dangerouslySetInnerHTML={{
               __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.fetchPriority='low';j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PL9T5ZPM');`,
             }}
@@ -132,28 +132,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             />
           </noscript>
         )}
-        {children}
-        {allowTracking && <CookiePreferences isArabic={isArabic} />}
+        {allowTracking ? (
+          <CookiePreferences isArabic={isArabic}>{children}</CookiePreferences>
+        ) : children}
         <Scripts />
       </body>
     </html>
   )
 }
 
-function CookiePreferences({ isArabic }: { isArabic: boolean }) {
-  const [ready, setReady] = useState(false)
-  // Render the first-visit notice with the server HTML instead of inserting it
-  // after hydration. The head script hides it early for returning visitors.
-  const [open, setOpen] = useState(true)
+function CookiePreferences({ children, isArabic }: {
+  children: React.ReactNode
+  isArabic: boolean
+}) {
+  // The head script hides the initial notice when a preference is saved.
+  // Opening settings explicitly bypasses that first-visit visibility rule.
+  const [open, setOpen] = useState<boolean | null>(null)
+  const notice = useRef<HTMLDivElement>(null)
+  const settingsButton = useRef<HTMLButtonElement>(null)
+
   useEffect(() => {
-    try {
-      const choice = localStorage.getItem('star-consent-v1')
-      setOpen(choice !== 'accepted' && choice !== 'rejected')
-    } catch {
-      setOpen(true)
-    }
-    setReady(true)
-  }, [])
+    if (open === true) notice.current?.focus({ preventScroll: true })
+  }, [open])
+
   function choose(accepted: boolean) {
     const state = accepted ? 'granted' : 'denied'
     // Use the existing Google command queue without changing its event-only TS type.
@@ -172,20 +173,19 @@ function CookiePreferences({ isArabic }: { isArabic: boolean }) {
       // Choice still applies for the current document.
     }
     setOpen(false)
+    if (open === true) settingsButton.current?.focus({ preventScroll: true })
   }
   // Keep the Arabic notice readable on the first paint with a device font.
   // A late Arabic webfont swap can repaint this fixed panel as the LCP element.
   const noticeFont = isArabic ? 'Tahoma, Arial, sans-serif' : undefined
   const buttonStyle = { padding: '10px 16px', border: '1px solid #173e32', borderRadius: 8, background: '#fff', color: '#173e32', cursor: 'pointer' }
   return (
-    <section aria-label={isArabic ? 'تفضيلات ملفات تعريف الارتباط' : 'Cookie preferences'}
-      style={{ padding: '12px 16px 24px', textAlign: 'center', background: '#fff', color: '#173e32' }}>
-      <button type="button" style={buttonStyle} onClick={() => setOpen(true)}>
-        {isArabic ? 'إعدادات ملفات تعريف الارتباط' : 'Cookie settings'}
-      </button>
-      {open && (
-        <div role="region" data-cookie-initial={!ready ? '' : undefined} aria-label={isArabic ? 'خيارات الخصوصية' : 'Privacy choices'}
-          style={{ position: 'fixed', bottom: 'var(--cookie-panel-offset, 90px)', insetInlineStart: 12, insetInlineEnd: 'var(--cookie-panel-inline-end, 12px)', maxWidth: 440, margin: '0 auto', zIndex: 10000, padding: 16, border: '1px solid #173e32', borderRadius: 12, background: '#fff', color: '#173e32', boxShadow: '0 4px 24px #0003', fontFamily: noticeFont }}>
+    <>
+      {/* Send the fixed first-visit notice before the marketing content so it
+          can paint with the first frame even on long server-rendered pages. */}
+      {open !== false && (
+        <div ref={notice} tabIndex={-1} role="region" data-cookie-initial={open === null ? '' : undefined} aria-label={isArabic ? 'خيارات الخصوصية' : 'Privacy choices'}
+          style={{ position: 'fixed', bottom: 'var(--cookie-panel-offset, 90px)', insetInlineStart: 12, insetInlineEnd: 'var(--cookie-panel-inline-end, 12px)', maxWidth: 440, margin: '0 auto', zIndex: 10000, padding: 16, border: '1px solid #173e32', borderRadius: 12, background: '#fff', color: '#173e32', boxShadow: '0 4px 24px #0003', fontFamily: noticeFont, textAlign: 'center' }}>
           <strong>{isArabic ? 'تفضيلات الخصوصية' : 'Privacy preferences'}</strong>
           <p style={isArabic ? { margin: 0, lineHeight: 1.6 } : undefined}>{isArabic ? 'نستخدم ملفات ارتباط اختيارية لتحليل استخدام الموقع وقياس أداء الإعلانات. يمكنك قبولها أو رفضها والحجز والاتصال في الحالتين.' : 'We use optional cookies to understand how the website is used and measure advertising performance. You can accept or reject them. Your choice does not affect booking or contacting us.'}</p>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -194,6 +194,15 @@ function CookiePreferences({ isArabic }: { isArabic: boolean }) {
           </div>
         </div>
       )}
-    </section>
+      {children}
+      <section
+        aria-label={isArabic ? 'تفضيلات ملفات تعريف الارتباط' : 'Cookie preferences'}
+        style={{ padding: '12px 16px 24px', textAlign: 'center', background: '#fff', color: '#173e32' }}
+      >
+        <button ref={settingsButton} type="button" style={buttonStyle} onClick={() => setOpen(true)}>
+          {isArabic ? 'إعدادات ملفات تعريف الارتباط' : 'Cookie settings'}
+        </button>
+      </section>
+    </>
   )
 }

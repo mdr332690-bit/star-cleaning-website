@@ -20,6 +20,7 @@ import {
   Modal,
   ContactActions,
   ContactNumber,
+  CopyrightYear,
 } from './SiteUI'
 import { LazyBooking } from './LazyBooking'
 import { Icon } from './Icon'
@@ -362,7 +363,7 @@ function ServicePageContent({
         </div>
         <div className="container footer-bottom">
           <span>
-            © {new Date().getFullYear()} {t.copyright}
+            © <CopyrightYear /> {t.copyright}
           </span>
           <span>{imageNote}</span>
         </div>

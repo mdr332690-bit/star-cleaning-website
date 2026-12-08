@@ -70,8 +70,9 @@ describe('search-engine-visible route output', () => {
 
   it.each(['/', '/ar', '/ar/services/jakhour-cleaning'])('renders the first-visit cookie notice in initial HTML on %s', (path) => {
     const html = pages.get(path)!
-    const panel = html.match(/<div role="region" data-cookie-initial=""[^>]*>[\s\S]*?<\/div><\/div>/)?.[0]
+    const panel = html.match(/<div(?=[^>]* role="region")(?=[^>]* data-cookie-initial="")[^>]*>[\s\S]*?<\/div><\/div>/)?.[0]
     expect(panel).toBeDefined()
+    expect(html.indexOf(panel!)).toBeLessThan(html.indexOf('<main'))
     const isArabic = path.startsWith('/ar')
     expect(panel).toContain(isArabic ? 'رفض' : 'Reject')
     expect(panel).toContain(isArabic ? 'قبول' : 'Accept')
