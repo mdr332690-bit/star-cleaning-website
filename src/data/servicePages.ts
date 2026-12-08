@@ -101,18 +101,18 @@ export const servicePageCopy = {
   },
   villa: {
     slug: 'villa-cleaning',
-    heading: { en: 'Villa Cleaning in Kuwait', ar: 'تنظيف الفلل في الكويت' },
+    heading: { en: 'Villa Cleaning in Kuwait', ar: 'تنظيف الفلل والقسائم في الكويت' },
     title: {
       en: 'Villa Cleaning in Kuwait | Star Cleaning',
-      ar: 'تنظيف الفلل في الكويت | ستار كلينينج',
+      ar: 'تنظيف الفلل والقسائم بالكويت | ستار كلينينج',
     },
     description: {
       en: 'Professional villa cleaning across Kuwait for rooms, staircases, living areas and interior floors. Request a floor-by-floor cleaning quote.',
-      ar: 'شركة تنظيف فلل بالكويت للعناية بالغرف والسلالم والأرضيات الداخلية والصالات حسب الاتفاق. اطلب عرض سعر يناسب مساحة الفيلا عبر واتساب.',
+      ar: 'شركة تنظيف فلل وقسائم بالكويت بفريق رجالي محترف. تنظيف الغرف والصالات والسلالم والأرضيات حسب الاتفاق. اطلب عرض سعر عبر واتساب.',
     },
     intro: {
       en: 'Star Cleaning offers professional villa cleaning across Kuwait for larger homes, with a mobile male cleaning team. Plan the work floor by floor: bedrooms, family living rooms, guest areas, stairs and accessible interior surfaces. Whether you want to refresh selected rooms or discuss a deep clean, we agree your priorities, access arrangements and quote before booking.',
-      ar: 'تقدم ستار كلينينج خدمة تنظيف الفلل في الكويت بفريق تنظيف رجالي محترف يصل إلى موقعك. نناقش خطة تنظيف تناسب الفيلا طابقاً بطابق، من غرف النوم وصالات العائلة ومناطق استقبال الضيوف إلى السلالم والأرضيات والأسطح الداخلية المتاحة. سواء كنت ترغب في تنظيف غرف محددة أو تنظيف عميق، نتفق معك على الأولويات وترتيبات الدخول وعرض السعر قبل الحجز.',
+      ar: 'تقدم ستار كلينينج خدمة تنظيف الفلل والقسائم السكنية في الكويت بفريق تنظيف رجالي محترف يصل إلى موقعك. نناقش خطة تنظيف تناسب الفيلا طابقاً بطابق، من غرف النوم وصالات العائلة ومناطق استقبال الضيوف إلى السلالم والأرضيات والأسطح الداخلية المتاحة. سواء كنت ترغب في تنظيف غرف محددة أو تنظيف عميق، نتفق معك على الأولويات وترتيبات الدخول وعرض السعر قبل الحجز.',
     },
     planningTitle: {
       en: 'Villa cleaning prices and floor-by-floor planning',
@@ -137,11 +137,11 @@ export const servicePageCopy = {
     },
     question: {
       en: 'How much does villa cleaning cost in Kuwait?',
-      ar: 'كم سعر تنظيف الفلل في الكويت؟',
+      ar: 'كم سعر تنظيف الفلل والقسائم في الكويت؟',
     },
     answer: {
       en: 'Villa cleaning prices depend on the number of floors, room count, property condition and agreed work. Share photos and the areas that need attention to receive a tailored quote and confirm availability before booking.',
-      ar: 'يعتمد سعر تنظيف الفيلا على عدد الطوابق والغرف وحالة المكان ونطاق العمل. أرسل الصور وحدد الأماكن المطلوبة للحصول على عرض سعر يناسب الفيلا، وتأكد من توافر الموعد قبل الحجز.',
+      ar: 'يعتمد سعر تنظيف الفيلا أو القسيمة السكنية على عدد الطوابق والغرف وحالة المكان ونطاق العمل. أرسل الصور وحدد الأماكن المطلوبة للحصول على عرض سعر يناسب الفيلا، وتأكد من توافر الموعد قبل الحجز.',
     },
   },
   sofa: {
