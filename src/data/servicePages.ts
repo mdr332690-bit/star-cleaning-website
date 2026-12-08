@@ -152,23 +152,23 @@ export const servicePageCopy = {
     },
     title: {
       en: 'Sofa & Carpet Cleaning in Kuwait | Star Cleaning',
-      ar: 'غسيل الكنب وتنظيف السجاد بالكويت | ستار كلينينج',
+      ar: 'غسيل كنبات وسجاد بالكويت | ستار كلينينج',
     },
     description: {
       en: 'On-site sofa and carpet cleaning in Kuwait for fabric sofas, cushions, rugs and fitted carpets. Send photos on WhatsApp for a quote.',
-      ar: 'غسيل الكنب وتنظيف السجاد والموكيت في موقعك بالكويت. أرسل نوع القماش وحجم القطع وصورها عبر واتساب لطلب عرض سعر.',
+      ar: 'شركة غسيل كنبات وتنظيف سجاد بالكويت بفريق رجالي محترف يصل إلى منزلك. اطلب تنظيف الكنب والزوالي والموكيت وعرض سعر عبر واتساب.',
     },
     intro: {
       en: 'Star Cleaning provides on-site sofa, carpet and upholstery cleaning across Kuwait for homes, apartments, villas and diwaniyas. Our professional male cleaning team can discuss cleaning fabric sofas, upholstered seats, cushions, rugs and fitted carpets. Tell us about dust, spills or stains and any delicate materials so we can agree on a suitable cleaning approach before your visit.',
-      ar: 'تقدم ستار كلينينج خدمة غسيل وتنظيف الكنب والسجاد في المنزل وفي موقعك بجميع مناطق الكويت. يمكنك طلب تنظيف الكنبات والمقاعد المنجدة والوسائد والسجاد والموكيت في الشقق والفلل والديوانيات. يعمل فريقنا الرجالي المتخصص على تقديم خدمة تنظيف احترافية وفق نطاق العمل المتفق عليه. أخبرنا بنوع القماش وحالته والبقع الموجودة لنناقش طريقة التنظيف المناسبة للخامة.',
+      ar: 'إذا كنت تبحث عن شركة غسيل كنبات وتنظيف سجاد بالكويت، تقدم ستار كلينينج خدمة متنقلة في منزلك بجميع مناطق الكويت. يمكنك الاستفسار عن غسيل القنفات والزوالي والموكيت في زيارة واحدة حسب نطاق العمل المتفق عليه. يمكنك طلب تنظيف الكنبات والمقاعد المنجدة والوسائد والسجاد والموكيت في الشقق والفلل والديوانيات. يعمل فريقنا الرجالي المتخصص على تقديم خدمة تنظيف احترافية وفق نطاق العمل المتفق عليه. أخبرنا بنوع القماش وحالته والبقع الموجودة لنناقش طريقة التنظيف المناسبة للخامة.',
     },
     planningTitle: {
       en: 'Sofa and carpet cleaning prices and booking',
       ar: 'أسعار غسيل الكنب والسجاد وطريقة الحجز',
     },
     planning: {
-      en: 'For a quote, send us photos on WhatsApp with your area, the number of sofa seats or approximate carpet dimensions, and the condition of the fabric. Pricing depends on the size, material and agreed scope, and a minimum visit fee applies. Confirm the quotation and availability before booking. Ask about visits in Salmiya, Hawally, Farwaniya, Kuwait City and other areas across Kuwait.',
-      ar: 'لمعرفة سعر غسيل الكنبات أو تنظيف السجاد، أرسل صور القطع عبر واتساب مع اسم المنطقة وعدد مقاعد الكنب أو المقاسات التقريبية للسجاد وحالة القماش. يعتمد عرض السعر على الحجم والخامة ونطاق العمل، ويطبق حد أدنى لرسوم الزيارة. يتم الاتفاق على السعر والتوافر قبل الحجز. نستقبل طلبات الخدمة في السالمية وحولي والفروانية ومدينة الكويت وبقية مناطق الكويت.',
+      en: 'For a quote, send us photos on WhatsApp with your area, the number of sofa seats or approximate carpet dimensions, and the condition of the fabric. Pricing depends on the size, material and agreed scope, and a minimum visit fee applies. Confirm the quotation and availability before booking. If you want sofa and carpet cleaning in one visit, include photos and sizes of both in the same enquiry. Ask about visits in Salmiya, Hawally, Farwaniya, Jabriya, Sabah Al Salem, Kuwait City and other areas across Kuwait.',
+      ar: 'لمعرفة سعر غسيل الكنبات أو تنظيف السجاد، أرسل صور القطع عبر واتساب مع اسم المنطقة وعدد مقاعد الكنب أو المقاسات التقريبية للسجاد وحالة القماش. يعتمد عرض السعر على الحجم والخامة ونطاق العمل، ويطبق حد أدنى لرسوم الزيارة. يتم الاتفاق على السعر والتوافر قبل الحجز. إذا كنت ترغب في غسيل الكنبات والزوالي في زيارة واحدة، أرسل صور ومقاسات جميع القطع ضمن الطلب نفسه. نستقبل طلبات الخدمة في السالمية وحولي والفروانية والجابرية وصباح السالم ومدينة الكويت وبقية مناطق الكويت.',
     },
     careTitle: {
       en: 'Upholstery care, stains and drying time',
