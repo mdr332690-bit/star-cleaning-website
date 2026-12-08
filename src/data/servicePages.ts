@@ -200,12 +200,12 @@ export const servicePageCopy = {
       ar: 'تنظيف عميق في الكويت | ستار كلينينج',
     },
     description: {
-      en: 'Deep cleaning in Kuwait for homes and workplaces needing extra attention to corners, edges, floors and high-use areas. Request a WhatsApp quote.',
-      ar: 'تنظيف عميق للمنازل والمكاتب في الكويت، مع عناية إضافية بالحواف والزوايا والأسطح كثيرة الاستخدام والأرضيات حسب الاتفاق. اطلب عرض سعر.',
+      en: 'Deep cleaning in Kuwait for homes, kitchens and workplaces. Ask about stove surface cleaning, floors and detailed care. Request a WhatsApp quote.',
+      ar: 'تنظيف عميق للمنازل والمطابخ والمكاتب بالكويت. اطلب تنظيف أسطح الطبخ والغاز والأرضيات والزوايا حسب الاتفاق مع فريق رجالي محترف.',
     },
     intro: {
-      en: 'Star Cleaning provides professional deep cleaning across Kuwait with a mobile male cleaning team. This service is designed for homes and workplaces that need more attention than a routine clean, including accessible edges, corners, floor areas and frequently used surfaces. Tell us which rooms need detailed care and we will discuss a practical cleaning checklist, quote and availability before booking.',
-      ar: 'تقدم ستار كلينينج خدمة التنظيف العميق في جميع مناطق الكويت بفريق تنظيف رجالي محترف يصل إلى موقعك. تناسب هذه الخدمة المنازل والمكاتب التي تحتاج إلى عناية تتجاوز التنظيف المعتاد، وتشمل حسب الاتفاق الحواف والزوايا والأرضيات والأسطح المتاحة وكثيرة الاستخدام. حدد الغرف والأماكن التي تحتاج إلى تنظيف شامل لنناقش قائمة المهام والسعر والموعد قبل الحجز.',
+      en: 'Star Cleaning provides professional deep cleaning across Kuwait with a mobile male cleaning team. This service is designed for homes and workplaces that need more attention than a routine clean, including accessible edges, corners, floor areas and frequently used surfaces. For kitchen cleaning, ask about accessible worktops, sinks, exterior cabinet surfaces and the accessible exterior of your stove or hob. Tell us which rooms need detailed care and we will discuss a practical cleaning checklist, quote and availability before booking.',
+      ar: 'تقدم ستار كلينينج خدمة التنظيف العميق في جميع مناطق الكويت بفريق تنظيف رجالي محترف يصل إلى موقعك. تناسب هذه الخدمة المنازل والمكاتب التي تحتاج إلى عناية تتجاوز التنظيف المعتاد، وتشمل حسب الاتفاق الحواف والزوايا والأرضيات والأسطح المتاحة وكثيرة الاستخدام. إذا كنت تحتاج إلى تنظيف المطبخ أو غسيل المطابخ أو تنظيف الطباخ والغاز، أخبرنا بالأسطح المطلوبة، مثل أسطح التحضير والحوض وواجهات الخزائن والأجزاء الخارجية المتاحة من الطباخ. نتفق على قائمة المهام والسعر والموعد قبل الحجز.',
     },
     planningTitle: {
       en: 'Deep cleaning prices and what to include',
@@ -216,12 +216,12 @@ export const servicePageCopy = {
       ar: 'أرسل عبر واتساب اسم المنطقة ومساحة المكان وعدد الغرف والصور والأسطح التي تحتاج إلى عناية إضافية. اذكر إن كان المكان مفروشاً وأي قيود على الوصول. استفسر عن غسيل الكنب أو السجاد إذا كنت بحاجة إليهما. يعتمد السعر على المساحة والحالة والمهام المتفق عليها. نستقبل الطلبات في جميع محافظات الكويت الست.',
     },
     careTitle: {
-      en: 'A practical deep cleaning checklist',
-      ar: 'قائمة عملية للتنظيف العميق',
+      en: 'A practical deep cleaning checklist for kitchens and other rooms',
+      ar: 'قائمة عملية للتنظيف العميق وتنظيف المطابخ',
     },
     care: {
-      en: 'Identify reachable corners, edges, floor areas around furniture, frequently touched surfaces and kitchen or bathroom areas needing extra care. Share floor and surface materials so suitable care can be discussed. Explain any access limitations and items that should not be moved. Confirm the exact tasks in your quote; deep cleaning does not automatically include every specialist treatment or inaccessible area.',
-      ar: 'حدد الزوايا والحواف المتاحة والأرضيات حول الأثاث والأسطح كثيرة اللمس وأماكن المطبخ أو الحمام التي تحتاج إلى عناية إضافية. شاركنا نوع خامة الأرضيات والأسطح لمناقشة طريقة العناية المناسبة. وضح قيود الوصول والأغراض التي لا ينبغي تحريكها. أكد المهام في عرض السعر؛ التنظيف العميق لا يشمل تلقائياً كل المعالجات المتخصصة أو الأماكن التي يتعذر الوصول إليها.',
+      en: 'Identify reachable corners, edges, floor areas around furniture, frequently touched surfaces and kitchen or bathroom areas needing extra care. For stove cleaning, share photos of the appliance and explain which cool, accessible exterior surfaces need attention. Any grease removal is subject to the surface condition and agreed scope; appliance dismantling, gas connections and repairs are not included. Share floor and surface materials so suitable care can be discussed. Explain any access limitations and items that should not be moved. Confirm the exact tasks in your quote; deep cleaning does not automatically include every specialist treatment or inaccessible area.',
+      ar: 'حدد الزوايا والحواف المتاحة والأرضيات حول الأثاث والأسطح كثيرة اللمس وأماكن المطبخ أو الحمام التي تحتاج إلى عناية إضافية. عند طلب تنظيف الطباخ أو تنظيف البوتاجاز، أرسل صور الجهاز وحدد الأسطح الخارجية الباردة والمتاحة التي تحتاج إلى تنظيف. تُناقش إزالة الدهون حسب حالة السطح ونطاق العمل المتفق عليه؛ لا تشمل الخدمة فك الأجهزة أو أعمال توصيل الغاز أو الإصلاح. شاركنا نوع خامة الأرضيات والأسطح لمناقشة طريقة العناية المناسبة. وضح قيود الوصول والأغراض التي لا ينبغي تحريكها. أكد المهام في عرض السعر؛ التنظيف العميق لا يشمل تلقائياً كل المعالجات المتخصصة أو الأماكن التي يتعذر الوصول إليها.',
     },
     compareId: 'home',
     compareIntro: {
