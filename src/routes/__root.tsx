@@ -4,7 +4,7 @@ import {
   createRootRoute,
   useRouterState,
 } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { NotFoundPage, notFoundCopy } from '../components/NotFoundPage'
 import { languageFromPath } from '../data/servicePages'
 import { isPrivateReviewSurface } from '../data/reviews'
@@ -109,7 +109,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             dangerouslySetInnerHTML={{
               __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.fetchPriority='low';j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PL9T5ZPM');`,
             }}
@@ -141,19 +141,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 
 function CookiePreferences({ isArabic }: { isArabic: boolean }) {
-  const [ready, setReady] = useState(false)
-  // Render the first-visit notice with the server HTML instead of inserting it
-  // after hydration. The head script hides it early for returning visitors.
-  const [open, setOpen] = useState(true)
-  useEffect(() => {
-    try {
-      const choice = localStorage.getItem('star-consent-v1')
-      setOpen(choice !== 'accepted' && choice !== 'rejected')
-    } catch {
-      setOpen(true)
-    }
-    setReady(true)
-  }, [])
+  // The head script hides the initial notice when a preference is saved.
+  // Opening settings explicitly bypasses that first-visit visibility rule.
+  const [open, setOpen] = useState<boolean | null>(null)
   function choose(accepted: boolean) {
     const state = accepted ? 'granted' : 'denied'
     // Use the existing Google command queue without changing its event-only TS type.
@@ -183,8 +173,8 @@ function CookiePreferences({ isArabic }: { isArabic: boolean }) {
       <button type="button" style={buttonStyle} onClick={() => setOpen(true)}>
         {isArabic ? 'إعدادات ملفات تعريف الارتباط' : 'Cookie settings'}
       </button>
-      {open && (
-        <div role="region" data-cookie-initial={!ready ? '' : undefined} aria-label={isArabic ? 'خيارات الخصوصية' : 'Privacy choices'}
+      {open !== false && (
+        <div role="region" data-cookie-initial={open === null ? '' : undefined} aria-label={isArabic ? 'خيارات الخصوصية' : 'Privacy choices'}
           style={{ position: 'fixed', bottom: 'var(--cookie-panel-offset, 90px)', insetInlineStart: 12, insetInlineEnd: 'var(--cookie-panel-inline-end, 12px)', maxWidth: 440, margin: '0 auto', zIndex: 10000, padding: 16, border: '1px solid #173e32', borderRadius: 12, background: '#fff', color: '#173e32', boxShadow: '0 4px 24px #0003', fontFamily: noticeFont }}>
           <strong>{isArabic ? 'تفضيلات الخصوصية' : 'Privacy preferences'}</strong>
           <p style={isArabic ? { margin: 0, lineHeight: 1.6 } : undefined}>{isArabic ? 'نستخدم ملفات ارتباط اختيارية لتحليل استخدام الموقع وقياس أداء الإعلانات. يمكنك قبولها أو رفضها والحجز والاتصال في الحالتين.' : 'We use optional cookies to understand how the website is used and measure advertising performance. You can accept or reject them. Your choice does not affect booking or contacting us.'}</p>

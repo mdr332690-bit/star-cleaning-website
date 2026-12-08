@@ -1,4 +1,4 @@
-@import 'tailwindcss' source('../');
+@import 'tailwindcss' source('./');
 @import './fonts.css';
 @import './styles/service-areas.css';
 @import './styles/apartment-cleaning.css';

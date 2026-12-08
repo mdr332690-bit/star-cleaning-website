@@ -1,4 +1,5 @@
 import type { Language } from '../data/content'
+import { imageSrcSet, imageUrl } from '../data/images'
 
 const cards = [
   {
@@ -39,7 +40,19 @@ export function ServiceMosaic({ lang }: { lang: Language }) {
           key={area}
           dir={lang === 'ar' ? 'rtl' : 'ltr'}
         >
-          <img src={`/img/mosaic-${area}.webp`} alt={alt[lang]} loading="lazy" decoding="async" />
+          <img
+            src={imageUrl(`mosaic-${area}.webp`, area === 'house' ? 720 : 420)}
+            srcSet={imageSrcSet(
+              `mosaic-${area}.webp`,
+              area === 'house' ? [360, 560, 720, 960, 1440] : [200, 320, 420, 560, 720],
+            )}
+            sizes={area === 'house'
+              ? '(max-width: 760px) calc(100vw - 48px), (max-width: 980px) calc(100vw - 64px), 894px'
+              : '(max-width: 760px) calc((100vw - 60px) / 2), (max-width: 980px) 50vw, 498px'}
+            alt={alt[lang]}
+            loading="lazy"
+            decoding="async"
+          />
           <span className="service-mosaic-label">{label[lang]}</span>
         </li>
       ))}

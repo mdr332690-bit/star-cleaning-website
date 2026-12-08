@@ -69,7 +69,7 @@ describe("global Google Ads installation", () => {
       const html = await renderPage("/");
       const previousEvent = { event: "before-tag" };
       const dataLayer: unknown[] = hasExistingQueue ? [previousEvent] : [];
-      const insertedScripts: Array<{ src?: string; async?: boolean }> = [];
+      const insertedScripts: Array<{ src?: string; async?: boolean; fetchPriority?: string }> = [];
       let queueAtInsertion: unknown[] = [];
       const firstScript = {
         parentNode: {
@@ -164,7 +164,7 @@ describe("global Google Ads installation", () => {
       expect(commands.filter((command) => command[0] === "js")).toHaveLength(1);
       expect(queueAtInsertion.at(-1)).toMatchObject({ event: "gtm.js" });
       expect(insertedScripts).toEqual([
-        { src: `${gtmLoader}${gtmId}`, async: true },
+        { src: `${gtmLoader}${gtmId}`, async: true, fetchPriority: "low" },
       ]);
     },
   );
