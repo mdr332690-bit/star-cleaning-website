@@ -20,11 +20,11 @@ export const apartmentService = {
     },
     title: {
       en: 'Apartment Cleaning Services in Kuwait | Star Cleaning',
-      ar: 'تنظيف الشقق بالكويت | ستار كلينينج',
+      ar: 'شركة تنظيف شقق بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'On-site apartment cleaning in Kuwait for furnished or empty flats. Choose the rooms, kitchen and bathrooms you need cleaned and get a WhatsApp quote.',
-      ar: 'تنظيف الشقق المفروشة والفارغة بالكويت. حدّد الغرف والمطبخ والحمامات والأرضيات التي تحتاج إلى تنظيف واطلب عرض سعر عبر واتساب.',
+      en: 'Professional male apartment cleaning team in Kuwait for furnished and empty flats, including move-in cleaning in Salmiya, Hawally and Farwaniya. Get a WhatsApp quote.',
+      ar: 'شركة تنظيف وغسيل شقق بالكويت بفريق رجالي محترف. تنظيف شقق مفروشة وفارغة وقبل السكن في السالمية وحولي والفروانية. اطلب عرض سعر عبر واتساب.',
     },
     intro: {
       en: 'Star Cleaning offers on-site apartment cleaning across Kuwait with a professional male cleaning team. Whether your flat is furnished or empty, tell us which bedrooms, bathrooms, kitchen surfaces, living areas and floors need attention. Ask about a regular clean or extra attention for specific areas, and agree the cleaning scope and quote before booking.',
@@ -65,7 +65,7 @@ export const apartmentCopy = {
     steps: [
       [
         'Tell us about your flat',
-        'Share your area, room count, approximate size, photos and building access arrangements. We accept enquiries in Salmiya, Hawally, Farwaniya, Kuwait City and other areas across Kuwait.',
+        'Share your area, room count, approximate size, photos and building access arrangements. We accept enquiries across Kuwait, including Salmiya, Hawally, Farwaniya, Jabriya, Mahboula, Fintas and Kuwait City. For apartment buildings, share the floor number, lift access and parking arrangements.',
       ],
       [
         'Agree the scope and quote',
@@ -136,7 +136,7 @@ export const apartmentCopy = {
     steps: [
       [
         'أخبرنا عن شقتك',
-        'أرسل اسم المنطقة وعدد الغرف والمساحة التقريبية والصور وأي ترتيبات لازمة للدخول إلى المبنى. نستقبل طلبات تنظيف الشقق في السالمية وحولي والفروانية ومدينة الكويت وبقية مناطق الكويت.',
+        'أرسل اسم المنطقة وعدد الغرف والمساحة التقريبية والصور وأي ترتيبات لازمة للدخول إلى المبنى. نستقبل طلبات تنظيف الشقق في السالمية وحولي والفروانية والجابرية والمهبولة والفنطاس ومدينة الكويت وبقية مناطق الكويت. إذا كانت شقتك في عمارة، اذكر رقم الطابق وتوفر المصعد وترتيبات الوقوف.',
       ],
       [
         'اتفق معنا على نطاق العمل والسعر',
@@ -166,8 +166,8 @@ export const apartmentCopy = {
         'اذكر تنظيف الكنب أو السجاد بشكل منفصل عند طلب عرض السعر. يؤكد الفريق القطع المشمولة والسعر قبل الزيارة.',
       ],
       [
-        'كم سعر تنظيف أو غسيل شقق في الكويت؟',
-        'يعتمد السعر على مساحة الشقة وعدد الغرف وحالتها والمهام المتفق عليها. أرسل تفاصيل الشقة والمنطقة عبر واتساب لطلب عرض سعر قبل الحجز.',
+        'كم أسعار تنظيف الشقق وغسيل الشقق في الكويت؟',
+        'تختلف أسعار تنظيف الشقق حسب المساحة وعدد الغرف وحالة الشقة ونطاق العمل، سواء كانت مفروشة أو فارغة قبل السكن. أرسل تفاصيل الشقة والمنطقة عبر واتساب للحصول على عرض سعر قبل الحجز.',
       ],
     ],
     contactTitle: 'اطلب عرض سعر لتنظيف شقتك',
