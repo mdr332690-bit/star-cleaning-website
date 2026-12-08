@@ -28,7 +28,7 @@ function sendConversion(parameters: ConversionParameters) {
 
 export function trackPhoneClick() {
   sendConversion({
-    send_to: 'AW-18535502279/jZEvCP7fqLwdEMejtYZF',
+    send_to: 'AW-18535502279/1InDCOPy0McdEMejtYZF',
     value: 1.0,
     currency: 'USD',
   })
