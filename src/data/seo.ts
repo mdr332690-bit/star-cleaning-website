@@ -231,6 +231,16 @@ export function createSeoHead(
     },
     {
       rel: 'alternate',
+      hrefLang: 'en-KW',
+      href: new URL(path('en'), site.url).href,
+    },
+    {
+      rel: 'alternate',
+      hrefLang: 'ar-KW',
+      href: new URL(path('ar'), site.url).href,
+    },
+    {
+      rel: 'alternate',
       hrefLang: 'x-default',
       href: new URL(path('en'), site.url).href,
     },

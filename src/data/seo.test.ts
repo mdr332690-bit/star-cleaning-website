@@ -49,11 +49,18 @@ describe('bilingual SEO contracts', () => {
       const alternates = head.links.filter((link) => link.rel === 'alternate')
       expect(alternates.map((link) => link.hrefLang).sort()).toEqual([
         'ar',
+        'ar-KW',
         'en',
+        'en-KW',
         'x-default',
       ])
       const ownLink = alternates.find((link) => link.hrefLang === lang)
       expect(ownLink?.href).toBe(origin + path)
+      for (const language of ['en', 'ar'] as const) {
+        expect(alternates.find((link) => link.hrefLang === `${language}-KW`)?.href).toBe(
+          alternates.find((link) => link.hrefLang === language)?.href,
+        )
+      }
       const defaultLink = alternates.find(
         (link) => link.hrefLang === 'x-default',
       )
@@ -63,7 +70,7 @@ describe('bilingual SEO contracts', () => {
       for (const alternate of alternates.filter(
         (link) => link.hrefLang !== 'x-default',
       )) {
-        const otherHead = createSeoHead(alternate.hrefLang as Language, service)
+        const otherHead = createSeoHead(alternate.hrefLang?.split('-')[0] as Language, service)
         expect(otherHead.links).toContainEqual({
           rel: 'alternate',
           hrefLang: lang,

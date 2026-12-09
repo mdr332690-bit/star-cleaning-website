@@ -119,9 +119,11 @@ describe('search-engine-visible route output', () => {
     const alternatePaths = {
       en: englishPath,
       ar: englishPath === '/' ? '/ar' : `/ar${englishPath}`,
+      'en-KW': englishPath,
+      'ar-KW': englishPath === '/' ? '/ar' : `/ar${englishPath}`,
       'x-default': englishPath,
     }
-    expect([...head.matchAll(/rel="alternate" hrefLang=/g)]).toHaveLength(3)
+    expect([...head.matchAll(/rel="alternate" hrefLang=/g)]).toHaveLength(5)
     for (const [language, alternatePath] of Object.entries(alternatePaths)) {
       expect(head).toContain(
         `rel="alternate" hrefLang="${language}" href="${origin}${alternatePath}"`,
@@ -667,6 +669,8 @@ describe('search-engine-visible route output', () => {
       for (const [language, localePrefix] of [
         ['en', ''],
         ['ar', '/ar'],
+        ['en-KW', ''],
+        ['ar-KW', '/ar'],
         ['x-default', ''],
       ]) {
         expect(head).toContain(
