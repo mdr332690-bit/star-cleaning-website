@@ -81,7 +81,7 @@ export const carpetService = {
     title: { en: 'Carpet Cleaning Kuwait | Rugs & Fitted Carpets | Star Cleaning', ar: 'تنظيف السجاد والموكيت بالكويت | ستار كلينينج' },
     description: {
       en: 'Request on-site carpet and rug cleaning in Kuwait. Send carpet dimensions, photos and your area for a tailored WhatsApp quote.',
-      ar: 'اطلب تنظيف السجاد والموكيت في موقعك بالكويت. أرسل المقاسات والصور واسم المنطقة عبر واتساب للحصول على عرض سعر.',
+      ar: 'خدمة غسيل وتنظيف السجاد والزوالي والموكيت في موقعك بجميع مناطق الكويت بفريق رجالي محترف. أرسل الصور والمقاسات واسم المنطقة عبر واتساب للحصول على عرض سعر.',
     },
     intro: {
       en: 'Star Cleaning provides mobile carpet cleaning across Kuwait for homes, apartments, offices and diwaniyas. Whether you have a small rug or a fitted carpet in a busy reception area, our professional male team discusses the material, accessible floor space and specific areas of concern before agreeing the work.',

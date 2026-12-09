@@ -18,7 +18,7 @@ export const servicePageCopy = {
     },
     description: {
       en: 'Professional house cleaning in Kuwait for bedrooms, living rooms, kitchens, bathrooms and floors. Request a tailored quote on WhatsApp.',
-      ar: 'شركة تنظيف منازل بالكويت لتنظيف الغرف والصالات والمطابخ والحمامات والأرضيات حسب الاتفاق. اطلب عرض سعر عبر واتساب.',
+      ar: 'شركة تنظيف منازل في الكويت بفريق رجالي محترف لتنظيف الغرف والصالات والمطابخ والحمامات والأرضيات حسب الاتفاق. أرسل تفاصيل منزلك عبر واتساب للحصول على عرض سعر.',
     },
     intro: {
       en: 'Star Cleaning provides professional house cleaning across Kuwait with a mobile male cleaning team. Choose the rooms and surfaces you want cleaned: living areas, bedrooms, kitchens, bathrooms and accessible floors. Whether your home needs a refresh or more detailed care, we agree the cleaning scope, availability and price before booking. This is a team cleaning service, not an hourly maid service.',
