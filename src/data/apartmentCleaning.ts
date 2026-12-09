@@ -23,7 +23,7 @@ export const apartmentService = {
       ar: 'شركة تنظيف شقق بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Professional male apartment cleaning team in Kuwait for furnished and empty flats, including move-in cleaning in Salmiya, Hawally and Farwaniya. Get a WhatsApp quote.',
+      en: 'Professional apartment cleaning in Kuwait for furnished and empty flats in Salmiya, Hawally and Farwaniya. Request a quote from our male team via WhatsApp.',
       ar: 'شركة تنظيف وغسيل شقق بالكويت بفريق رجالي محترف. تنظيف شقق مفروشة وفارغة وقبل السكن في السالمية وحولي والفروانية. اطلب عرض سعر عبر واتساب.',
     },
     intro: {
