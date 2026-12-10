@@ -18,6 +18,8 @@ import { expectedLandingContact } from '../test/landingContacts'
 
 const priorityServiceLinks = [
   ['/services/sofa-carpet-cleaning', '/services/apartment-cleaning'],
+  ['/services/house-cleaning', '/services/apartment-cleaning'],
+  ['/services/deep-cleaning', '/services/apartment-cleaning'],
   ['/services/apartment-cleaning', '/services/sofa-carpet-cleaning'],
   ['/services/office-cleaning', '/services/sofa-carpet-cleaning'],
   ['/services/sofa-cleaning', '/services/carpet-cleaning'],
