@@ -60,6 +60,16 @@ type ServiceGuideLinks = Partial<Record<ServicePageData['id'], Record<Language, 
 }>>
 
 export const serviceGuideLinks: ServiceGuideLinks = {
+  home: {
+    target: 'apartment-cleaning',
+    en: 'Moving into an empty flat or cleaning a furnished apartment? See our dedicated',
+    ar: 'إذا تبي تنظيف شقة قبل السكن أو تنظيف شقة مفروشة، شوف خدمة',
+  },
+  deep: {
+    target: 'apartment-cleaning',
+    en: 'If your main priority is a room-by-room clean before moving into a flat, explore our',
+    ar: 'إذا كانت أولويتك تنظيف الشقة غرفةً غرفة قبل السكن، تعرّف على خدمة',
+  },
   sofa: {
     target: 'apartment-cleaning',
     en: 'Need the rest of your flat cleaned as well? See our',
