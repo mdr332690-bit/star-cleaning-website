@@ -31,6 +31,7 @@ const priorityServiceLinks = [
   ['/services/sofa-carpet-cleaning', '/services/jakhour-cleaning'],
   ['/services/deep-cleaning', '/services/farmhouse-cleaning'],
   ['/services/villa-cleaning', '/services/farmhouse-cleaning'],
+  ['/services/villa-cleaning', '/services/sofa-cleaning'],
 ]
 
 const origin = 'https://starcleaningkw.com'
@@ -319,6 +320,25 @@ describe('search-engine-visible route output', () => {
         )?.[1]
         expect(locationGuide).toContain(`href="${prefix + target}"`)
         expect(paths).toContain(prefix + target)
+      }
+    },
+  )
+
+  it.each(['villa-cleaning', 'sofa-cleaning', 'sofa-carpet-cleaning'])(
+    'renders the service heading and quote action before the promotion on %s',
+    (slug) => {
+      for (const lang of ['en', 'ar'] as const) {
+        const prefix = lang === 'ar' ? '/ar' : ''
+        const html = pages.get(`${prefix}/services/${slug}`)!
+        const intro = html.match(/<section class="service-intro"[\s\S]*?<\/section>/)?.[0]
+        expect(intro).toContain('aria-haspopup="dialog"')
+        expect(intro).toContain(copy[lang].requestQuote)
+        const promotion = html.indexOf('aria-labelledby="promotion-heading"')
+        expect(promotion).toBeGreaterThan(html.indexOf(intro!) + intro!.length)
+        if (slug === 'sofa-carpet-cleaning') {
+          const comparison = html.match(/<p class="service-comparison">[\s\S]*?<\/p>/)?.[0]
+          expect(comparison).toContain(`href="${prefix}/services/sofa-cleaning"`)
+        }
       }
     },
   )

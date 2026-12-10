@@ -85,6 +85,11 @@ export const serviceGuideLinks: ServiceGuideLinks = {
     en: 'For fabric seating and cushions, explore our dedicated',
     ar: 'للعناية بالمقاعد القماشية والوسائد، تعرّف على خدمتنا المتخصصة في',
   },
+  villa: {
+    target: 'sofa-cleaning',
+    en: 'If the guest room seating needs separate fabric care, see our',
+    ar: 'إذا قنفات صالة الضيوف تحتاج غسيل منفصل، شوف خدمة',
+  },
   apartment: {
     target: 'sofa-carpet-cleaning',
     en: 'For fabric seats, rugs or fitted carpets, ask separately about our',
