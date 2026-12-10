@@ -7,6 +7,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react'
 import { BookingForm } from './BookingForm'
@@ -164,7 +165,7 @@ describe('booking inquiry submission', () => {
       )
       await screen.findByText(bookingCopy[lang].successTitle)
       expect(window.gtag).not.toHaveBeenCalled()
-      expect(window.dataLayer).toEqual([{ event: 'booking_success' }])
+      await waitFor(() => expect(window.dataLayer).toEqual([{ event: 'booking_success' }]))
       const [url, request] = fetch.mock.calls[0]
       expect(url).toBe('/__forms.html')
       expect(request.method).toBe('POST')
