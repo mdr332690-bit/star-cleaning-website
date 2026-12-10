@@ -140,16 +140,15 @@ function WhatsAppEnquiry({
         </p>
       )}
       {whatsappHref ? (
-        <a
+        <button
+          type="button"
           className="button button-primary booking-action"
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={() => window.open(whatsappHref, '_blank', 'noopener,noreferrer')}
         >
           <Icon name="whatsapp" />
           {t.sendWhatsApp}
           <Icon name="diagonal" size={17} />
-        </a>
+        </button>
       ) : (
         <button
           className="button button-primary booking-action"

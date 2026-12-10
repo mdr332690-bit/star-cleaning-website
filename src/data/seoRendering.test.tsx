@@ -78,14 +78,16 @@ describe('search-engine-visible route output', () => {
     expect(html.indexOf(panel!)).toBeLessThan(html.indexOf('<main'))
     const isArabic = path.startsWith('/ar')
     expect(panel).toContain(isArabic ? 'رفض' : 'Reject')
-    expect(panel).toContain(isArabic ? 'قبول' : 'Accept')
+    expect(panel).toContain(isArabic ? 'حفظ الاختيارات' : 'Save choices')
+    expect(panel).toContain(isArabic ? 'قياس أداء الإعلانات' : 'Advertising measurement')
+    expect(panel).not.toContain('checked=""')
     if (isArabic) {
       expect(panel).toContain('font-family:Tahoma, Arial, sans-serif')
-      expect(panel).toContain('لتحليل استخدام الموقع وقياس أداء الإعلانات.')
-      expect(panel).toContain('والحجز والاتصال في الحالتين.')
+      expect(panel).toContain('تحليل استخدام الموقع')
+      expect(panel).toContain('الحجز والاتصال متاحان مهما كانت اختياراتك.')
     } else {
-      expect(panel).toContain('understand how the website is used and measure advertising performance.')
-      expect(panel).toContain('Your choice does not affect booking or contacting us.')
+      expect(panel).toContain('Website analytics')
+      expect(panel).toContain('You can book or contact us whatever you choose.')
     }
     expect(html).toContain('html[data-cookie-choice-saved] [data-cookie-initial] { display: none; }')
     expect(html).toContain("document.documentElement.setAttribute('data-cookie-choice-saved', '');")

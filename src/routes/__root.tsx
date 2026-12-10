@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NotFoundPage, notFoundCopy } from '../components/NotFoundPage'
 import { languageFromPath } from '../data/servicePages'
 import { isPrivateReviewSurface } from '../data/reviews'
+import { consentPreferenceKey, consentPreferences, updateGoogleConsent } from '../data/gtm'
 
 import '../styles.css'
 
@@ -76,21 +77,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             dangerouslySetInnerHTML={{
               __html: `window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {
-    ad_storage: 'denied',
-    analytics_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied'
-  });
+  gtag('consent', 'default', ${JSON.stringify(consentPreferences.rejected)});
   try {
-    var choice = localStorage.getItem('star-consent-v1');
-    if (choice === 'accepted' || choice === 'rejected') {
+    var choice = localStorage.getItem(${JSON.stringify(consentPreferenceKey)});
+    var preferences = ${JSON.stringify(consentPreferences)};
+    if (Object.hasOwn(preferences, choice)) {
       document.documentElement.setAttribute('data-cookie-choice-saved', '');
-      var state = choice === 'accepted' ? 'granted' : 'denied';
-      gtag('consent', 'update', {
-        ad_storage: state, analytics_storage: state,
-        ad_user_data: 'denied', ad_personalization: 'denied'
-      });
+      gtag('consent', 'update', preferences[choice]);
     }
   } catch (_) {}
   gtag('policy', 'detect_user_provided_data', function() { return false; });
@@ -148,6 +141,8 @@ function CookiePreferences({ children, isArabic }: {
   // The head script hides the initial notice when a preference is saved.
   // Opening settings explicitly bypasses that first-visit visibility rule.
   const [open, setOpen] = useState<boolean | null>(null)
+  const [analytics, setAnalytics] = useState(false)
+  const [measurement, setMeasurement] = useState(false)
   const notice = useRef<HTMLDivElement>(null)
   const settingsButton = useRef<HTMLButtonElement>(null)
 
@@ -155,23 +150,33 @@ function CookiePreferences({ children, isArabic }: {
     if (open === true) notice.current?.focus({ preventScroll: true })
   }, [open])
 
-  function choose(accepted: boolean) {
-    const state = accepted ? 'granted' : 'denied'
-    // Use the existing Google command queue without changing its event-only TS type.
-    function consentCommand(..._args: unknown[]) {
-      ;(window.dataLayer ??= []).push(arguments)
-    }
-    consentCommand('consent', 'update', {
-      ad_storage: state,
-      analytics_storage: state,
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-    })
+  function openSettings() {
     try {
-      localStorage.setItem('star-consent-v1', accepted ? 'accepted' : 'rejected')
+      const saved = localStorage.getItem(consentPreferenceKey)
+      if (saved) {
+        setAnalytics(saved === 'accepted' || saved === 'analytics' || saved === 'both')
+        setMeasurement(saved === 'measurement' || saved === 'both')
+      }
+    } catch {
+      // Keep this document's choice when storage is unavailable.
+    }
+    setOpen(true)
+  }
+
+  function choose(acceptSelected: boolean) {
+    const allowAnalytics = acceptSelected && analytics
+    const allowMeasurement = acceptSelected && measurement
+    const preference = allowMeasurement
+      ? allowAnalytics ? 'both' : 'measurement'
+      : allowAnalytics ? 'analytics' : 'rejected'
+    updateGoogleConsent(preference)
+    try {
+      localStorage.setItem(consentPreferenceKey, preference)
     } catch {
       // Choice still applies for the current document.
     }
+    setAnalytics(allowAnalytics)
+    setMeasurement(allowMeasurement)
     setOpen(false)
     if (open === true) settingsButton.current?.focus({ preventScroll: true })
   }
@@ -185,12 +190,25 @@ function CookiePreferences({ children, isArabic }: {
           can paint with the first frame even on long server-rendered pages. */}
       {open !== false && (
         <div ref={notice} tabIndex={-1} role="region" data-cookie-initial={open === null ? '' : undefined} aria-label={isArabic ? 'خيارات الخصوصية' : 'Privacy choices'}
-          style={{ position: 'fixed', bottom: 'var(--cookie-panel-offset, 90px)', insetInlineStart: 12, insetInlineEnd: 'var(--cookie-panel-inline-end, 12px)', maxWidth: 440, margin: '0 auto', zIndex: 10000, padding: 16, border: '1px solid #173e32', borderRadius: 12, background: '#fff', color: '#173e32', boxShadow: '0 4px 24px #0003', fontFamily: noticeFont, textAlign: 'center' }}>
+          style={{ position: 'fixed', bottom: 'var(--cookie-panel-offset, 90px)', insetInlineStart: 12, insetInlineEnd: 'var(--cookie-panel-inline-end, 12px)', maxWidth: 440, maxHeight: 'calc(100dvh - var(--cookie-panel-offset, 90px) - 12px)', overflowY: 'auto', margin: '0 auto', zIndex: 10000, padding: 16, border: '1px solid #173e32', borderRadius: 12, background: '#fff', color: '#173e32', boxShadow: '0 4px 24px #0003', fontFamily: noticeFont, textAlign: 'center' }}>
           <strong>{isArabic ? 'تفضيلات الخصوصية' : 'Privacy preferences'}</strong>
-          <p style={isArabic ? { margin: 0, lineHeight: 1.6 } : undefined}>{isArabic ? 'نستخدم ملفات ارتباط اختيارية لتحليل استخدام الموقع وقياس أداء الإعلانات. يمكنك قبولها أو رفضها والحجز والاتصال في الحالتين.' : 'We use optional cookies to understand how the website is used and measure advertising performance. You can accept or reject them. Your choice does not affect booking or contacting us.'}</p>
+          <p style={{ margin: 0, lineHeight: 1.6 }}>{isArabic ? 'الحجز والاتصال متاحان مهما كانت اختياراتك.' : 'You can book or contact us whatever you choose.'}</p>
+          <div style={{ display: 'grid', gap: 4, textAlign: 'start', marginBlock: 8 }}>
+            <label style={{ display: 'flex', alignItems: 'center', minHeight: 36, gap: 8 }}>
+              <input type="checkbox" checked={analytics} onChange={(event) => setAnalytics(event.target.checked)} />
+              {isArabic ? 'تحليل استخدام الموقع' : 'Website analytics'}
+            </label>
+            <label style={{ display: 'flex', alignItems: 'center', minHeight: 36, gap: 8 }}>
+              <input type="checkbox" checked={measurement} onChange={(event) => setMeasurement(event.target.checked)} aria-describedby="ads-measurement-description" />
+              {isArabic ? 'قياس أداء الإعلانات' : 'Advertising measurement'}
+            </label>
+            <p id="ads-measurement-description" style={{ margin: 0, fontSize: '0.875rem', lineHeight: 1.55 }}>
+              {isArabic ? 'اسمح بحفظ معرّفات النقر على الإعلانات وباستخدام Google لهذه البيانات لقياس الحجوزات والاتصالات الناتجة عنها. يظل تخصيص الإعلانات متوقفاً.' : 'Allow ad click identifiers to be stored and used by Google to measure bookings and contacts from ads. Ad personalization stays off.'}
+            </p>
+          </div>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button type="button" style={buttonStyle} onClick={() => choose(false)}>{isArabic ? 'رفض' : 'Reject'}</button>
-            <button type="button" style={buttonStyle} onClick={() => choose(true)}>{isArabic ? 'قبول' : 'Accept'}</button>
+            <button type="button" style={buttonStyle} onClick={() => choose(true)}>{isArabic ? 'حفظ الاختيارات' : 'Save choices'}</button>
           </div>
         </div>
       )}
@@ -199,7 +217,7 @@ function CookiePreferences({ children, isArabic }: {
         aria-label={isArabic ? 'تفضيلات ملفات تعريف الارتباط' : 'Cookie preferences'}
         style={{ padding: '12px 16px 24px', textAlign: 'center', background: '#fff', color: '#173e32' }}
       >
-        <button ref={settingsButton} type="button" style={buttonStyle} onClick={() => setOpen(true)}>
+        <button ref={settingsButton} type="button" style={buttonStyle} onClick={openSettings}>
           {isArabic ? 'إعدادات ملفات تعريف الارتباط' : 'Cookie settings'}
         </button>
       </section>

@@ -54,7 +54,7 @@ export const bookingCopy = {
     whatsappSubmitHint:
       'Submitting also opens WhatsApp with your details. Press Send in WhatsApp to send the message.',
     whatsappInstructions:
-      'Press Send in WhatsApp to send your message. If the chat did not open, use the link below.',
+      'Press Send in WhatsApp to send your message. If the chat did not open, use the button below.',
     openWhatsApp: 'Open WhatsApp message',
     notProvided: 'Not provided',
     sending: 'Sending your inquiry…',
@@ -120,7 +120,7 @@ export const bookingCopy = {
     whatsappSubmitHint:
       'عند إرسال الطلب، تُفتح محادثة واتساب مع بياناتك أيضاً. اضغط على زر الإرسال في واتساب لإرسال الرسالة.',
     whatsappInstructions:
-      'اضغط على زر الإرسال في واتساب لإرسال رسالتك. إذا لم تُفتح المحادثة، استخدم الرابط أدناه.',
+      'اضغط على زر الإرسال في واتساب لإرسال رسالتك. إذا لم تُفتح المحادثة، استخدم الزر أدناه.',
     openWhatsApp: 'فتح رسالة واتساب',
     notProvided: 'لم تُذكر',
     sending: 'جارٍ إرسال استفسارك…',

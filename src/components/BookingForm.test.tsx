@@ -134,6 +134,9 @@ describe('booking inquiry submission', () => {
       vi.stubGlobal('fetch', fetch)
       render(<BookingForm lang={lang} />)
       const values = fillForm(lang)
+      expect(fetch).not.toHaveBeenCalled()
+      expect(window.open).not.toHaveBeenCalled()
+      expect(window.dataLayer).toEqual([])
       submit(lang)
       expect(window.open).toHaveBeenCalledTimes(1)
       const [openedUrl, target, features] = vi.mocked(window.open).mock.calls[0]
@@ -162,6 +165,7 @@ describe('booking inquiry submission', () => {
       )
       await screen.findByText(bookingCopy[lang].successTitle)
       expect(window.gtag).not.toHaveBeenCalled()
+      await waitFor(() => expect(window.dataLayer).toEqual([{ event: 'booking_success' }]))
       const [url, request] = fetch.mock.calls[0]
       expect(url).toBe('/__forms.html')
       expect(request.method).toBe('POST')
@@ -179,11 +183,10 @@ describe('booking inquiry submission', () => {
       })
       expect(screen.getByText(bookingCopy[lang].successNote)).toBeTruthy()
       expect(document.activeElement?.getAttribute('role')).toBe('status')
-      expect(
-        screen
-          .getByRole('link', { name: bookingCopy[lang].openWhatsApp })
-          .getAttribute('href'),
-      ).toBe(String(openedUrl))
+      const followUp = screen.getByRole('button', { name: t.openWhatsApp })
+      expect(followUp.hasAttribute('href')).toBe(false)
+      fireEvent.click(followUp)
+      expect(window.open).toHaveBeenLastCalledWith(openedUrl, '_blank', 'noopener,noreferrer')
       expect(screen.getByText(t.whatsappInstructions)).toBeTruthy()
       fireEvent.click(
         screen.getByRole('button', { name: bookingCopy[lang].another }),
@@ -195,7 +198,7 @@ describe('booking inquiry submission', () => {
           ) as HTMLInputElement
         ).value,
       ).toBe('')
-      expect(screen.queryByRole('link', { name: t.openWhatsApp })).toBeNull()
+      expect(screen.queryByRole('button', { name: t.openWhatsApp })).toBeNull()
       expect(window.gtag).not.toHaveBeenCalled()
       fillForm(lang)
       submit(lang)
@@ -236,12 +239,12 @@ describe('booking inquiry submission', () => {
       expect(screen.queryByText(bookingCopy.en.successTitle)).toBeNull()
       expect(window.gtag).not.toHaveBeenCalled()
       expect(window.dataLayer).toEqual([])
-      const whatsapp = screen.getByRole('link', {
+      const whatsapp = screen.getByRole('button', {
         name: bookingCopy.en.openWhatsApp,
       })
-      expect(
-        new URL(whatsapp.getAttribute('href')!).searchParams.get('text'),
-      ).toContain(values.message)
+      fireEvent.click(whatsapp)
+      const [destination] = vi.mocked(window.open).mock.lastCall!
+      expect(new URL(String(destination)).searchParams.get('text')).toContain(values.message)
       expect(
         (screen.getByLabelText(/Customer Full Name/) as HTMLInputElement).value,
       ).toBe(values.fullName)
@@ -254,7 +257,7 @@ describe('booking inquiry submission', () => {
       })
       expect(screen.queryByRole('alert')).toBeNull()
       expect(
-        screen.queryByRole('link', { name: bookingCopy.en.openWhatsApp }),
+        screen.queryByRole('button', { name: bookingCopy.en.openWhatsApp }),
       ).toBeNull()
       fetch.mockResolvedValue(new Response('Received', { status: 200 }))
       submit()
@@ -313,7 +316,7 @@ describe('booking inquiry submission', () => {
     expect(fetch).toHaveBeenCalledTimes(1)
     expect(window.gtag).not.toHaveBeenCalled()
     expect(
-      screen.getByRole('link', { name: bookingCopy.en.openWhatsApp }),
+      screen.getByRole('button', { name: bookingCopy.en.openWhatsApp }),
     ).toBeTruthy()
   })
 
@@ -338,12 +341,14 @@ describe('booking inquiry submission', () => {
           ? 'أود الاستفسار عن تنظيف الفيلا.'
           : 'Please discuss villa cleaning with me.'
       fireEvent.change(message, { target: { value: draft } })
-      await waitFor(() => {
-        const link = dialog.getByRole('link', { name: copy[lang].sendWhatsApp })
-        expect(link.getAttribute('href')).toBe(
-          `https://wa.me/96550258260?text=${encodeURIComponent(draft)}`,
-        )
-      })
+      const send = dialog.getByRole('button', { name: copy[lang].sendWhatsApp })
+      expect(send.hasAttribute('href')).toBe(false)
+      fireEvent.click(send)
+      expect(window.open).toHaveBeenCalledWith(
+        `https://wa.me/96550258260?text=${encodeURIComponent(draft)}`,
+        '_blank',
+        'noopener,noreferrer',
+      )
       expect(window.gtag).not.toHaveBeenCalled()
     },
   )
