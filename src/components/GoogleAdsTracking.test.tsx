@@ -337,8 +337,9 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       const form = (await within(dialog).findByRole('form')) as HTMLFormElement
       const draft = dialog.querySelector('.whatsapp-draft')!
       const draftMessage = draft.querySelector('textarea')!
-      const draftLink = draft.querySelector('a.booking-action')!
-      const draftUrl = new URL(draftLink.getAttribute('href')!)
+      const draftButton = draft.querySelector('button.booking-action')!
+      fireEvent.click(draftButton)
+      const draftUrl = new URL(vi.mocked(window.open).mock.lastCall![0]!)
       expect(draftUrl.pathname).toBe(expected.whatsappPath)
       expect(draftUrl.searchParams.get('text')).toBe(draftMessage.value)
       if (path.endsWith('/carpet-cleaning')) {
@@ -360,10 +361,11 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       expect(new URL(openedUrl).pathname).toBe(expected.whatsappPath)
       expect(window.gtag).not.toHaveBeenCalled()
 
-      // Explicit follow-up links and UI rerenders must not create a lead.
-      const followUp = dialog.querySelector('.inquiry-success a[href^="https://wa.me/"]')!
-      expect(followUp.getAttribute('href')).toBe(openedUrl)
-      clickWithoutNavigation(followUp)
+      // The follow-up action opens the same draft without exposing it as a link.
+      const followUp = within(dialog).getByRole('button', { name: bookingCopy[lang].openWhatsApp })
+      expect(followUp.hasAttribute('href')).toBe(false)
+      fireEvent.click(followUp)
+      expect(vi.mocked(window.open).mock.lastCall![0]).toBe(openedUrl)
       fireEvent.click(
         within(dialog).getByRole('button', { name: bookingCopy[lang].another }),
       )
@@ -387,8 +389,8 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       fireEvent.click(container.querySelector('.header-book')!)
       const dialog = await screen.findByRole('dialog')
       await within(dialog).findByRole('form')
-      const link = dialog.querySelector('.whatsapp-draft a.booking-action')!
-      expect(new URL(link.getAttribute('href')!).pathname).toBe(expected.whatsappPath)
+      fireEvent.click(dialog.querySelector('.whatsapp-draft button.booking-action')!)
+      expect(new URL(vi.mocked(window.open).mock.lastCall![0]!).pathname).toBe(expected.whatsappPath)
     }
 
     await act(() => router.navigate({ to: lang === 'ar' ? '/ar' : '/' }))

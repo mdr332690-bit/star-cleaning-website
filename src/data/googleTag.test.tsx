@@ -59,13 +59,17 @@ describe("global Google Ads installation", () => {
   );
 
   it.each([
-    { hasExistingQueue: false, choice: null, expectedConsent: null },
-    { hasExistingQueue: true, choice: null, expectedConsent: null },
-    { hasExistingQueue: true, choice: "accepted", expectedConsent: "granted" },
-    { hasExistingQueue: true, choice: "rejected", expectedConsent: "denied" },
-  ])(
-    "preserves the dataLayer and queues privacy commands before GTM (existing queue: $hasExistingQueue, choice: $choice)",
-    async ({ hasExistingQueue, choice, expectedConsent }) => {
+    [false, null, null],
+    [true, null, null],
+    [true, "invalid", null],
+    [true, "accepted", ["granted", "granted", "denied"]],
+    [true, "rejected", ["denied", "denied", "denied"]],
+    [true, "analytics", ["denied", "granted", "denied"]],
+    [true, "measurement", ["granted", "denied", "granted"]],
+    [true, "both", ["granted", "granted", "granted"]],
+  ] as const)(
+    "queues privacy commands before GTM (existing queue: %s, choice: %s)",
+    async (hasExistingQueue, choice, expectedConsent) => {
       const html = await renderPage("/");
       const previousEvent = { event: "before-tag" };
       const dataLayer: unknown[] = hasExistingQueue ? [previousEvent] : [];
@@ -153,9 +157,9 @@ describe("global Google Ads installation", () => {
                 "consent",
                 "update",
                 {
-                  ad_storage: expectedConsent,
-                  analytics_storage: expectedConsent,
-                  ad_user_data: "denied",
+                  ad_storage: expectedConsent[0],
+                  analytics_storage: expectedConsent[1],
+                  ad_user_data: expectedConsent[2],
                   ad_personalization: "denied",
                 },
               ],

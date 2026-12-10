@@ -47,15 +47,15 @@ export function BookingForm({
   const whatsAppFollowUp = submittedWhatsAppUrl && (
     <div>
       <p className="inquiry-note">{t.whatsappInstructions}</p>
-      <a
+      {/* Keep the personal message out of URLs visible to outbound-click measurement. */}
+      <button
+        type="button"
         className="text-link"
-        href={submittedWhatsAppUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+        onClick={() => window.open(submittedWhatsAppUrl, '_blank', 'noopener,noreferrer')}
       >
         <Icon name="whatsapp" size={19} />
         {t.openWhatsApp}
-      </a>
+      </button>
     </div>
   )
 
