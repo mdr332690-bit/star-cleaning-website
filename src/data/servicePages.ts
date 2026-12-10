@@ -178,10 +178,10 @@ export const servicePageCopy = {
       en: 'Before the visit, share any fabric care labels and point out existing wear, discoloration or stains. Specify which cushions, sofa sections and carpets should be included. The suitable method and expected drying time depend on the material and its condition. Ask about ventilation and when you can use the sofa or carpet again. The team will discuss the service scope with you before work begins.',
       ar: 'قبل الزيارة، شاركنا تعليمات العناية بالقماش وأشر إلى أي تآكل أو تغير لون أو بقع موجودة مسبقاً. حدد أجزاء الكنبات والوسائد والسجاد التي تريد تنظيفها. تختلف طريقة التنظيف المناسبة ومدة الجفاف حسب الخامة وحالتها. اسأل عن التهوية وموعد إعادة استخدام الكنب أو الموكيت، واتفق مع الفريق على نطاق الخدمة قبل بدء العمل.',
     },
-    compareId: 'home',
+    compareId: 'sofa-only',
     compareIntro: {
-      en: 'Need home or apartment cleaning alongside sofa and carpet care? Explore related cleaning services:',
-      ar: 'هل تحتاج إلى تنظيف المنزل أو الشقة إلى جانب غسيل الكنب والسجاد؟ تعرّف على خدمات التنظيف ذات الصلة:',
+      en: 'Only need the sofa cleaned? See what an upholstery-only visit includes:',
+      ar: 'إذا تبي غسيل القنفات من دون الزوالي، شوف شنو تشمل زيارة غسيل الكنب:',
     },
     question: {
       en: 'Can every sofa stain be removed?',

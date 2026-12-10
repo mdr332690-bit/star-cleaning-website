@@ -62,16 +62,23 @@ function ServicePageContent({
   const labels = serviceLabels[lang]
   const home = homePath(lang)
   const isApartment = service.id === 'apartment'
+  const isArabicApartment = isApartment && lang === 'ar'
   const apartment = apartmentCopy[lang]
   const diwaniya = service.id === 'diwaniya' ? diwaniyaCopy[lang] : undefined
   const property = service.id === 'jakhour' || service.id === 'farmhouse' ? service : undefined
+  const prioritizeServiceIntro =
+    service.id === 'villa' || service.id === 'sofa-only' || service.id === 'sofa'
   const quoteActions = isApartment || !!diwaniya || !!property
   const imageNote = property ? propertyImageNote[lang] : diwaniya?.imageNote ?? (isApartment ? apartment.imageNote : t.mediaNote)
   const whatsappMessage = property?.whatsappMessage[lang] ?? diwaniya?.whatsappMessage ?? apartment.whatsappMessage
   const comparisonId = isApartment ? 'home' : service.page.compareId
   const comparison = servicePages.find((item) => item.id === comparisonId)!
-  const ctaLabel = property ? propertyBookLabel[lang] : quoteActions ? t.requestQuote : labels.enquiry
-  const ctaIcon = quoteActions ? 'calendar-check' : 'whatsapp'
+  const ctaLabel = property
+    ? propertyBookLabel[lang]
+    : quoteActions || prioritizeServiceIntro
+      ? t.requestQuote
+      : labels.enquiry
+  const ctaIcon = quoteActions || prioritizeServiceIntro ? 'calendar-check' : 'whatsapp'
   const whatsappHref = whatsAppLink(contact, whatsappMessage)
   const openBooking = () => setBookingOpen(true)
   const serviceActions = (
@@ -134,7 +141,7 @@ function ServicePageContent({
             <LanguageLink lang={lang} slug={service.page.slug} />
             <button
               className="button button-primary header-book"
-              aria-haspopup={quoteActions ? 'dialog' : undefined}
+              aria-haspopup="dialog"
               onClick={openBooking}
             >
               <Icon name={ctaIcon} size={18} />
@@ -151,7 +158,7 @@ function ServicePageContent({
         />
       </header>
       <main id="main" tabIndex={-1}>
-        {!isApartment && <PromotionBanner lang={lang} />}
+        {!isApartment && !prioritizeServiceIntro && <PromotionBanner lang={lang} />}
         <div className="container">
           <nav className="breadcrumbs" aria-label={labels.breadcrumb}>
             <ol>
@@ -165,17 +172,21 @@ function ServicePageContent({
             <div>
               <Eyebrow>{t.servicesEyebrow}</Eyebrow>
               <h1 id="service-heading">{service.page.heading[lang]}</h1>
+              {isArabicApartment && serviceActions}
               <p className="service-lead">{service.page.intro[lang]}</p>
+              {isArabicApartment && (
+                <p className="service-lead apartment-quote-guide">{apartmentCopy.ar.quoteGuide}</p>
+              )}
               <p className="enquiry-scope">
                 {bookingCopy[lang].serviceBoundary}
               </p>
               {diwaniya && <p className="enquiry-scope">{diwaniya.staff}</p>}
               {quoteActions ? (
-                serviceActions
+                !isArabicApartment && serviceActions
               ) : (
-                <button className="button button-primary" onClick={openBooking}>
-                  <Icon name="whatsapp" />
-                  {labels.enquiry}
+                <button className="button button-primary" aria-haspopup="dialog" onClick={openBooking}>
+                  <Icon name={ctaIcon} />
+                  {ctaLabel}
                   <Icon name="arrow" size={17} />
                 </button>
               )}
@@ -195,6 +206,7 @@ function ServicePageContent({
             </figure>
           </section>
         </div>
+        {prioritizeServiceIntro && <PromotionBanner lang={lang} />}
         {isApartment ? (
           <ApartmentCleaningDetails lang={lang} />
         ) : (
@@ -299,9 +311,9 @@ function ServicePageContent({
             ) : (
               <>
                 <ContactActions lang={lang} />
-                <button className="button button-primary" onClick={openBooking}>
-                  <Icon name="whatsapp" />
-                  {labels.enquiry}
+                <button className="button button-primary" aria-haspopup="dialog" onClick={openBooking}>
+                  <Icon name={ctaIcon} />
+                  {ctaLabel}
                 </button>
               </>
             )}

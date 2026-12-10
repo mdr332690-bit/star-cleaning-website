@@ -97,6 +97,14 @@
   font-weight: 700;
 }
 
+.apartment-page[lang='ar'] .service-intro .apartment-actions {
+  margin-block-start: 8px;
+}
+
+.apartment-page .apartment-quote-guide {
+  margin-block-start: 0;
+}
+
 @media (max-width: 768px) {
   .apartment-details {
     grid-template-columns: minmax(0, 1fr);
