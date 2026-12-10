@@ -62,6 +62,7 @@ function ServicePageContent({
   const labels = serviceLabels[lang]
   const home = homePath(lang)
   const isApartment = service.id === 'apartment'
+  const isArabicApartment = isApartment && lang === 'ar'
   const apartment = apartmentCopy[lang]
   const diwaniya = service.id === 'diwaniya' ? diwaniyaCopy[lang] : undefined
   const property = service.id === 'jakhour' || service.id === 'farmhouse' ? service : undefined
@@ -171,13 +172,17 @@ function ServicePageContent({
             <div>
               <Eyebrow>{t.servicesEyebrow}</Eyebrow>
               <h1 id="service-heading">{service.page.heading[lang]}</h1>
+              {isArabicApartment && serviceActions}
               <p className="service-lead">{service.page.intro[lang]}</p>
+              {isArabicApartment && (
+                <p className="service-lead apartment-quote-guide">{apartmentCopy.ar.quoteGuide}</p>
+              )}
               <p className="enquiry-scope">
                 {bookingCopy[lang].serviceBoundary}
               </p>
               {diwaniya && <p className="enquiry-scope">{diwaniya.staff}</p>}
               {quoteActions ? (
-                serviceActions
+                !isArabicApartment && serviceActions
               ) : (
                 <button className="button button-primary" aria-haspopup="dialog" onClick={openBooking}>
                   <Icon name={ctaIcon} />

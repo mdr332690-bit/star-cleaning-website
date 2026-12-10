@@ -324,6 +324,18 @@ describe('search-engine-visible route output', () => {
     },
   )
 
+  it('shows Arabic apartment quote requirements next to the booking action', () => {
+    const html = pages.get('/ar/services/apartment-cleaning')!
+    const intro = html.match(/<section class="service-intro"[\s\S]*?<\/section>/)?.[0]
+    expect(intro).toContain('شركة تنظيف شقق بالكويت')
+    expect(intro).toContain(apartmentCopy.ar.quoteGuide)
+    expect(intro).toContain(copy.ar.requestQuote)
+    expect(intro).toContain('aria-haspopup="dialog"')
+    expect(intro!.indexOf(copy.ar.requestQuote)).toBeLessThan(
+      intro!.indexOf(apartmentCopy.ar.quoteGuide),
+    )
+  })
+
   it.each(['villa-cleaning', 'sofa-cleaning', 'sofa-carpet-cleaning'])(
     'renders the service heading and quote action before the promotion on %s',
     (slug) => {
