@@ -130,7 +130,7 @@ describe('bilingual SEO contracts', () => {
 
   it.each([
     ['office-cleaning', 'ترتيبات الدخول'],
-    ['villa-cleaning', 'الغرف والسلالم والأرضيات'],
+    ['villa-cleaning', 'الغرف والصالات والسلالم والأرضيات'],
     ['sofa-carpet-cleaning', 'نوع القماش وحجم القطع'],
     ['deep-cleaning', 'الحواف والزوايا والأسطح كثيرة الاستخدام'],
   ])('describes the actual cleaning work in Arabic for %s', (slug, scope) => {
@@ -141,6 +141,20 @@ describe('bilingual SEO contracts', () => {
     )?.content
     expect(description).toContain(scope)
     expect(description).not.toMatch(/طاقم|الرجال|عاملات|بالساعة/)
+  })
+
+  it.each([
+    ['apartment-cleaning', 'Move-In', 'قبل السكن'],
+    ['sofa-carpet-cleaning', 'Together', 'بزيارة واحدة'],
+    ['sofa-cleaning', 'Upholstery', 'القنفات'],
+    ['carpet-cleaning', 'Rugs', 'الزوالي'],
+    ['house-cleaning', 'House Cleaning Services', 'بيوت'],
+    ['office-cleaning', 'Office Cleaning Services', 'شركة تنظيف مكاتب'],
+    ['deep-cleaning', 'Deep Cleaning Services', 'المطابخ'],
+  ])('keeps distinct service search intent for %s', (slug, enTerm, arTerm) => {
+    const service = findServicePage(slug)!
+    expect(service.page.title.en).toContain(enTerm)
+    expect(service.page.title.ar).toContain(arTerm)
   })
 
   it.each(pages)(

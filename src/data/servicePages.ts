@@ -13,12 +13,12 @@ export const servicePageCopy = {
       ar: 'تنظيف المنازل في الكويت',
     },
     title: {
-      en: 'House Cleaning in Kuwait | Star Cleaning',
-      ar: 'تنظيف المنازل في الكويت | ستار كلينينج',
+      en: 'House Cleaning Services in Kuwait | Star Cleaning',
+      ar: 'شركة تنظيف منازل وبيوت بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Professional house cleaning in Kuwait for bedrooms, living rooms, kitchens, bathrooms and floors. Request a tailored quote on WhatsApp.',
-      ar: 'شركة تنظيف منازل في الكويت بفريق رجالي محترف لتنظيف الغرف والصالات والمطابخ والحمامات والأرضيات حسب الاتفاق. أرسل تفاصيل منزلك عبر واتساب للحصول على عرض سعر.',
+      en: 'Book professional house cleaning in Kuwait for living rooms, bedrooms, kitchens, bathrooms and floors. Request a tailored WhatsApp quote.',
+      ar: 'شركة تنظيف بيوت ومنازل بالكويت لتنظيف الصالات والغرف والمطابخ والحمامات والأرضيات حسب الاتفاق. فريق رجالي محترف، احجز عبر واتساب.',
     },
     intro: {
       en: 'Star Cleaning provides professional house cleaning across Kuwait with a mobile male cleaning team. Choose the rooms and surfaces you want cleaned: living areas, bedrooms, kitchens, bathrooms and accessible floors. Whether your home needs a refresh or more detailed care, we agree the cleaning scope, availability and price before booking. This is a team cleaning service, not an hourly maid service.',
@@ -26,7 +26,7 @@ export const servicePageCopy = {
     },
     planningTitle: {
       en: 'House cleaning prices and booking',
-      ar: 'أسعار تنظيف المنازل وطريقة الحجز',
+      ar: 'أسعار تنظيف البيوت وحجز خدمة تنظيف المنازل',
     },
     planning: {
       en: 'Send your area, approximate home size, number of rooms and bathrooms, preferred date and photos on WhatsApp. Tell us which surfaces need extra attention and whether you also need sofa or carpet cleaning. Pricing depends on the agreed work, size and condition. We accept enquiries in Kuwait City, Salmiya, Hawally, Farwaniya and throughout Kuwait.',
@@ -47,7 +47,7 @@ export const servicePageCopy = {
     },
     question: {
       en: 'How much does house cleaning cost in Kuwait?',
-      ar: 'كم سعر تنظيف المنازل في الكويت؟',
+      ar: 'كم سعر تنظيف البيت وكيف أحجز تنظيف منازل بالكويت؟',
     },
     answer: {
       en: 'The quote depends on your home size, room count, condition and agreed tasks. Send photos and your location on WhatsApp for a tailored price. Ask which tasks are included and confirm availability before booking.',
@@ -59,11 +59,11 @@ export const servicePageCopy = {
     heading: { en: 'Office Cleaning in Kuwait', ar: 'تنظيف المكاتب في الكويت' },
     title: {
       en: 'Office Cleaning Services in Kuwait | Star Cleaning',
-      ar: 'تنظيف المكاتب والشركات بالكويت | ستار كلينينج',
+      ar: 'شركة تنظيف مكاتب وشركات بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Office cleaning across Kuwait for desks, meeting rooms, reception areas, pantries and washrooms. Request a quote and discuss access and timing.',
-      ar: 'تنظيف المكاتب والشركات بالكويت. حدّد غرف الاجتماعات والاستقبال والحمامات المطلوبة وشارك ترتيبات الدخول عبر واتساب لطلب عرض سعر.',
+      en: 'Professional office cleaning in Kuwait for workstations, meeting rooms, reception, pantries and washrooms. Ask for a business cleaning quote.',
+      ar: 'شركة تنظيف مكاتب بالكويت للعناية بالمكاتب والاستقبال وغرف الاجتماعات والحمامات. نسّق موعد الزيارة وترتيبات الدخول واطلب عرض سعر عبر واتساب.',
     },
     intro: {
       en: 'Star Cleaning provides on-site office and workplace cleaning across Kuwait with a professional male team. Agree a cleaning plan for workstations, meeting rooms, reception areas, shared spaces, pantries and washrooms. Tell us which areas must remain in use and which surfaces need attention, so the visit can be planned around your business routine.',
@@ -78,8 +78,8 @@ export const servicePageCopy = {
       ar: 'أرسل موقع المكتب ومساحته التقريبية وعدد الغرف وأوقات العمل والموعد المفضل عبر واتساب. حدد الاستقبال وغرف الاجتماعات والحمامات، واذكر إن كنت تحتاج إلى زيارة واحدة أو ترغب في مناقشة تنظيف دوري. يعتمد السعر والتوافر على المهام المتفق عليها. نستقبل طلبات تنظيف الشركات في مدينة الكويت والشرق وحولي والسالمية وبقية المناطق.',
     },
     careTitle: {
-      en: 'Cleaning scope and protecting your workspace',
-      ar: 'نطاق تنظيف المكتب والعناية بمكان العمل',
+      en: 'Office cleaning checklist for desks, reception and washrooms',
+      ar: 'ماذا تشمل خدمة تنظيف المكاتب والشركات؟',
     },
     care: {
       en: 'Discuss dusting and wiping accessible desks and tables, reception and shared surfaces, pantry and washroom care, and accessible floors. Tell us which computers, documents, cables and equipment must not be moved. Arrange access with your staff and identify corridors that must stay clear. Confirm the checklist before work starts, including whether reception seating or fitted carpets need a separate clean.',
@@ -151,20 +151,20 @@ export const servicePageCopy = {
       ar: 'غسيل وتنظيف الكنب والسجاد في الكويت',
     },
     title: {
-      en: 'Sofa & Carpet Cleaning in Kuwait | Star Cleaning',
-      ar: 'غسيل كنبات وسجاد بالكويت | ستار كلينينج',
+      en: 'Sofa & Carpet Cleaning Together in Kuwait | Star Cleaning',
+      ar: 'غسيل الكنب والسجاد بزيارة واحدة بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'On-site sofa and carpet cleaning in Kuwait for fabric sofas, cushions, rugs and fitted carpets. Send photos on WhatsApp for a quote.',
-      ar: 'شركة غسيل كنبات وتنظيف سجاد بالكويت بفريق رجالي محترف يصل إلى منزلك. اطلب تنظيف الكنب والزوالي والموكيت وعرض سعر عبر واتساب.',
+      en: 'Book sofa and carpet cleaning together at your home in Kuwait. Share photos of fabric seating, rugs and fitted carpets for a single WhatsApp quote.',
+      ar: 'غسيل الكنب والسجاد والزوالي في منزلك بالكويت بزيارة واحدة. يعتمد عرض السعر على نوع القماش وحجم القطع ونطاق العمل. أرسل الصور عبر واتساب.',
     },
     intro: {
-      en: 'Star Cleaning provides on-site sofa, carpet and upholstery cleaning across Kuwait for homes, apartments, villas and diwaniyas. Our professional male cleaning team can discuss cleaning fabric sofas, upholstered seats, cushions, rugs and fitted carpets. Tell us about dust, spills or stains and any delicate materials so we can agree on a suitable cleaning approach before your visit.',
-      ar: 'إذا كنت تبحث عن شركة غسيل كنبات وتنظيف سجاد بالكويت، تقدم ستار كلينينج خدمة متنقلة في منزلك بجميع مناطق الكويت. يمكنك الاستفسار عن غسيل القنفات والزوالي والموكيت في زيارة واحدة حسب نطاق العمل المتفق عليه. يمكنك طلب تنظيف الكنبات والمقاعد المنجدة والوسائد والسجاد والموكيت في الشقق والفلل والديوانيات. يعمل فريقنا الرجالي المتخصص على تقديم خدمة تنظيف احترافية وفق نطاق العمل المتفق عليه. أخبرنا بنوع القماش وحالته والبقع الموجودة لنناقش طريقة التنظيف المناسبة للخامة.',
+      en: 'Star Cleaning provides on-site sofa, carpet and upholstery cleaning across Kuwait for homes, apartments, villas and diwaniyas. Our professional male cleaning team can discuss cleaning fabric sofas, upholstered seats, cushions, rugs and fitted carpets. If both seating and floor textiles need cleaning, request a combined visit with one agreed scope and quote. Tell us about dust, stains and delicate materials so we can discuss suitable care for each item.',
+      ar: 'إذا كنت تبحث عن شركة غسيل كنبات وتنظيف سجاد بالكويت، تقدم ستار كلينينج خدمة متنقلة في منزلك بجميع مناطق الكويت. إذا تبي غسيل القنفات والزوالي أو الموكيت في زيارة واحدة، أرسل تفاصيل القطع كلها للحصول على عرض سعر واحد حسب نطاق العمل. تشمل الطلبات المشتركة الكنب والوسائد والسجاد والموكيت في الشقق والفلل والديوانيات حسب الاتفاق. يعمل فريقنا الرجالي المتخصص على تقديم خدمة تنظيف احترافية وفق نطاق العمل المتفق عليه. أخبرنا بنوع القماش وحالته والبقع الموجودة لنناقش طريقة التنظيف المناسبة للخامة.',
     },
     planningTitle: {
-      en: 'Sofa and carpet cleaning prices and booking',
-      ar: 'أسعار غسيل الكنب والسجاد وطريقة الحجز',
+      en: 'Combined sofa and carpet cleaning: prices and booking',
+      ar: 'أسعار غسيل الكنب والسجاد معاً وطريقة الحجز',
     },
     planning: {
       en: 'For a quote, send us photos on WhatsApp with your area, the number of sofa seats or approximate carpet dimensions, and the condition of the fabric. Pricing depends on the size, material and agreed scope, and a minimum visit fee applies. Confirm the quotation and availability before booking. If you want sofa and carpet cleaning in one visit, include photos and sizes of both in the same enquiry. Ask about visits in Salmiya, Hawally, Farwaniya, Jabriya, Sabah Al Salem, Kuwait City and other areas across Kuwait.',
@@ -196,12 +196,12 @@ export const servicePageCopy = {
     slug: 'deep-cleaning',
     heading: { en: 'Deep Cleaning in Kuwait', ar: 'تنظيف عميق في الكويت' },
     title: {
-      en: 'Deep Cleaning in Kuwait | Star Cleaning',
-      ar: 'تنظيف عميق في الكويت | ستار كلينينج',
+      en: 'Deep Cleaning Services in Kuwait | Star Cleaning',
+      ar: 'تنظيف عميق للمنازل والمطابخ بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Deep cleaning in Kuwait for homes, kitchens and workplaces. Ask about stove surface cleaning, floors and detailed care. Request a WhatsApp quote.',
-      ar: 'تنظيف عميق للمنازل والمطابخ والمكاتب بالكويت. اطلب تنظيف أسطح الطبخ والغاز والأرضيات والزوايا حسب الاتفاق مع فريق رجالي محترف.',
+      en: 'Deep cleaning in Kuwait for kitchens, bathrooms, floors and hard-to-reach corners within safe access. Discuss stove surface care and request a quote.',
+      ar: 'تنظيف عميق بالكويت للمطابخ والحمامات والأرضيات، مع العناية بالحواف والزوايا والأسطح كثيرة الاستخدام حسب الاتفاق. اطلب عرض سعر عبر واتساب.',
     },
     intro: {
       en: 'Star Cleaning provides professional deep cleaning across Kuwait with a mobile male cleaning team. This service is designed for homes and workplaces that need more attention than a routine clean, including accessible edges, corners, floor areas and frequently used surfaces. For kitchen cleaning, ask about accessible worktops, sinks, exterior cabinet surfaces and the accessible exterior of your stove or hob. Tell us which rooms need detailed care and we will discuss a practical cleaning checklist, quote and availability before booking.',
@@ -216,8 +216,8 @@ export const servicePageCopy = {
       ar: 'أرسل عبر واتساب اسم المنطقة ومساحة المكان وعدد الغرف والصور والأسطح التي تحتاج إلى عناية إضافية. اذكر إن كان المكان مفروشاً وأي قيود على الوصول. استفسر عن غسيل الكنب أو السجاد إذا كنت بحاجة إليهما. يعتمد السعر على المساحة والحالة والمهام المتفق عليها. نستقبل الطلبات في جميع محافظات الكويت الست.',
     },
     careTitle: {
-      en: 'A practical deep cleaning checklist for kitchens and other rooms',
-      ar: 'قائمة عملية للتنظيف العميق وتنظيف المطابخ',
+      en: 'Deep cleaning checklist for kitchens, bathrooms and floors',
+      ar: 'التنظيف العميق للمطابخ والحمامات والأرضيات',
     },
     care: {
       en: 'Identify reachable corners, edges, floor areas around furniture, frequently touched surfaces and kitchen or bathroom areas needing extra care. For stove cleaning, share photos of the appliance and explain which cool, accessible exterior surfaces need attention. Any grease removal is subject to the surface condition and agreed scope; appliance dismantling, gas connections and repairs are not included. Share floor and surface materials so suitable care can be discussed. Explain any access limitations and items that should not be moved. Confirm the exact tasks in your quote; deep cleaning does not automatically include every specialist treatment or inaccessible area.',

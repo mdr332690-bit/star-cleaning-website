@@ -19,16 +19,16 @@ export const apartmentService = {
       ar: 'تنظيف الشقق في الكويت',
     },
     title: {
-      en: 'Apartment Cleaning Services in Kuwait | Star Cleaning',
-      ar: 'شركة تنظيف شقق بالكويت | ستار كلينينج',
+      en: 'Apartment & Move-In Cleaning Kuwait | Star Cleaning',
+      ar: 'تنظيف شقق قبل السكن بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Professional apartment cleaning in Kuwait for furnished and empty flats in Salmiya, Hawally and Farwaniya. Request a quote from our male team via WhatsApp.',
-      ar: 'شركة تنظيف وغسيل شقق بالكويت بفريق رجالي محترف. تنظيف شقق مفروشة وفارغة وقبل السكن في السالمية وحولي والفروانية. اطلب عرض سعر عبر واتساب.',
+      en: 'Apartment cleaning in Kuwait for furnished flats and empty apartments before moving in. Ask our professional male team for a room-by-room WhatsApp quote.',
+      ar: 'شركة تنظيف شقق بالكويت للشقق المفروشة والفارغة قبل السكن. تنظيف الغرف والمطبخ والحمامات والأرضيات بفريق رجالي محترف. اطلب عرض سعر عبر واتساب.',
     },
     intro: {
-      en: 'Star Cleaning offers on-site apartment cleaning across Kuwait with a professional male cleaning team. Whether your flat is furnished or empty, tell us which bedrooms, bathrooms, kitchen surfaces, living areas and floors need attention. Ask about a regular clean or extra attention for specific areas, and agree the cleaning scope and quote before booking.',
-      ar: 'إذا كنت تبحث عن شركة تنظيف شقق بالكويت، تقدّم ستار كلينينج خدمة تنظيف وغسيل الشقق في موقعك بفريق تنظيف رجالي محترف. سواء كانت الشقة مفروشة أو فارغة، حدّد غرف النوم والحمامات والمطبخ وغرف المعيشة والأرضيات التي تحتاج إلى تنظيف. يمكنك الاستفسار عن تنظيف الشقة أو تنظيف عميق لمناطق محددة، ويتم الاتفاق على نطاق العمل والسعر قبل الحجز.',
+      en: 'Star Cleaning offers on-site apartment cleaning across Kuwait with a professional male cleaning team. Whether your flat is furnished or empty, tell us which bedrooms, bathrooms, kitchen surfaces, living areas and floors need attention. Moving into a new flat? Request move-in apartment cleaning before furniture arrives, or discuss cleaning an occupied flat. Agree the room-by-room scope and quote before booking.',
+      ar: 'إذا كنت تبحث عن شركة تنظيف شقق بالكويت، تقدّم ستار كلينينج خدمة تنظيف وغسيل الشقق في موقعك بفريق تنظيف رجالي محترف. سواء كانت الشقة مفروشة أو فارغة، حدّد غرف النوم والحمامات والمطبخ وغرف المعيشة والأرضيات التي تحتاج إلى تنظيف. إذا كنت بتسكن في شقة جديدة، اطلب تنظيف الشقة قبل السكن وقبل دخول الأثاث، أو حدّد ما تحتاجه من تنظيف للشقة المسكونة. نتفق معك على نطاق العمل والسعر قبل الحجز.',
     },
   },
 } as const
@@ -36,7 +36,7 @@ export const apartmentService = {
 export const apartmentCopy = {
   en: {
     imageNote: 'Illustrative image.',
-    scopeTitle: 'A room-by-room cleaning plan',
+    scopeTitle: 'Apartment cleaning checklist before moving in or while occupied',
     scopeIntro:
       'Use this room-by-room checklist to plan your visit. If the flat is furnished, tell us which furniture should stay in place. If it’s empty, identify any areas that need extra attention.',
     rooms: [
@@ -107,7 +107,7 @@ export const apartmentCopy = {
   },
   ar: {
     imageNote: 'صورة لأغراض توضيحية.',
-    scopeTitle: 'خطة تنظيف لكل غرفة في شقتك',
+    scopeTitle: 'تنظيف الشقق قبل السكن أو وهي مفروشة',
     scopeIntro:
       'استعن بهذه القائمة لتخطيط الزيارة غرفةً غرفة. إذا كانت الشقة مفروشة، حدّد الأثاث الذي تريد إبقاءه في مكانه. وإذا كانت فارغة، اذكر الأماكن التي تحتاج إلى عناية إضافية.',
     rooms: [
@@ -158,7 +158,7 @@ export const apartmentCopy = {
         'اذكر النوافذ عند الاستفسار. يمكننا مناقشة تنظيف الزجاج الداخلي الذي يسهل الوصول إليه بأمان وتأكيد إدراجه في عرض السعر. لا تشمل هذه القائمة الزجاج الخارجي أو النوافذ التي يتطلب الوصول إليها العمل على ارتفاع.',
       ],
       [
-        'هل يمكن طلب تنظيف الشقة قبل الانتقال إليها؟',
+        'هل تقدمون تنظيف شقق قبل السكن بالكويت؟',
         'نعم، أخبرنا إذا كانت الشقة فارغة أو مفروشة وأرسل موعد الانتقال والصور والمهام المطلوبة. نؤكد التوافر ونطاق التنظيف المتفق عليه قبل الحجز.',
       ],
       [

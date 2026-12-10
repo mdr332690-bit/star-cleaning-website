@@ -1,4 +1,4 @@
-// Dedicated search landing pages; the combined sofa/carpet service remains unchanged.
+// Dedicated single-service landing pages, distinct from combined sofa/carpet visits.
 export const sofaOnlyService = {
   id: 'sofa-only' as const,
   anchor: 'sofa-cleaning',
@@ -24,16 +24,16 @@ export const sofaOnlyService = {
   page: {
     slug: 'sofa-cleaning',
     heading: { en: 'Sofa Cleaning in Kuwait', ar: 'غسيل وتنظيف الكنب في الكويت' },
-    title: { en: 'Sofa Cleaning Kuwait | Upholstery Care | Star Cleaning', ar: 'غسيل الكنب بالكويت | تنظيف المفروشات | ستار كلينينج' },
+    title: { en: 'Sofa Cleaning in Kuwait | At-Home Upholstery Care | Star Cleaning', ar: 'غسيل الكنب والقنفات بالكويت | ستار كلينينج' },
     description: {
       en: 'Book on-site sofa cleaning in Kuwait for fabric seating and cushions. Share sofa photos and seat count for a tailored WhatsApp quote.',
-      ar: 'خدمة غسيل الكنب في المنزل بالكويت للمقاعد القماشية والوسائد. أرسل صور الكنبات وعدد المقاعد للحصول على عرض سعر عبر واتساب.',
+      ar: 'غسيل القنفات والكنبات القماشية والوسائد في منزلك بالكويت. أرسل صور الكنب وعدد المقاعد والمنطقة للحصول على عرض سعر عبر واتساب.',
     },
     intro: {
       en: 'Refresh the seating in your home, apartment, villa or diwaniya with Star Cleaning’s mobile sofa cleaning team in Kuwait. Our professional male team discusses the fabric, visible marks and areas you want cleaned, from individual seats to larger corner sofas. We agree the scope and suitable approach with you before the visit.',
-      ar: 'اعتنِ بكنب منزلك أو شقتك أو فيلتك أو ديوانيتك مع خدمة غسيل الكنب المتنقلة من ستار كلينينج في الكويت. يناقش فريقنا الرجالي المحترف نوع القماش والبقع الظاهرة والأجزاء المطلوب تنظيفها، من المقاعد المفردة إلى الكنب الزاوية الكبير. نتفق معك على نطاق العمل والطريقة المناسبة قبل الزيارة.',
+      ar: 'إذا تبي غسيل قنفات أو تنظيف كنبة في البيت، تقدم ستار كلينينج خدمة غسيل الكنب في موقعك بجميع مناطق الكويت، للشقق والفلل والديوانيات. يناقش فريقنا الرجالي المحترف نوع القماش والبقع الظاهرة والأجزاء المطلوب تنظيفها، من المقاعد المفردة إلى الكنب الزاوية الكبير. نتفق معك على نطاق العمل والطريقة المناسبة قبل الزيارة.',
     },
-    planningTitle: { en: 'Sofa cleaning quotes by seating size', ar: 'أسعار تنظيف الكنب حسب عدد المقاعد' },
+    planningTitle: { en: 'Sofa cleaning quotes by seating size', ar: 'أسعار غسيل القنفات والكنبات حسب عدد المقاعد' },
     planning: {
       en: 'Send a photo of the whole sofa and any problem areas, the number of seats, your Kuwait neighbourhood and preferred date. Mention loose cushions or delicate upholstery. Pricing depends on size, material and condition; a minimum visit fee applies. Confirm the quote before booking in Salmiya, Hawally, Kuwait City or elsewhere in Kuwait.',
       ar: 'أرسل صورة للكنبة كاملة وصور المناطق المتسخة وعدد المقاعد واسم منطقتك في الكويت والموعد المفضل. اذكر الوسائد القابلة للإزالة أو الأقمشة الحساسة. يعتمد السعر على الحجم والخامة والحالة ويطبق حد أدنى لرسوم الزيارة. أكد عرض السعر قبل الحجز في السالمية أو حولي أو مدينة الكويت أو أي منطقة أخرى.',
@@ -78,14 +78,14 @@ export const carpetService = {
   page: {
     slug: 'carpet-cleaning',
     heading: { en: 'Carpet Cleaning in Kuwait', ar: 'غسيل وتنظيف السجاد والموكيت في الكويت' },
-    title: { en: 'Carpet Cleaning Kuwait | Rugs & Fitted Carpets | Star Cleaning', ar: 'تنظيف السجاد والموكيت بالكويت | ستار كلينينج' },
+    title: { en: 'Carpet Cleaning Kuwait | Rugs & Fitted Carpets | Star Cleaning', ar: 'غسيل السجاد والزوالي بالكويت | ستار كلينينج' },
     description: {
       en: 'Request on-site carpet and rug cleaning in Kuwait. Send carpet dimensions, photos and your area for a tailored WhatsApp quote.',
       ar: 'خدمة غسيل وتنظيف السجاد والزوالي والموكيت في موقعك بجميع مناطق الكويت بفريق رجالي محترف. أرسل الصور والمقاسات واسم المنطقة عبر واتساب للحصول على عرض سعر.',
     },
     intro: {
       en: 'Star Cleaning provides mobile carpet cleaning across Kuwait for homes, apartments, offices and diwaniyas. Whether you have a small rug or a fitted carpet in a busy reception area, our professional male team discusses the material, accessible floor space and specific areas of concern before agreeing the work.',
-      ar: 'تقدم ستار كلينينج خدمة تنظيف السجاد المتنقلة في جميع مناطق الكويت للمنازل والشقق والمكاتب والديوانيات. سواء كان لديك سجادة صغيرة أو موكيت في منطقة استقبال كثيرة الاستخدام، يناقش فريقنا الرجالي المحترف الخامة والمساحة المتاحة والأماكن التي تحتاج إلى عناية قبل الاتفاق على العمل.',
+      ar: 'إذا تبي غسيل زوالي أو تنظيف موكيت في موقعك، تقدم ستار كلينينج خدمة تنظيف السجاد في جميع مناطق الكويت للمنازل والشقق والمكاتب والديوانيات. سواء كان لديك سجادة صغيرة أو موكيت في منطقة استقبال كثيرة الاستخدام، يناقش فريقنا الرجالي المحترف الخامة والمساحة المتاحة والأماكن التي تحتاج إلى عناية قبل الاتفاق على العمل.',
     },
     planningTitle: { en: 'Carpet cleaning quotes and measurements', ar: 'أسعار تنظيف السجاد والمقاسات المطلوبة' },
     planning: {
