@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { copy, services } from '../data/content'
 import type { Language } from '../data/content'
+import { whatsAppLink } from '../data/contact'
 import { site } from '../data/site'
 import {
   catalogServicePages,
@@ -69,9 +70,12 @@ export function MarketingPage({ lang }: { lang: Language }) {
     ? homepageServices.length
     : featuredServiceCount
   const emailHref = site.email ? `mailto:${site.email}` : undefined
-  const whatsappHref = site.whatsappNumber
-    ? `https://wa.me/${site.whatsappNumber}`
-    : undefined
+  const whatsappHref = whatsAppLink(
+    site,
+    lang === 'ar'
+      ? 'السلام عليكم، أود طلب عرض سعر لخدمات التنظيف في الكويت. ما المواعيد المتاحة؟'
+      : 'Hello, could I get a quote for cleaning services in Kuwait and your available dates?',
+  )
   const selectedService =
     modal?.type === 'service'
       ? services.find((item) => item.id === modal.id)
@@ -186,6 +190,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
         </div>
         <OfferTicker lang={lang} />
         <ContactActions
+          whatsappHref={whatsappHref}
           lang={lang}
           showNumber
           className="container header-contact"
@@ -243,7 +248,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
         )}
       </header>
       <main id="main" tabIndex={-1}>
-        <PromotionBanner lang={lang} />
+        <PromotionBanner lang={lang} whatsappHref={whatsappHref} />
         <section className="hero" id="home">
           <div className="container hero-grid">
             <div className="hero-copy">
@@ -771,6 +776,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
                 <p>{t.contactText}</p>
                 <p>{bookingCopy[lang].serviceBoundary}</p>
                 <ContactActions
+                  whatsappHref={whatsappHref}
                   lang={lang}
                   onDark
                   onWhatsAppClick={(event) => {

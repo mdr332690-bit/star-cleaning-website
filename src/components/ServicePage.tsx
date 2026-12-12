@@ -70,7 +70,14 @@ function ServicePageContent({
     service.id === 'villa' || service.id === 'sofa-only' || service.id === 'sofa'
   const quoteActions = isApartment || !!diwaniya || !!property
   const imageNote = property ? propertyImageNote[lang] : diwaniya?.imageNote ?? (isApartment ? apartment.imageNote : t.mediaNote)
-  const whatsappMessage = property?.whatsappMessage[lang] ?? diwaniya?.whatsappMessage ?? apartment.whatsappMessage
+  const whatsappMessage =
+    property?.whatsappMessage[lang] ??
+    diwaniya?.whatsappMessage ??
+    (isApartment
+      ? apartment.whatsappMessage
+      : lang === 'ar'
+        ? `السلام عليكم، أود طلب عرض سعر لخدمة ${service.title.ar}. ما المواعيد المتاحة؟`
+        : `Hello, could I get a quote for ${service.title.en.toLowerCase()} and your available dates?`)
   const comparisonId = isApartment ? 'home' : service.page.compareId
   const comparison = servicePages.find((item) => item.id === comparisonId)!
   const ctaLabel = property
@@ -154,11 +161,11 @@ function ServicePageContent({
           lang={lang}
           showNumber
           className="container header-contact"
-          whatsappHref={property ? whatsappHref : undefined}
+          whatsappHref={whatsappHref}
         />
       </header>
       <main id="main" tabIndex={-1}>
-        {!isApartment && !prioritizeServiceIntro && <PromotionBanner lang={lang} />}
+        {!isApartment && !prioritizeServiceIntro && <PromotionBanner lang={lang} whatsappHref={whatsappHref} />}
         <div className="container">
           <nav className="breadcrumbs" aria-label={labels.breadcrumb}>
             <ol>
@@ -180,7 +187,6 @@ function ServicePageContent({
               <p className="enquiry-scope">
                 {bookingCopy[lang].serviceBoundary}
               </p>
-              {diwaniya && <p className="enquiry-scope">{diwaniya.staff}</p>}
               {quoteActions ? (
                 !isArabicApartment && serviceActions
               ) : (
@@ -206,7 +212,7 @@ function ServicePageContent({
             </figure>
           </section>
         </div>
-        {prioritizeServiceIntro && <PromotionBanner lang={lang} />}
+        {prioritizeServiceIntro && <PromotionBanner lang={lang} whatsappHref={whatsappHref} />}
         {isApartment ? (
           <ApartmentCleaningDetails lang={lang} />
         ) : (
@@ -310,7 +316,7 @@ function ServicePageContent({
               serviceActions
             ) : (
               <>
-                <ContactActions lang={lang} />
+                <ContactActions lang={lang} whatsappHref={whatsappHref} />
                 <button className="button button-primary" aria-haspopup="dialog" onClick={openBooking}>
                   <Icon name={ctaIcon} />
                   {ctaLabel}
