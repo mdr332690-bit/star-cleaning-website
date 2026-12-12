@@ -138,7 +138,17 @@ describe('search-engine-visible route output', () => {
     const expected = expectedLandingContact(path)
     const calls = [...html.matchAll(/href="tel:([^"\s]+)"/g)].map(([, phone]) => phone)
     const chats = [...html.matchAll(/href="(https:\/\/wa\.me\/[^"\s]+)"/g)]
-      .map(([, url]) => new URL(url).pathname)
+      .map(([, url]) => {
+        const chat = new URL(url)
+        const message = chat.searchParams.get('text')
+        const lang = path.startsWith('/ar') ? 'ar' : 'en'
+        expect(message).toMatch(lang === 'ar' ? /[ء-ي]/ : /[a-z]/i)
+        const service = findServicePage(path.split('/').at(-1)!)
+        if (service && ['home', 'villa', 'sofa', 'sofa-only', 'carpet', 'office', 'deep'].includes(service.id)) {
+          expect(message?.toLowerCase()).toContain(service.title[lang].toLowerCase())
+        }
+        return chat.pathname
+      })
     expect([...new Set(calls)]).toEqual([expected.phone])
     expect([...new Set(chats)]).toEqual([expected.whatsappPath])
     expect(html).not.toContain('<video')
@@ -432,8 +442,8 @@ describe('search-engine-visible route output', () => {
     (path) => {
       const html = pages.get(path)!
       const clarification = path.startsWith('/ar')
-        ? 'نقدّم زيارات تنظيف احترافية فقط، ولا نوفر خادمات بالساعة أو عمالة منزلية.'
-        : 'Professional cleaning visits only. We don&#x27;t provide hourly maids or household staffing.'
+        ? 'فريق تنظيف رجالي فقط — لا نوفر خادمات بالساعة'
+        : 'Male cleaning team only — no hourly maid service'
       const hero = html.match(
         /<section\b[^>]*(?:id="home"|class="service-intro")[^>]*>([\s\S]*?)<\/section>/,
       )?.[1]
@@ -540,7 +550,7 @@ describe('search-engine-visible route output', () => {
         }
         const expected = expectedLandingContact(path)
         expect(html).toContain(`href="tel:${expected.phone}"`)
-        expect(html).toContain(`href="https://wa.me${expected.whatsappPath}"`)
+        expect(html).toContain(`href="https://wa.me${expected.whatsappPath}?text=`)
         expect(html).not.toContain('"aggregateRating"')
         expect(html).not.toContain('3nkpHdm3U7cpacnU8')
       } finally {
@@ -664,8 +674,8 @@ describe('search-engine-visible route output', () => {
       }
       expect(service).toContain('href="' + alternate + '"')
       expect(service).toContain(lang === 'ar'
-        ? 'فريق تنظيف رجالي محترف فقط.'
-        : 'Professional male cleaning staff only.')
+        ? 'فريق تنظيف رجالي فقط — لا نوفر خادمات بالساعة'
+        : 'Male cleaning team only — no hourly maid service')
       const label = lang === 'ar'
         ? 'استفسر عن خدمات تنظيف الديوانيات'
         : 'Ask About Diwaniya Cleaning Services'

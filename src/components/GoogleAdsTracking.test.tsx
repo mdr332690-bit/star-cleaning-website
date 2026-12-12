@@ -139,7 +139,7 @@ describe('Homepage contact actions', () => {
     }
 
     function expectDirectChat(link: HTMLElement) {
-      expect(link.getAttribute('href')).toBe('https://wa.me/96550258260')
+      expect(link.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/96550258260\?text=.+/)
       expect(link.getAttribute('target')).toBe('_blank')
       clickWithoutNavigation(link)
       expect(screen.queryByRole('dialog')).toBeNull()
@@ -309,7 +309,7 @@ describe('Google Ads lead conversions with mocked browser services', () => {
         expect([...floaters[0].children]).toEqual([booking, whatsapp, email])
         expect(booking.getAttribute('aria-haspopup')).toBe('dialog')
         expect(whatsapp.getAttribute('href')).toBe(
-          `https://wa.me/${site.whatsappNumber}`,
+          whatsAppLinks[0].getAttribute('href'),
         )
         expect(whatsapp.getAttribute('target')).toBe('_blank')
         const footerEmail = within(screen.getByRole('contentinfo')).getByRole(

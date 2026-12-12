@@ -3,7 +3,7 @@ import type { Language } from '../data/content'
 import { Star } from './Icon'
 import { ContactActions, ContactNumber } from './SiteUI'
 
-export function PromotionBanner({ lang }: { lang: Language }) {
+export function PromotionBanner({ lang, whatsappHref }: { lang: Language; whatsappHref?: string }) {
   const t = promotionCopy[lang]
 
   return (
@@ -35,7 +35,7 @@ export function PromotionBanner({ lang }: { lang: Language }) {
         <div className="promotion-contact">
           <p>{t.contact}</p>
           <ContactNumber />
-          <ContactActions lang={lang} onDark className="promotion-actions" />
+          <ContactActions whatsappHref={whatsappHref} lang={lang} onDark className="promotion-actions" />
         </div>
       </div>
     </section>

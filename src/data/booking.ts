@@ -30,7 +30,7 @@ export const bookingCopy = {
     formTitle: 'Your cleaning request',
     formIntro: 'Send a booking request or ask us about a service.',
     serviceBoundary:
-      "Professional cleaning visits only. We don't provide hourly maids or household staffing.",
+      "Male cleaning team only — no hourly maid service",
     required: 'Fields marked * are required.',
     optional: 'optional',
     fullName: 'Customer Full Name',
@@ -98,7 +98,7 @@ export const bookingCopy = {
     formTitle: 'طلب خدمة التنظيف',
     formIntro: 'أرسل طلب حجز أو استفسر عن إحدى خدماتنا.',
     serviceBoundary:
-      'نقدّم زيارات تنظيف احترافية فقط، ولا نوفر خادمات بالساعة أو عمالة منزلية.',
+      'فريق تنظيف رجالي فقط — لا نوفر خادمات بالساعة',
     required: 'الحقول المميزة بعلامة * مطلوبة.',
     optional: 'اختياري',
     fullName: 'اسم العميل الكامل',
