@@ -14,22 +14,26 @@ declare global {
   }
 }
 
-function sendConversion(parameters: ConversionParameters) {
-  if (typeof window === 'undefined') return
-  try {
-    // Reuse the existing Google tag without overriding its consent state.
-    // Never retry or forward form data, contact URLs, or customer details.
-    if (typeof window.gtag === 'function')
-      window.gtag('event', 'conversion', parameters)
-  } catch {
-    // Tracking failure must not interrupt a call or change a form's success.
-  }
-}
-
-export function trackPhoneClick() {
-  sendConversion({
-    send_to: 'AW-18535502279/1InDCOPy0McdEMejtYZF',
-    value: 1.0,
-    currency: 'USD',
-  })
-}
+// Queue real taps even before React hydrates. No URLs, form values or
+// customer identifiers enter the queue. Google consent defaults run first.
+export const contactTrackingScript = `(function () {
+  var last = { phone: -Infinity, whatsapp: -Infinity };
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted || e.button !== 0) return;
+    var link = e.target.closest && e.target.closest('a[data-contact]');
+    if (!link) return;
+    var kind = link.dataset.contact;
+    var phone = kind === 'phone' && link.protocol === 'tel:';
+    var chat = kind === 'whatsapp' && link.origin === 'https://wa.me';
+    if (!phone && !chat) return;
+    var now = performance.now();
+    if (now - last[kind] < 1500) return;
+    last[kind] = now;
+    try {
+      if (chat) window.dataLayer.push({event: 'contact_click'});
+      else window.gtag('event', 'conversion', {
+        send_to: 'AW-18535502279/1InDCOPy0McdEMejtYZF', value: 1, currency: 'USD'
+      });
+    } catch (_) {}
+  }, true);
+})();`

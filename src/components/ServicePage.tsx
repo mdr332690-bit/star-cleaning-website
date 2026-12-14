@@ -1,4 +1,3 @@
-import { pushGtmEvent } from '../data/gtm'
 import { useContext, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { apartmentCopy } from '../data/apartmentCleaning'
@@ -104,7 +103,7 @@ function ServicePageContent({
         <a
           className="button button-outline"
           href={whatsappHref}
-          onClick={(event) => { if (event.isTrusted) pushGtmEvent('contact_click') }}
+          data-contact="whatsapp"
           target="_blank"
           rel="noopener noreferrer"
         >

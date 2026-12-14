@@ -31,7 +31,6 @@ import { homeHeroImage, imageUrl as cdn, imageSrcSet } from '../data/images'
 import { Icon, Star } from './Icon'
 import { BookingForm } from './BookingForm'
 import { bookingCopy } from '../data/booking'
-import { pushGtmEvent } from '../data/gtm'
 import { GoogleBusinessLinks } from './GoogleBusinessLinks'
 import { ServiceAreas } from './ServiceAreas'
 import { ServiceMosaic } from './ServiceMosaic'
@@ -230,7 +229,8 @@ export function MarketingPage({ lang }: { lang: Language }) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(event) => { if (event.isTrusted) pushGtmEvent('contact_click'); setMenuOpen(false) }}
+                data-contact="whatsapp"
+                onClick={() => setMenuOpen(false)}
               >
                 {t.whatsapp}
                 <Icon name="whatsapp" size={18} />
@@ -276,7 +276,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                  onClick={(event) => { if (event.isTrusted) pushGtmEvent('contact_click') }}
+                    data-contact="whatsapp"
                   >
                     <Icon name="whatsapp" size={18} />
                     {t.whatsapp}
@@ -745,7 +745,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(event) => { if (event.isTrusted) pushGtmEvent('contact_click') }}
+                  data-contact="whatsapp"
                 >
                   <Icon name="whatsapp" size={20} />
                   {bookingCopy[lang].whatsapp}
@@ -779,9 +779,6 @@ export function MarketingPage({ lang }: { lang: Language }) {
                   whatsappHref={whatsappHref}
                   lang={lang}
                   onDark
-                  onWhatsAppClick={(event) => {
-                    if (event.isTrusted) pushGtmEvent('contact_click')
-                  }}
                 />
                 <button
                   className="button button-cream"
@@ -929,7 +926,7 @@ export function MarketingPage({ lang }: { lang: Language }) {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-                  onClick={(event) => { if (event.isTrusted) pushGtmEvent('contact_click') }}
+            data-contact="whatsapp"
             aria-label={bookingCopy[lang].whatsapp}
           >
             <Icon name="whatsapp" size={28} />

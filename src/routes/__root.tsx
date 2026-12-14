@@ -10,6 +10,7 @@ import { languageFromPath } from '../data/servicePages'
 import { isPrivateReviewSurface } from '../data/reviews'
 import { consentPreferenceKey, consentPreferences, updateGoogleConsent } from '../data/gtm'
 
+import { contactTrackingScript } from '../data/googleAds'
 import '../styles.css'
 
 export const Route = createRootRoute({
@@ -93,7 +94,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     allow_ad_personalization_signals: false,
     ads_data_redaction: true
   });
-  gtag('js', new Date());`,
+  gtag('js', new Date());
+  ${contactTrackingScript}`,
             }}
           />
         )}

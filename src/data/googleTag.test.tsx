@@ -87,6 +87,7 @@ describe("global Google Ads installation", () => {
         ...(hasExistingQueue ? { dataLayer } : {}),
         localStorage: { getItem: () => choice },
         document: {
+          addEventListener() {},
           documentElement: { setAttribute() {} },
           getElementsByTagName: () => [firstScript],
           createElement: () => ({}),
@@ -172,4 +173,44 @@ describe("global Google Ads installation", () => {
       ]);
     },
   );
+});
+
+it("measures trusted contact taps once before hydration without collecting link contents", async () => {
+  const html = await renderPage("/");
+  const script = headScripts(html).find((s) => s[2].includes("gtag('consent', 'default'"))!;
+  let tap!: (event: unknown) => void;
+  let now = 0;
+  const context = createContext({
+    performance: { now: () => now },
+    document: { addEventListener: (name: string, callback: typeof tap) => {
+      if (name === "click") tap = callback;
+    } },
+  });
+  runInContext("window = globalThis", context);
+  runInContext(script[2], context);
+  const queue = context.dataLayer as unknown[];
+  const initial = queue.length;
+  const click = (contact: string, isTrusted = true) => tap({
+    isTrusted, button: 0,
+    target: { closest: () => ({
+      dataset: { contact }, protocol: contact === "phone" ? "tel:" : "https:",
+      origin: "https://wa.me", href: "https://wa.me/000?text=private",
+    }) },
+  });
+  click("phone", false);
+  click("whatsapp", false);
+  expect(queue).toHaveLength(initial);
+  for (const channel of ["phone", "whatsapp"]) {
+    click(channel);
+    click(channel);
+  }
+  expect(queue).toHaveLength(initial + 2);
+  expect(Array.from(queue[initial] as IArguments)).toEqual([
+    "event", "conversion",
+    { send_to: "AW-18535502279/1InDCOPy0McdEMejtYZF", value: 1, currency: "USD" },
+  ]);
+  expect(queue[initial + 1]).toEqual({ event: "contact_click" });
+  now = 2000;
+  click("whatsapp");
+  expect(queue).toHaveLength(initial + 3);
 });
