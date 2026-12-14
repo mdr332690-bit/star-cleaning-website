@@ -20,15 +20,6 @@ import { apartmentCopy } from '../data/apartmentCleaning'
 import { propertyBookLabel, propertyCleaningServices } from '../data/propertyCleaning'
 import { expectedLandingContact } from '../test/landingContacts'
 
-const phoneConversion = [
-  'event',
-  'conversion',
-  {
-    send_to: 'AW-18535502279/1InDCOPy0McdEMejtYZF',
-    value: 1,
-    currency: 'USD',
-  },
-]
 const sitemap = readFileSync(
   resolve(process.cwd(), 'public/sitemap.xml'),
   'utf8',
@@ -274,17 +265,17 @@ describe('Google Ads lead conversions with mocked browser services', () => {
       expect(phones).toHaveLength(inline ? 6 : expectedPhones)
       for (const link of phones) {
         expect(link.getAttribute('href')).toBe(`tel:${expected.phone}`)
+        expect(link.getAttribute('data-contact')).toBe('phone')
         clickWithoutNavigation(link)
       }
-      expect(vi.mocked(window.gtag!).mock.calls).toEqual(
-        Array.from(phones, () => phoneConversion),
-      )
+      expect(window.gtag).not.toHaveBeenCalled()
       vi.mocked(window.gtag!).mockClear()
       const whatsAppLinks = container.querySelectorAll(
         'a[href^="https://wa.me/"]',
       )
       expect(whatsAppLinks.length).toBeGreaterThan(0)
       for (const link of whatsAppLinks) {
+        expect(link.getAttribute('data-contact')).toBe('whatsapp')
         expect(new URL(link.getAttribute('href')!).pathname).toBe(expected.whatsappPath)
         clickWithoutNavigation(link)
       }

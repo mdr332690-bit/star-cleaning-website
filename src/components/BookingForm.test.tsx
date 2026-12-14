@@ -213,6 +213,7 @@ describe('booking inquiry submission', () => {
       'HTTP error',
       () => Promise.resolve(new Response('Unavailable', { status: 503 })),
     ],
+    ['marketing fallback', () => Promise.resolve(new Response('<script data-tsr-stream-part></script>'))],
     ['network error', () => Promise.reject(new TypeError('Offline'))],
     [
       'unprocessed development HTML',
@@ -367,6 +368,8 @@ describe('booking inquiry submission', () => {
       })
       submit(lang)
       await screen.findByText(bookingCopy[lang].successTitle)
+      expect(window.dataLayer).toEqual([])
+      expect(window.open).not.toHaveBeenCalled()
       expect(window.gtag).not.toHaveBeenCalled()
     },
   )

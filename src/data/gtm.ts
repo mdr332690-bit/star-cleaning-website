@@ -30,7 +30,7 @@ export function updateGoogleConsent(preference: keyof typeof consentPreferences)
   queueCommand('consent', 'update', consentPreferences[preference])
 }
 
-export function pushGtmEvent(event: 'contact_click' | 'booking_success') {
+export function pushGtmEvent(event: 'booking_success') {
   if (typeof window === 'undefined') return
   try {
     const dataLayer = (window.dataLayer ??= [])

@@ -101,6 +101,8 @@ export function BookingForm({
     if (pending.current) return
     const form = event.currentTarget
     const data = new FormData(form)
+    // Netlify can return a success page for honeypot submissions.
+    const honeypotFilled = Boolean(String(data.get('bot-field') ?? '').trim())
     const nextErrors = validateBooking(data, lang)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) {
@@ -122,7 +124,7 @@ export function BookingForm({
     })
     pending.current = true
     setState('pending')
-    const whatsappUrl = contact.whatsappNumber
+    const whatsappUrl = !honeypotFilled && contact.whatsappNumber
       ? whatsAppLink(contact, bookingWhatsAppMessage(data, lang))
       : undefined
     setSubmittedWhatsAppUrl(whatsappUrl ?? '')
@@ -148,11 +150,13 @@ export function BookingForm({
       const response = await submission
       if (!response.ok) throw new Error('Form submission failed')
       const html = await response.text()
+      // A successful HTTP response can also be a fallback marketing page.
       if (
+        /GTM-PL9T5ZPM|data-tsr-stream-part|<form\b[^>]*star-cleaning-booking/i.test(html) ||
         /\bdata-netlify\s*=|name=["']netlify-form-registration["']/i.test(html)
       )
         throw new Error('Form processing unavailable')
-      successEventPending.current = true
+      successEventPending.current = !honeypotFilled
       setState('success')
     } catch {
       if (!controller.current?.signal.aborted || pending.current)
