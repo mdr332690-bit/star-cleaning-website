@@ -31,9 +31,12 @@ export const contactTrackingScript = `(function () {
     last[kind] = now;
     try {
       if (chat) window.dataLayer.push({event: 'contact_click'});
-      else window.gtag('event', 'conversion', {
-        send_to: 'AW-18535502279/1InDCOPy0McdEMejtYZF', value: 1, currency: 'USD'
-      });
+      else {
+        window.dataLayer.push({event: 'verified_phone_click'});
+        window.gtag('event', 'conversion', {
+          send_to: 'AW-18535502279/1InDCOPy0McdEMejtYZF', value: 1, currency: 'USD'
+        });
+      }
     } catch (_) {}
   }, true);
 })();`
