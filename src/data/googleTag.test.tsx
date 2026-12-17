@@ -204,13 +204,15 @@ it("measures trusted contact taps once before hydration without collecting link 
     click(channel);
     click(channel);
   }
-  expect(queue).toHaveLength(initial + 2);
-  expect(Array.from(queue[initial] as IArguments)).toEqual([
+  expect(queue).toHaveLength(initial + 3);
+  expect(queue[initial]).toEqual({ event: "verified_phone_click" });
+  expect(Array.from(queue[initial + 1] as IArguments)).toEqual([
     "event", "conversion",
     { send_to: "AW-18535502279/1InDCOPy0McdEMejtYZF", value: 1, currency: "USD" },
   ]);
-  expect(queue[initial + 1]).toEqual({ event: "contact_click" });
+  expect(queue[initial + 2]).toEqual({ event: "contact_click" });
   now = 2000;
   click("whatsapp");
-  expect(queue).toHaveLength(initial + 3);
+  expect(queue).toHaveLength(initial + 4);
+  expect(queue[initial + 3]).toEqual({ event: "contact_click" });
 });
