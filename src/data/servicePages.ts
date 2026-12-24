@@ -17,12 +17,12 @@ export const servicePageCopy = {
       ar: 'شركة تنظيف منازل وبيوت بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Book professional house cleaning in Kuwait for living rooms, bedrooms, kitchens, bathrooms and floors. Request a tailored WhatsApp quote.',
-      ar: 'شركة تنظيف بيوت ومنازل بالكويت لتنظيف الصالات والغرف والمطابخ والحمامات والأرضيات حسب الاتفاق. فريق رجالي محترف، احجز عبر واتساب.',
+      en: 'House cleaning in Kuwait by a professional male team. Send your area, room count and photos on WhatsApp for a fixed quote for the agreed work.',
+      ar: 'تنظيف بيوت ومنازل بالكويت بفريق رجالي محترف. أرسل منطقتك وعدد الغرف وصور المكان عبر واتساب للحصول على سعر ثابت للمهام المتفق عليها.',
     },
     intro: {
-      en: 'Star Cleaning provides professional house cleaning across Kuwait with a mobile male cleaning team. Choose the rooms and surfaces you want cleaned: living areas, bedrooms, kitchens, bathrooms and accessible floors. Whether your home needs a refresh or more detailed care, we agree the cleaning scope, availability and price before booking. This is a team cleaning service, not an hourly maid service.',
-      ar: 'تقدم ستار كلينينج خدمة تنظيف المنازل والبيوت في جميع مناطق الكويت بفريق تنظيف رجالي محترف يصل إلى موقعك. تشمل الخدمة حسب الاتفاق تنظيف الصالات وغرف النوم وأسطح المطابخ والحمامات والأرضيات المتاحة، وإزالة الغبار والكنس. سواء كنت تحتاج إلى تنظيف البيت أو عناية إضافية ببعض الغرف، نتفق معك على نطاق العمل والموعد والسعر قبل الحجز. الخدمة بفريق تنظيف متخصص وليست خدمة خادمات بالساعة.',
+      en: 'Choose the rooms you need cleaned at home in Kuwait. Our team can dust furniture, vacuum floors and wipe kitchen and bathroom surfaces. Send your area, room count and photos on WhatsApp so we can agree on the tasks and a fixed price before booking.',
+      ar: 'اختر الغرف التي تحتاج إلى تنظيف في بيتك بالكويت. يمكن لفريقنا إزالة الغبار عن الأثاث وكنس الأرضيات ومسح أسطح المطبخ والحمامات. أرسل منطقتك وعدد الغرف وصور المكان عبر واتساب لنتفق على المهام وسعر ثابت قبل الحجز.',
     },
     planningTitle: {
       en: 'House cleaning prices and booking',
@@ -200,12 +200,12 @@ export const servicePageCopy = {
       ar: 'تنظيف عميق للمنازل والمطابخ بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Deep cleaning in Kuwait for kitchens, bathrooms, floors and hard-to-reach corners within safe access. Discuss stove surface care and request a quote.',
-      ar: 'تنظيف عميق بالكويت للمطابخ والحمامات والأرضيات، مع العناية بالحواف والزوايا والأسطح كثيرة الاستخدام حسب الاتفاق. اطلب عرض سعر عبر واتساب.',
+      en: 'Deep cleaning in Kuwait for kitchen surfaces, bathroom edges and floor corners. Send photos on WhatsApp for a fixed quote based on the agreed tasks.',
+      ar: 'تنظيف عميق بالكويت للمطابخ والحمامات والأرضيات، مع العناية بالحواف والزوايا والأسطح كثيرة الاستخدام حسب الاتفاق. أرسل صوراً عبر واتساب لطلب عرض سعر ثابت.',
     },
     intro: {
-      en: 'Star Cleaning provides professional deep cleaning across Kuwait with a mobile male cleaning team. This service is designed for homes and workplaces that need more attention than a routine clean, including accessible edges, corners, floor areas and frequently used surfaces. For kitchen cleaning, ask about accessible worktops, sinks, exterior cabinet surfaces and the accessible exterior of your stove or hob. Tell us which rooms need detailed care and we will discuss a practical cleaning checklist, quote and availability before booking.',
-      ar: 'تقدم ستار كلينينج خدمة التنظيف العميق في جميع مناطق الكويت بفريق تنظيف رجالي محترف يصل إلى موقعك. تناسب هذه الخدمة المنازل والمكاتب التي تحتاج إلى عناية تتجاوز التنظيف المعتاد، وتشمل حسب الاتفاق الحواف والزوايا والأرضيات والأسطح المتاحة وكثيرة الاستخدام. إذا كنت تحتاج إلى تنظيف المطبخ أو غسيل المطابخ أو تنظيف الطباخ والغاز، أخبرنا بالأسطح المطلوبة، مثل أسطح التحضير والحوض وواجهات الخزائن والأجزاء الخارجية المتاحة من الطباخ. نتفق على قائمة المهام والسعر والموعد قبل الحجز.',
+      en: 'For a deep clean at your home or office in Kuwait, show us where dirt builds up. Send photos of kitchen cabinet fronts, a cool stove exterior, bathroom edges or floor corners on WhatsApp. We agree on a detailed checklist and a fixed price before booking.',
+      ar: 'للتنظيف العميق في منزلك أو مكتبك بالكويت، حدّد أماكن تراكم الأوساخ مثل واجهات خزائن المطبخ أو سطح الطباخ البارد أو حواف الحمام أو زوايا الأرضيات. أرسل صور هذه الأماكن عبر واتساب لنتفق على قائمة مهام مفصّلة وسعر ثابت قبل الحجز.',
     },
     planningTitle: {
       en: 'Deep cleaning prices and what to include',
