@@ -62,8 +62,8 @@ export const servicePageCopy = {
       ar: 'شركة تنظيف مكاتب وشركات بالكويت | ستار كلينينج',
     },
     description: {
-      en: 'Professional office cleaning in Kuwait for workstations, meeting rooms, reception, pantries and washrooms. Ask for a business cleaning quote.',
-      ar: 'شركة تنظيف مكاتب بالكويت للعناية بالمكاتب والاستقبال وغرف الاجتماعات والحمامات. نسّق موعد الزيارة وترتيبات الدخول واطلب عرض سعر عبر واتساب.',
+      en: 'Book office cleaning in Kuwait for desks, reception and meeting rooms. Share working hours and building access rules for a WhatsApp quote.',
+      ar: 'تنظيف مكاتب وشركات بالكويت يشمل الاستقبال وغرف الاجتماعات والحمامات حسب الاتفاق. نسّق موعد الزيارة وترتيبات الدخول واطلب عرض سعر عبر واتساب.',
     },
     intro: {
       en: 'Star Cleaning provides on-site office and workplace cleaning across Kuwait with a professional male team. Agree a cleaning plan for workstations, meeting rooms, reception areas, shared spaces, pantries and washrooms. Tell us which areas must remain in use and which surfaces need attention, so the visit can be planned around your business routine.',
@@ -196,7 +196,7 @@ export const servicePageCopy = {
     slug: 'deep-cleaning',
     heading: { en: 'Deep Cleaning in Kuwait', ar: 'تنظيف عميق في الكويت' },
     title: {
-      en: 'Deep Cleaning Services in Kuwait | Star Cleaning',
+      en: 'Deep Cleaning Services in Kuwait | Kitchens & Bathrooms',
       ar: 'تنظيف عميق للمنازل والمطابخ بالكويت | ستار كلينينج',
     },
     description: {
