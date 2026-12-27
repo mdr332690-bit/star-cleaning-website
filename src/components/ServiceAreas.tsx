@@ -1,3 +1,5 @@
+import { neighbourhoods } from '../data/neighbourhoods'
+import { servicePath } from '../data/servicePages'
 import { useId, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { copy } from '../data/content'
@@ -187,6 +189,24 @@ export function ServiceAreas({ lang }: { lang: Language }) {
             </ol>
             <p className="atlas-index-guide">{t.guide}</p>
           </div>
+        </div>
+
+        <div className="faq-list">
+          {neighbourhoods.map((area, index) => (
+            <details className="faq-item" key={area.id} id={area.id}>
+              <summary>
+                <span className="faq-number" dir="ltr">{markerNumber(index)}</span>
+                <span>{area[lang].title}</span>
+                <Icon name="plus" size={20} />
+              </summary>
+              <p>
+                {area[lang].advice}{' '}
+                <a className="text-link" href={servicePath(lang, area.service)}>
+                  {area[lang].title}
+                </a>
+              </p>
+            </details>
+          ))}
         </div>
 
         <div className="atlas-footer">

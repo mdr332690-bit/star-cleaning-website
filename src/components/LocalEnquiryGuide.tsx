@@ -1,3 +1,4 @@
+import { neighbourhoods } from '../data/neighbourhoods'
 import { Link } from '@tanstack/react-router'
 import type { Language } from '../data/content'
 import {
@@ -19,6 +20,7 @@ export function LocalEnquiryGuide({
   service: ServicePageData
 }) {
   const t = localEnquiryCopy[lang]
+  const area = neighbourhoods.find((item) => item.service === service.page.slug)
   const hasCoverage = 'coverage' in service
   const links = [serviceGuideLinks[service.id], ruralServiceGuideLinks[service.id]]
   return (
@@ -49,6 +51,18 @@ export function LocalEnquiryGuide({
               <p>{t.intro}</p>
               {service.id !== 'apartment' && <p>{localServiceAdvice[service.id][lang]}</p>}
             </>
+          )}
+          {area && (
+            <div className="property-coverage-area">
+              <h3>{area[lang].title}</h3>
+              <p>{area[lang].advice}</p>
+              <p>
+                {area[lang].next}{' '}
+                <Link className="text-link" to={servicePath(lang, area.related)}>
+                  {area[lang].label}
+                </Link>
+              </p>
+            </div>
           )}
           {links.map((link) => {
             const destination = link && findServicePage(link.target)

@@ -24,9 +24,9 @@ export const sofaOnlyService = {
   page: {
     slug: 'sofa-cleaning',
     heading: { en: 'Sofa Cleaning in Kuwait', ar: 'غسيل وتنظيف الكنب في الكويت' },
-    title: { en: 'Sofa Cleaning in Kuwait | At-Home Upholstery Care | Star Cleaning', ar: 'غسيل الكنب والقنفات بالكويت | ستار كلينينج' },
+    title: { en: 'Sofa Cleaning in Kuwait | At-Home Upholstery Care', ar: 'غسيل الكنب والقنفات بالكويت | ستار كلينينج' },
     description: {
-      en: 'Book on-site sofa cleaning in Kuwait for fabric seating and cushions. Share sofa photos and seat count for a tailored WhatsApp quote.',
+      en: 'Need sofa cleaning in Kuwait? Send a photo, seat count and fabric type on WhatsApp to discuss stains, cushion care and drying time at home.',
       ar: 'غسيل القنفات والكنبات القماشية والوسائد في منزلك بالكويت. أرسل صور الكنب وعدد المقاعد والمنطقة للحصول على عرض سعر عبر واتساب.',
     },
     intro: {

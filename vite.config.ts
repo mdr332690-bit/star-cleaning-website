@@ -18,6 +18,8 @@ const config = defineConfig({
     tailwindcss(),
     netlify(),
     tanstackStart({
+      // Deliver first-paint styles with the prerendered document.
+      server: { build: { inlineCss: true } },
       pages: marketingPages,
       sitemap: { enabled: false },
       prerender: {

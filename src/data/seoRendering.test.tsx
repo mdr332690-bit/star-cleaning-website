@@ -6,6 +6,7 @@ import { parse, type DefaultTreeAdapterMap } from 'parse5'
 import { renderToString } from 'react-dom/server'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { getRouter } from '../router'
+import { neighbourhoods } from './neighbourhoods'
 import { site } from './site'
 import { copy } from './content'
 import { localEnquiryCopy, localServiceAdvice } from './localSeo'
@@ -108,6 +109,21 @@ describe('search-engine-visible route output', () => {
     expect(bingTags[0]).toContain('content="744870E5AB6687CD3D3B830B76B6F551"')
     expect(head).toContain(bingTags[0])
     expect(head).toContain('name="google-site-verification"')
+  })
+
+  it.each(neighbourhoods)('renders local advice and matching service links for $id', (area) => {
+    for (const lang of ['en', 'ar'] as const) {
+      const prefix = lang === 'ar' ? '/ar' : ''
+      const home = pages.get(prefix || '/')!
+      const target = prefix + '/services/' + area.service
+      const related = prefix + '/services/' + area.related
+      const detail = home.split('id="' + area.id + '"')[1]?.split('</details>')[0]
+      expect(detail).toContain(area[lang].advice)
+      expect(detail).toContain('href="' + target + '"')
+      expect(pages.get(target)).toContain(area[lang].next)
+      expect(pages.get(target)).toContain('href="' + related + '"')
+      expect(pages.has(related)).toBe(true)
+    }
   })
 
   it.each(paths)('renders indexable, complete SEO on %s', (path) => {
